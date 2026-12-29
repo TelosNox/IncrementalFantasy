@@ -36,7 +36,7 @@
     { "id": "store-save", "from": "store", "to": "save", "label": "Autosave", "fromSide": "bottom", "toSide": "top", "labelAt": [700, 380] },
     { "id": "save-storage", "from": "save", "to": "storage", "label": "serialisiert" },
 
-    { "id": "vite-pages", "from": "vite", "to": "pages", "label": "npm run build" },
+    { "id": "vite-pages", "from": "vite", "to": "pages", "label": "pnpm run build" },
     { "id": "pages-spieler", "from": "pages", "to": "spieler", "label": "lädt die App", "fromSide": "top", "toSide": "bottom", "via": [[410, 380], [120, 380]] }
   ],
   "cards": [

@@ -1,0 +1,38 @@
+:root {
+  --ink: #fff3dd;
+  --dim: #b9aad8;
+  --night: #1a1230;
+  --panel: #271c44;
+  --panel-2: #33265a;
+  --line: #56438a;
+  --life: #86f0ac;
+  --hot: #ff6f55;
+  --gold: #ffd15c;
+  --window: linear-gradient(170deg, #3548a8, #1a2263 75%);
+  font: 15px/1.35 'Trebuchet MS', 'Segoe UI', sans-serif;
+  color: var(--ink);
+  background: var(--night);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; min-width: 0; }
+body { margin: 0; }
+h1, h2, h3, p { margin: 0; }
+button { font: inherit; color: inherit; cursor: pointer; background: var(--panel-2); border: 2px solid var(--line); border-radius: 7px; padding: 5px 11px; font-variant-numeric: tabular-nums; }
+button:hover:not(:disabled) { border-color: var(--life); }
+button:disabled { cursor: default; opacity: 0.55; }
+button:focus-visible { outline: 3px solid var(--life); outline-offset: 2px; }
+img { image-rendering: pixelated; }
+.panel { background: var(--panel); border: 2px solid var(--line); border-radius: 9px; }
+.dim { color: var(--dim); }
+/* The one thing to press next. */
+.go { background: var(--life); border-color: var(--life); color: #10251a; font-weight: bold; }
+.go:hover:not(:disabled) { background: #b4f8cb; border-color: #fff; }
+.go:disabled { background: var(--panel-2); border-color: var(--line); color: var(--dim); }
+/* Chosen right now, everywhere in the game. */
+.on { border-color: var(--gold) !important; box-shadow: 0 0 0 2px var(--gold); background: #4b3a22; }
+/* Needs you. */
+@keyframes wants { 50% { box-shadow: 0 0 0 4px #86f0ac66; border-color: var(--life); } }
+.wants { animation: wants 1.3s infinite; border-color: var(--life); }
+/* What the explanation is about. */
+[data-show='asks'] .asks, [data-show='pieces'] .pieces, [data-show='best'] .best, [data-show='stars'] .stars { animation: wants 1.3s infinite; border-radius: 7px; }
+@media (prefers-reduced-motion: reduce) { .wants { animation: none; box-shadow: 0 0 0 3px #86f0ac66; } }

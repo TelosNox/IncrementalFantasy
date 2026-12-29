@@ -1,5 +1,7 @@
 # 04 – Status & Roadmap
 
+> **Neues Spiel seit 30.12.2026:** Unter `index.html` und damit auf GitHub Pages läuft die Zeitschleife mit Karte, bisher zwei Kapitel. Der Nutzer hat die Richtung festgelegt. Maßgeblich sind [12_Karte.md](12_Karte.md) (Regeln und Kapitel 1) und [13_Weitere_Kapitel.md](13_Weitere_Kapitel.md) (Kapitel 2, Entwürfe für 3, 4 und das Finale, §10 Reihenfolge). Code in `src/grid/`, dazu Teile aus `src/squelch/` und `src/journey/`. **Alles unter diesem Kasten gilt nur für die erste Fassung.** Sie wird nicht mehr ausgerollt und läuft nur noch lokal unter `classic.html`.
+
 **Zweck:** Orientierung für einen frischen Kontext. Was ist **entschieden**, was ist **Playtest-Balance**, was ist **bewusst noch nicht spezifiziert**. Danach folgt die implementierungsnahe Feinspec.
 
 ## Stand

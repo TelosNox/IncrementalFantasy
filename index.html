@@ -1,13 +1,18 @@
 <!doctype html>
-<html lang="de">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="%BASE_URL%favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Map and task need the room. A phone shows all of it, only smaller. -->
+    <meta name="viewport" content="width=1280" />
+    <meta name="theme-color" content="#1a1230" />
+    <meta name="description" content="The Meteor falls in 100 hours. Then it all starts again, and Claude is the only one who remembers." />
+    <meta property="og:title" content="IncrementalFantasy" />
+    <meta property="og:description" content="The Meteor falls in 100 hours. Then it all starts again, and Claude is the only one who remembers." />
     <title>IncrementalFantasy</title>
   </head>
   <body>
     <div id="app"></div>
-    <script type="module" src="/src/main.ts"></script>
+    <script type="module" src="/src/grid/main.ts"></script>
   </body>
 </html>

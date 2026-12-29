@@ -5,6 +5,7 @@ import { defineConfig } from 'vitest/config'
 export default defineConfig({
   base: '/IncrementalFantasy/',
   plugins: [svelte()],
+  // Only index.html is published. The first version (classic.html) and the trials are there with the dev server.
   test: {
     environment: 'node',
     include: ['tests/**/*.{test,spec}.ts'],

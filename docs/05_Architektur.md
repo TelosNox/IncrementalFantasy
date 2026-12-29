@@ -31,12 +31,14 @@
 | Rendering | **DOM + CSS**, keine Canvas-Engine | Sprites sind 64/256-px-Einzelbilder (`charaktere-visuals.md`), keine bewegte Action-Grafik. `<img>`/CSS-Hintergrund + CSS-Transitions reichen für ATB-Füllstand, Shock-Ring, Panel-Layout – und lassen sich mit Standard-CSS/Flexbox exakt nach dem Platzbudget aus `ui-layout.md` bauen. Ein Canvas-/Phaser-Ansatz wäre Mehraufwand ohne Gegenwert. |
 | Build/Dev-Server | **Vite** | Standard-Pairing mit Svelte, schneller Hot-Reload, unkomplizierter Static-Build für GitHub Pages (`base`-Pfad konfigurierbar). |
 | Große Zahlen | **break_eternity.js** | Etablierte BigNumber-Bibliothek aus dem Incremental-Games-Genre (u. a. Antimatter Dimensions), unterstützt Exponentialgrößen weit über Float-Grenzen, serialisiert sauber über `toString()`/`fromString()` – erfüllt die Vorgabe „BigNumber ab Tag 1" (`oekonomie-waehrungen.md` §3, Anti-Pattern #10), obwohl Kapitel-1-Werte selbst noch klein sind. |
-| Paketmanager | **npm** | Keine zusätzliche Abhängigkeit, Standard in CI-Umgebungen (GitHub Actions). |
+| Paketmanager | **pnpm** (seit 26.12.2026, vorher npm) | Sicherer voreingestellt: Installationsskripte fremder Pakete laufen nur mit Erlaubnis, brandneue Versionen werden erst nach einem Tag installiert. npm war gewählt, weil es keine zusätzliche Abhängigkeit braucht. Dieser Vorteil entfällt, in der CI kommt dafür `pnpm/action-setup` dazu. Die Version steht in `package.json` unter `packageManager`. Nur eine Lock-Datei pflegen: `pnpm-lock.yaml`. |
 | Tests | **Vitest** | Läuft nativ im Vite-Ökosystem, keine separate Test-Toolchain. |
 
 ---
 
 ## 3. Projektstruktur
+
+> **Seit 30.12.2026** ist `index.html` das neue Spiel aus `src/grid/`. Regeln stehen als reine Funktionen in `engine.ts` und `puzzles.ts`, Orte in `content.ts` und `squelchlands.ts`, der Zustand in `store.svelte.ts`. Mitbenutzt werden `src/squelch/` (Rahmen und drei Spiele) und `src/journey/` (Bilder, Zeichnen, Ziehen). Offline-Fortschritt gibt es dort nicht: Zeit vergeht nur unterwegs. Die Struktur unten beschreibt die erste Fassung, lokal unter `classic.html`.
 
 Ein einzelnes Paket (kein Monorepo nötig für diesen Umfang):
 
@@ -146,7 +148,8 @@ Ein kleiner, unauffälliger **„⟳ Reset save"-Button** unten rechts (`ui/Debu
 ## 9. Hosting & CI/CD
 
 - **GitHub Pages**, Deploy-Modus „Deploy from GitHub Actions" (kein `gh-pages`-Branch-Hack).
-- **Workflow** (`.github/workflows/deploy.yml`) bei Push/Merge auf `main`: `npm ci` → `npm run build` (Vite-Build mit korrektem `base`-Pfad für den Pages-Unterordner) → Veröffentlichung über `actions/deploy-pages`.
+- **Workflow** (`.github/workflows/deploy.yml`) bei Push/Merge auf `main`: `pnpm install --frozen-lockfile` → `pnpm test` → `pnpm run build` (Vite-Build mit korrektem `base`-Pfad für den Pages-Unterordner) → Veröffentlichung über `actions/deploy-pages`.
+- **Ausgerollt wird nur `index.html`.** `classic.html`, `journey.html` und `squelch.html` gibt es nur im Entwicklungsserver, damit niemand auf einer alten Probe landet.
 - **Kosten/Betrieb:** 100 % statisch, keine Server-Kosten, kein Backend-Betrieb – passt zur „keine Monetarisierung"-Leitplanke und hält den Betriebsaufwand bei null.
 - **Optional, spätere Phase:** Service Worker/PWA-Caching der App-Shell, damit das Spiel auch ganz ohne Netz startet (sofern schon einmal geladen) – ergänzt, aber ersetzt nicht die Offline-Ernte-Logik aus §5, die rein auf `localStorage`-Zeitstempeln beruht und kein Netz braucht.
 
