@@ -17,7 +17,7 @@
   /** How far Claude has come with it. */
   let telling = $state(-1)
   const has = (id: HeroId) => crew.includes(id)
-  const habits = $derived(crew.filter((id) => HABITS[id]))
+  const habits = $derived(crew.filter((id) => HABITS[id] && (id !== 'herring' || p.barks !== undefined)))
   const now = $derived(told(p, crew, brags))
   const value = $derived(storyValue(p, crew, brags))
   const flip = (i: number) => brags.map((b, k) => (k === i ? !b : b))

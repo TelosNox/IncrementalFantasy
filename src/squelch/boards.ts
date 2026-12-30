@@ -14,8 +14,9 @@ export interface Board {
 export const CREWS: Crew[] = [3, 4, 5, 6]
 export const crewOf = (n: Crew): HeroId[] => JOINS.slice(0, n)
 
+/** Only Wi-Fi helps here. Red Herring comes in at the officers' mess, the one place that takes two helpers. */
 const life: Story = {
-  type: 'story', name: 'Claude’s life story', goals: [24, 32, 45], twice: 6, barks: 2,
+  type: 'story', name: 'Claude’s life story', goals: [24, 32, 45], twice: 6,
   lines: [
     { size: 3, plain: 'I grew up in a small village.', brag: 'I grew up in a castle. A small one.' },
     { size: 5, plain: 'We had a water tank.', brag: 'We had a lake. On stilts.' },
@@ -64,7 +65,7 @@ const wood: Lure = {
 }
 
 export const BOARDS: Board[] = [
-  { id: 'life', crew: 3, puzzle: life, best: { 3: 33, 4: 39, 5: 46, 6: 52 } },
+  { id: 'life', crew: 3, puzzle: life, best: { 3: 33, 4: 39, 5: 46, 6: 46 } },
   { id: 'mess', crew: 5, puzzle: mess, best: { 3: 30, 4: 36, 5: 44, 6: 51 } },
   { id: 'farm', crew: 3, puzzle: farm, best: { 3: 6, 4: 4, 5: 3, 6: 3 } },
   { id: 'wood', crew: 4, puzzle: wood, best: { 3: 7, 4: 5, 5: 4, 6: 4 } },

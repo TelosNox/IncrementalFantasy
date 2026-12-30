@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { runBot } from '../src/grid/bot'
 import { BIRDS, CHAPTERS, TRIALS, node, opensAfter, type ItemId, type NodeId, type TrialId } from '../src/grid/content'
 import * as E from '../src/grid/engine'
-import { FUSE, act, bestOf, canAct, fightTime, forgeSteps, moveIn, moveNow, nextUp, opposite, prey, putIn, sides, startFight, starsFor, takeOut, valueOf, type Boss, type Forge, type HeroId, type MarbleId, type Party, type Sword } from '../src/grid/puzzles'
+import { FUSE, HELPERS, act, bestOf, canAct, fightTime, fighters, forgeSteps, moveIn, moveNow, nextUp, opposite, prey, putIn, sides, startFight, starsFor, takeOut, valueOf, type Boss, type Forge, type HeroId, type MarbleId, type Party, type Sword } from '../src/grid/puzzles'
 
 const ALL = CHAPTERS[2].all
 const LAND_TRIALS = (Object.keys(TRIALS) as TrialId[]).filter((id) => TRIALS[id].chapter === 2)
@@ -145,6 +145,18 @@ describe('the bosses of the land', () => {
       expect(starsFor(boss(id), best(id, SIX)), id).toBe(3)
     }
     expect(starsFor(boss('kaboom'), best('kaboom', SIX))).toBe(3)
+  })
+  it('take one helper each, and everybody else watches', () => {
+    expect(BOSSES.map((id) => boss(id).helper)).toEqual(['herring', 'wifi', 'herring'])
+    for (const id of BOSSES) {
+      const p = boss(id), four = SIX.filter((h) => !HELPERS.includes(h)), other = HELPERS.find((h) => h !== p.helper)!
+      expect(fighters(p, SIX), id).toEqual(SIX.filter((h) => h !== other))
+      expect(best(id, [...four, other]), id).toBe(best(id, four))
+      expect(best(id, SIX), id).toBeLessThan(best(id, four))
+      expect((bestOf(p, { crew: SIX, marbles: MARBLES }).answer as HeroId[]).includes(other), id).toBe(false)
+    }
+    // In the city there is only Red Herring anyway.
+    expect(fighters(boss('roof'), SIX)).toEqual(SIX)
   })
   it('fall to pieces, sleep and go off exactly when they say so', () => {
     const p = boss('bale')

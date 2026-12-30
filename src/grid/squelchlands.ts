@@ -14,7 +14,7 @@ export const LAND: NodeDef[] = [
   { id: 'sill', name: 'Out of the window', x: 348, y: 295, hours: 30, bills: 2, art: 'window', to: ['farm'], skill: 'terrain', line: 'Before somebody asks what happened next.' },
   { id: 'farm', name: 'The farm', x: 414, y: 240, hours: 0, bills: [4, 12, 20, 30], art: 'choco_milk', to: ['bale'], line: 'Whoever catches her may ride her.', puzzle: game('farm') },
   { id: 'bale', name: 'Baron Bale', x: 470, y: 135, hours: 0, bills: [6, 14, 24, 36], art: 'kindlebale', to: ['banana', 'mint', 'mouthwash', 'road'], line: 'He stands in front of the stable. He is what was in it.',
-    puzzle: { type: 'boss', name: 'Baron Bale', art: 'kindlebale', quirk: 'heap', hp: 25, moves: ['front', 'open', 'slam', 'spikes', 'open', 'slam'], goals: [13, 10, 8], limit: 14 },
+    puzzle: { type: 'boss', name: 'Baron Bale', art: 'kindlebale', quirk: 'heap', helper: 'herring', hp: 25, moves: ['front', 'open', 'slam', 'spikes', 'open', 'slam'], goals: [13, 10, 8], limit: 14 },
   },
   { id: 'banana', name: 'Banana', x: 608, y: 122, hours: 3, bills: 0, art: 'choco_milk', to: ['road'], cost: 45, flat: true, gives: 'banana', line: 'She is free. What she eats is not.' },
   { id: 'mint', name: 'Mint', x: 541, y: 73, hours: 3, bills: 0, art: 'choco_mint', to: ['goats', 'road'], cost: 70, flat: true, needs: ['egg1'], gives: 'mint', line: 'Refreshing. Up to nine thousand feet.' },
@@ -26,7 +26,7 @@ export const LAND: NodeDef[] = [
   { id: 'mine', name: 'The Ore Snore', x: 833, y: 230, hours: 80, bills: 10, art: 'lamp', to: ['ore', 'funkus'], skill: 'guards', joins: 'barrel', line: 'A quiet mine. Somebody has to be on the night shift.' },
   { id: 'ore', name: 'Loose ore', x: 738, y: 273, hours: 80, bills: 6, art: 'ore', to: ['funkus'], skill: 'errands', gives: 'ore', line: 'Heavy, shiny, and nobody is looking.' },
   { id: 'funkus', name: 'Big Funkus', x: 912, y: 110, hours: 0, bills: [15, 28, 42, 60], art: 'funkus', to: ['valley', 'stones'], milestone: 'reunion', line: 'He sleeps in the way out. Nobody knows how he got in.',
-    puzzle: { type: 'boss', name: 'Big Funkus', art: 'funkus', quirk: 'sleeper', hp: 41, moves: ['slam', 'spikes', 'slam', 'spikes', 'spikes', 'nod'], goals: [13, 10, 8], limit: 14 },
+    puzzle: { type: 'boss', name: 'Big Funkus', art: 'funkus', quirk: 'sleeper', helper: 'wifi', hp: 41, moves: ['slam', 'spikes', 'slam', 'spikes', 'spikes', 'nod'], goals: [13, 10, 8], limit: 14 },
   },
   { id: 'valley', name: 'Fort Condo', x: 1005, y: 207, hours: 200, bills: 24, art: 'condo', to: ['wood'], skill: 'guards', road: true, line: 'The tenants meet every evening. You have to sign.' },
   { id: 'stones', name: 'Stepping stones', x: 920, y: 282, hours: 45, bills: 14, art: 'stones', to: ['wood'], skill: 'terrain', needs: ['mouthwash'], line: 'There are three stones. For a lake.' },
@@ -53,7 +53,7 @@ export const LAND: NodeDef[] = [
   { id: 'engines', name: 'The engine room', x: 131, y: 387, hours: 1500, bills: 220, art: 'engine', to: ['kaboom'], skill: 'talk', line: 'Too loud to talk. That does not stop anybody.' },
   { id: 'porthole', name: 'A stuck porthole', x: 199, y: 562, hours: 1000, bills: 0, art: 'porthole', to: ['kaboom'], skill: 'terrain', needs: ['ore', 'mouthwash'], line: 'Break it from the inside, or swim to it from the outside.' },
   { id: 'kaboom', name: 'Captain Kaboom', x: 85, y: 500, hours: 0, bills: [120, 225, 330, 450], art: 'shortfuse', to: [], milestone: 'end', line: 'He runs a tight ship. It is his temper that is short.',
-    puzzle: { type: 'boss', name: 'Captain Kaboom', art: 'shortfuse', quirk: 'fuse', hp: 36, moves: ['front', 'yawn', 'slam', 'spikes'], goals: [15, 11, 9], limit: 16 },
+    puzzle: { type: 'boss', name: 'Captain Kaboom', art: 'shortfuse', quirk: 'fuse', helper: 'herring', hp: 36, moves: ['front', 'yawn', 'slam', 'spikes'], goals: [15, 11, 9], limit: 16 },
   },
 ]
 

@@ -58,7 +58,8 @@ describe('the tall story', () => {
         const { value, brags } = bestStory(q, crew)
         const all = q.lines.map((_, from) => storyValue(q, crew, q.lines.map((_, i) => i >= from)))
         if (n === third) expect(starsFor(q, Math.max(...all)), `${id} with ${n}`).toBeLessThan(3)
-        if (old.length) expect(storyValue(q, crew, old), `${id} with ${n}`).toBeLessThan(value)
+        // Red Herring only listens to Claude's life story.
+        if (old.length && (n < 6 || q.barks !== undefined)) expect(storyValue(q, crew, old), `${id} with ${n}`).toBeLessThan(value)
         old = brags
       }
     }

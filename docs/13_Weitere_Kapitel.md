@@ -94,13 +94,15 @@ Alle liegen auf dem Pflichtweg. Beim ersten Besuch sind zwei Sterne das Höchste
 | 1 | The duck pond | **Schlange** | klein, „es ist nur ein Baby“ |
 | 2 | Claude’s life story | **Übertreiben** | die Rückblende |
 | 3 | The farm | **Vogel anlocken** | Banana wird gefangen |
-| 4 | Baron Bale | Boss | fällt nach jedem Treffer zu einem Haufen zusammen, dann trifft eine Runde lang nichts. Viele kleine Schläge lohnen sich nicht |
+| 4 | Baron Bale | Boss | fällt nach jedem Treffer zu einem Haufen zusammen, dann trifft eine Runde lang nichts. Viele kleine Schläge lohnen sich nicht. Es hilft Red Herring |
 | 5 | The Toll Worm | **Schlange** | groß |
-| 6 | Big Funkus | Boss | schläft. Solange er schläft, zählen Treffer doppelt. Claude und Barrel sind laut und wecken ihn. Danach **Klassentreffen**: die Mieterversammlung in Fort Condo |
+| 6 | Big Funkus | Boss | schläft. Solange er schläft, zählen Treffer doppelt. Claude und Barrel sind laut und wecken ihn. Es hilft Wi-Fi: Sie stiehlt den nächsten Zug des Gegners. Danach **Klassentreffen**: die Mieterversammlung in Fort Condo |
 | 7 | The edge of the wood | **Vogel anlocken** | |
 | 8 | Pick & Mix | Schmiede | fünf Plätze, das Schwert muss auf dem mittleren **ausgewogen** liegen: Was eine Seite mehr hat als die andere, zählt nicht. Der dritte Stern verlangt die neue Kugel. Warum so, steht unter der Tabelle |
 | 9 | The officers’ mess | **Übertreiben** | bringt die Kugel **Twin**: +4 auf ihrem Platz und +4 auf dem gegenüber |
-| 10 | Captain Kaboom | Boss | seine Lunte brennt fünf Runden, dann kostet es vier zusätzliche. Barrel tritt sie aus. Wi-Fi stiehlt den nächsten Zug des Gegners |
+| 10 | Captain Kaboom | Boss | seine Lunte brennt fünf Runden, dann kostet es vier zusätzliche. Barrel tritt sie aus. Es hilft Red Herring |
+
+**Je Brett nur ein Helfer mit eigener Regel** (30.12.2026, Entscheidung des Nutzers für das ganze Spiel): Wi-Fi schaut bei Baron Bale und Captain Kaboom zu, Red Herring bei Big Funkus und bei Claudes Lebensgeschichte. Alle Grenzen und Sterne bleiben, denn für keinen dritten Stern braucht man dort beide. Ausnahme ist die Offiziersmesse. Abwägung und Verworfenes in [14_Spielideen.md](14_Spielideen.md) „Eine Hilfsfigur im ganzen Spiel“.
 
 **Kein Standardgriff an der Schmiede** (Rückmeldungen des Nutzers, 28.12.2026: „Double Twin Echo ist eine brutale Kombination“, nach dem Verschieben der Verbindung „Twin Echo ist die Mega-Combo“, dann: „Wenn der verbundene Slot mehr schadet, als dass er nützt, dann einfach weg damit. Oder ändere die Regeln.“). Die verbundenen Plätze sind gestrichen, Twin wirkt anders, und das Schwert muss ausgewogen sein.
 

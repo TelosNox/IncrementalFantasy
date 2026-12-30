@@ -4,7 +4,7 @@
   import { HEROES } from '../content'
   import Frame from '../../squelch/Frame.svelte'
   import Goals from '../Goals.svelte'
-  import { ACTS, BOOM, FUSE, HIT, act, canAct, fightTime, moveIn, moveNow, nextUp, overAt, prey, startFight, type Boss, type HeroId, type Move, type Quirk } from '../puzzles'
+  import { ACTS, BOOM, FUSE, HIT, act, canAct, fightTime, fighters, moveIn, moveNow, nextUp, overAt, prey, startFight, type Boss, type HeroId, type Move, type Quirk } from '../puzzles'
   import { store } from '../store.svelte'
 
   let { p }: { p: Boss } = $props()
@@ -95,7 +95,7 @@
 </div>
 </div>
 <div class="acts g-pieces">
-  {#each crew as id (id)}
+  {#each fighters(p, crew) as id (id)}
     {@const up = canAct(f, id)}
     {@const next = act(p, f, id, opener)}
     {@const more = fightTime(next) - fightTime(f)}

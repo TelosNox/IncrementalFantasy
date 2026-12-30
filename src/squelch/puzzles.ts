@@ -17,7 +17,7 @@ const SIDES: XY[] = [[1, 0], [-1, 0], [0, 1], [0, -1]]
 
 export interface Line { plain: string; brag: string; size: number }
 /** Claude tells it from top to bottom. Every brag has to be bigger than the last one, or they yawn. */
-export interface Story { type: 'story'; name: string; lines: Line[]; /** Wi-Fi sells this line twice. */ twice: number; /** Red Herring barks before this line, and everybody forgets. */ barks: number; goals: Goals }
+export interface Story { type: 'story'; name: string; lines: Line[]; /** Wi-Fi sells this line twice. */ twice: number; /** Red Herring barks before this line, and everybody forgets. Without it he just listens. */ barks?: number; goals: Goals }
 /** After so many lines without applause Barrel is asleep. He snores, and everybody forgets how big the last brag was. */
 export const DULL = 2
 export interface Told { /** A brag has to be bigger than this. */ bar: number; got: number; /** Barrel falls asleep here. */ asleep: boolean }

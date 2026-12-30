@@ -148,7 +148,7 @@ export function serve(p: Bar, crew: HeroId[], order: number[]): Served[] {
 export type Move = 'open' | 'spikes' | 'slam' | 'front' | 'back' | 'yawn' | 'heap' | 'asleep' | 'nod'
 /** What only this one boss does. heap: falls to pieces after every hit. sleeper: sleeps from the start until somebody is loud. fuse: goes off if nobody steps on it. */
 export type Quirk = 'heap' | 'sleeper' | 'fuse'
-export interface Boss { type: 'boss'; name: string; art: string; hp: number; moves: Move[]; quirk?: Quirk; goals: Goals; /** Rounds after which it gives up out of boredom. */ limit: number }
+export interface Boss { type: 'boss'; name: string; art: string; hp: number; moves: Move[]; quirk?: Quirk; /** The only one of the helpers who takes part. The others watch. */ helper?: HeroId; goals: Goals; /** Rounds after which it gives up out of boredom. */ limit: number }
 
 export interface Act { name: string; about: string }
 /** Everybody has exactly one thing they do. */
@@ -160,6 +160,10 @@ export const ACTS: Record<HeroId, Act> = {
   herring: { name: 'False trail', about: 'next round it turns away. Every 4 rounds' },
   wifi: { name: 'Pinch', about: 'steals its next move' },
 }
+/** Claude, Tofa, Air is... and Barrel take part everywhere, and of these never more than one with a rule of their own. */
+export const HELPERS: HeroId[] = ['wifi', 'herring']
+/** Who takes part in this fight. */
+export const fighters = (p: Boss, crew: HeroId[]): HeroId[] => crew.filter((id) => !p.helper || id === p.helper || !HELPERS.includes(id))
 export interface Fight {
   hp: number; round: number; hits: number; ready: boolean; stunned: boolean; turned: boolean
   /** Moves Wi-Fi has stolen so far. */
@@ -294,11 +298,12 @@ function richest(p: Reactor | Forge | Bar, party: Party): Best {
 /** Round by round, keeping every different state once. */
 function quickest(p: Boss, party: Party): Best {
   let best: Best = { value: p.limit * 2, answer: [] }
+  const crew = fighters(p, party.crew)
   let states = new Map<string, { f: Fight; answer: HeroId[] }>([['', { f: startFight(p), answer: [] }]])
   for (let round = 0; round < p.limit; round++) {
     const next: typeof states = new Map()
     for (const { f, answer } of states.values()) {
-      for (const id of party.crew) {
+      for (const id of crew) {
         if (!canAct(f, id)) continue
         const q = act(p, f, id, party.opener)
         const all = [...answer, id]

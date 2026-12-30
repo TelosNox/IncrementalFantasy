@@ -20,7 +20,7 @@ Stand 27.12.2026. **Reine Ideensammlung, bewusst oberflächlich.** Zuerst das Th
 
 | | Regel | Was ein neuer Freund ändert |
 |---|---|---|
-| **The tall story** (Kalm) | Ein Klick auf einen Satz lässt Claude übertreiben. Erzählt wird von oben nach unten, jede Übertreibung muss größer sein als die letzte, sonst gähnen alle | **Barrel** schläft jedes Mal ein, wenn zwei Sätze hintereinander keinen Applaus bekommen, dann vergessen alle die letzte Übertreibung. **Wi-Fi** verkauft einen Satz doppelt. **Red Herring** bellt einmal an fester Stelle |
+| **The tall story** (Kalm) | Ein Klick auf einen Satz lässt Claude übertreiben. Erzählt wird von oben nach unten, jede Übertreibung muss größer sein als die letzte, sonst gähnen alle | **Barrel** schläft jedes Mal ein, wenn zwei Sätze hintereinander keinen Applaus bekommen, dann vergessen alle die letzte Übertreibung. **Wi-Fi** verkauft einen Satz doppelt. **Red Herring** bellt einmal an fester Stelle, aber nur in der Offiziersmesse (seit 30.12.2026) |
 | **The snake** | Du gehst einen Schritt, sie zwei, zuerst seitwärts. Bäume halten sie auf | steht ihr an einer festen Stelle im Weg. Claude kommt vorbei |
 | **The bird** | Grünzeug auslegen. Der nächste Vogel, der es in gerader Linie sieht, läuft hin. Banana soll in den Stall | hält einen der anderen Vögel fest. Der Spieler wählt zuerst, welchen, erst danach gibt es Grünzeug |
 
@@ -30,7 +30,7 @@ Stand 27.12.2026. **Reine Ideensammlung, bewusst oberflächlich.** Zuerst das Th
 
 | | drei | + Barrel | + Wi-Fi | + Red Herring | ein, zwei, drei Sterne |
 |---|---|---|---|---|---|
-| Claude’s life story (Applaus) | **33** | 39 | 46 | 52 | 24, 32, 45 |
+| Claude’s life story (Applaus) | **33** | 39 | 46 | 46 | 24, 32, 45 |
 | The officers’ mess (Applaus) | 30 | 36 | **44** | 51 | 28, 40, 48 |
 | The farm (Grünzeug) | **6** | 4 | 3 | 3 | 9, 6, 4 |
 | The edge of the wood (Grünzeug) | 7 | **5** | 4 | 4 | 9, 6, 4 |
