@@ -86,7 +86,7 @@
           {#if E.isBack(g, o.id)}<small>Takes no time. You are done there for this run</small>{:else if !o.needs}<small>{#if n.skill && g.reunions}<Icon name={n.skill} size={14} title={SKILLS[n.skill]} />{:else}<TypeIcon type={typeOf(o.id)} size={14} />{/if}
             {n.skill && g.reunions && typeOf(o.id) === 'way' ? SKILLS[n.skill] : TYPES[typeOf(o.id)].name}{#if heart}, runs itself{/if}</small>{/if}
           {#if slow}<small class="first">What you know takes too long now. Find something better</small>{/if}
-          {#if have === 'planks'}<small class="uses">Uses up your planks</small>{/if}
+          {#if have === 'planks'}<small class={n.spares ? undefined : 'uses'}>{n.spares ? 'You keep your planks' : 'Uses up your planks'}</small>{/if}
           {#if way.length > 1}<small>All {way.length} stops this way: {h(way.reduce((n, q) => n + E.hoursOf(g, q), 0))}, +{way.reduce((n, q) => n + E.billsOf(q), 0)} Bills</small>{/if}
           {#each way.flatMap((q) => (E.isNamed(g, q) && node(q).gives ? [node(q).gives!] : [])) as item (item)}<small class="gives"><Pic name={item} size={16} /> <b>{ITEMS[item].name}</b>: {aboutOf(g.chapter, item)}</small>{/each}
           {#if n.road}{@const by = g.run.items.find((q) => BIRDS.includes(q)) === 'banana' || E.has(g, 'boots') || E.has(g, 'buggy')}<small class="road">A road{by ? `: ${Math.round((1 - E.onRoad(g)) * 100)} % less with ${E.has(g, 'banana') ? 'Banana' : E.has(g, 'buggy') ? 'the buggy' : 'your boots'}${E.has(g, 'banana') && E.has(g, 'boots') ? ' and your boots' : ''}` : ''}</small>{/if}

@@ -328,7 +328,7 @@ export function behind(g: Game, id: NodeId, stars: number): Pick<Run, 'at' | 'h'
   const { run } = g
   const items = [...run.items]
   // Planks are only used up if nothing else would do.
-  if (needs?.includes('planks') && !needs.some((item) => item !== 'planks' && has(g, item))) items.splice(items.indexOf('planks'), 1)
+  if (needs?.includes('planks') && !node(id).spares && !needs.some((item) => item !== 'planks' && has(g, item))) items.splice(items.indexOf('planks'), 1)
   if (gives && !LASTING.includes(gives) && (gives === 'planks' || !items.includes(gives))) items.push(gives)
   const hours = hoursOf(g, id, stars)
   const h = run.h - hours

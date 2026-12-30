@@ -32,7 +32,7 @@ export const BIRDS: ItemId[] = ['banana', 'mint', 'mouthwash']
 export const LASTING: ItemId[] = ['suit', 'egg1', 'egg2', 'pass', 'chart']
 /** Everything else is gone when the Meteor falls. Planks are gone as soon as something is built from them. */
 export const ITEMS: Record<ItemId, { name: string; about: string }> = {
-  planks: { name: 'Planks', about: 'builds one thing' },
+  planks: { name: 'Planks', about: 'get you across once, and spare one for a cart' },
   cart: { name: 'Handcart', about: 'ways take 25 % less time' },
   opener: { name: 'Can opener', about: 'swings go through steel' },
   suit: { name: 'Diving suit', about: 'opens the canal, for good' },
@@ -130,6 +130,8 @@ export interface NodeDef {
   port?: true
   /** Whoever goes there has an empty purse afterwards. */
   broke?: true
+  /** Planks have to be there, but enough of them are left over for something else. */
+  spares?: true
   /** What helps on this way. After the class reunion somebody can teach it to everybody. */
   skill?: Kind
   puzzle?: Puzzle
@@ -174,7 +176,7 @@ const CITY: NodeDef[] = [
   { id: 'forge1', name: 'Honest Hammer', x: 578, y: 216, hours: 0, bills: [6, 14, 24, 36], art: 'sword', to: ['toll', 'queue', 'cart'], line: 'The sword is too small. It always is.',
     puzzle: { type: 'forge', sockets: 3, goals: [13, 18, 20] },
   },
-  { id: 'cart', name: 'A pile of wheels', x: 556, y: 114, hours: 3, bills: 0, art: 'cart', to: ['toll', 'queue'], flat: true, needs: ['planks'], gives: 'cart', line: 'Three planks, four wheels, five opinions.' },
+  { id: 'cart', name: 'A pile of wheels', x: 556, y: 114, hours: 3, bills: 0, art: 'cart', to: ['toll', 'queue'], flat: true, needs: ['planks'], spares: true, gives: 'cart', line: 'One plank, four wheels, five opinions.' },
   { id: 'toll', name: 'Toll gate', x: 662, y: 60, hours: 3, bills: 0, art: 'safeguard', to: ['reactor2'], cost: 110, flat: true, line: 'Exact change only.' },
   { id: 'queue', name: 'The queue', x: 664, y: 164, hours: 190, bills: 8, art: 'queue', to: ['reactor2'], skill: 'talk', line: 'For those who do not want to pay. That is everybody.' },
   { id: 'reactor2', name: 'Reactor No. 2', x: 738, y: 88, hours: 0, bills: [8, 20, 34, 52], art: 'reactor', to: ['gap', 'catwalk', 'tools'], marble: { id: 'finale', stars: 2 }, line: 'The same green tea. Now with foam.',
@@ -190,7 +192,7 @@ const CITY: NodeDef[] = [
     puzzle: { type: 'boss', name: 'Fort Knoxious', art: 'fort_knoxious', hp: 25, moves: ['spikes', 'slam', 'front', 'front'], goals: [13, 9, 8], limit: 14 },
   },
   { id: 'cellar', name: 'The flower cellar', x: 668, y: 370, hours: 60, bills: 8, art: 'airis', to: ['haggle', 'garden'], skill: 'terrain', joins: 'airis', line: 'Claude landed on the tulips.' },
-  { id: 'garden', name: 'A bed of flowers', x: 738, y: 438, hours: 0, bills: 0, art: 'flower', to: ['haggle'], skill: 'errands', times: [220, 1000, 2000, 4000, 8000], line: 'The Meteor slows down to have a look.' },
+  { id: 'garden', name: 'A bed of flowers', x: 738, y: 438, hours: 0, bills: 0, art: 'flower', to: ['haggle'], skill: 'errands', times: [220, 1000, 2200, 4400, 8800], line: 'The Meteor slows down to have a look.' },
   { id: 'haggle', name: 'A pushy salesman', x: 496, y: 350, hours: 200, bills: 38, art: 'blando', to: ['forge2'], skill: 'talk', line: 'He sells insurance against Meteors.' },
   { id: 'forge2', name: 'Sword & Sandwich', x: 372, y: 347, hours: 0, bills: [32, 72, 110, 158], art: 'sword', to: ['bar2'], line: 'Four holes now. In both.',
     puzzle: { type: 'forge', sockets: 4, goals: [20, 27, 30] },
@@ -204,7 +206,7 @@ const CITY: NodeDef[] = [
       ],
     },
   },
-  { id: 'dress', name: 'The dress code', x: 172, y: 300, hours: 1500, bills: 60, art: 'stache', to: ['bar2'], skill: 'errands', gives: 'suit', once: true, line: 'One outfit left in Claude’s size.' },
+  { id: 'dress', name: 'The dress code', x: 172, y: 300, hours: 1600, bills: 60, art: 'stache', to: ['bar2'], skill: 'errands', gives: 'suit', once: true, line: 'One outfit left in Claude’s size.' },
   { id: 'harbour', name: 'The harbour', x: 110, y: 584, hours: 140, bills: 10, art: 'anchor', to: ['boat'], skill: 'talk', line: 'A sailor owes Barrel a favour. Barrel forgot why.' },
   { id: 'smokers', name: 'Smokers’ corner', x: 236, y: 490, hours: 70, bills: 0, art: 'caffiend', to: ['jam', 'site', 'canal'], skill: 'talk', gives: 'clerk', line: 'A clerk has been on a break since Tuesday.' },
   { id: 'jam', name: 'Rush hour', x: 560, y: 448, hours: 240, bills: 45, art: 'skates', to: ['plaza'], skill: 'errands', line: 'Nothing moves. Except Tofa.' },

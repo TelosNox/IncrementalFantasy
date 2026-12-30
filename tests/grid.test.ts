@@ -288,16 +288,17 @@ describe('what is worth it', () => {
     }
     return n
   }
-  it('depends on how far a run is meant to go: no planks, planks for the catwalk, planks for a cart', () => {
-    const none = (to: NodeId[]) => [...START_WAY, 'tunnel', 'bar1', 'forge1', 'queue', 'reactor2', ...to] as NodeId[]
-    const gap = (to: NodeId[]) => [...START_WAY, ...ROOFS, 'queue', 'reactor2', ...to] as NodeId[]
-    const cart = (to: NodeId[]) => [...START_WAY, ...ROOFS, 'cart', 'queue', 'reactor2', ...to] as NodeId[]
+  it('depends on how far a run is meant to go: no planks, planks for the catwalk, and a cart as well', () => {
+    const none = (to: NodeId[]) => [...START_WAY, 'tunnel', 'bar1', 'forge1', 'toll', 'reactor2', ...to] as NodeId[]
+    const gap = (to: NodeId[]) => [...START_WAY, ...ROOFS, 'toll', 'reactor2', ...to] as NodeId[]
+    const cart = (to: NodeId[]) => [...START_WAY, ...ROOFS, 'cart', 'toll', 'reactor2', ...to] as NodeId[]
     // The level makes everything quicker, but not another way the best one.
     for (const exp of [0, 600, strong]) {
       const best = (a: NodeId[], b: NodeId[], c: NodeId[]) => [a, b, c].map((p) => takes(p, exp)).map((n, _, all) => n === Math.min(...all))
       expect(best(none([]), gap([]), cart([])), 'to Reactor No. 2').toEqual([true, false, false])
-      expect(best(none(['catwalk', 'bridge']), gap(['gap', 'bridge']), cart(['catwalk', 'bridge'])), 'to Fort Knoxious').toEqual([false, true, false])
-      expect(best(none(['catwalk', 'bridge', ...BLAND]), gap(['gap', 'bridge', ...BLAND]), cart(['catwalk', 'bridge', ...BLAND])), 'to Blandzilla').toEqual([false, false, true])
+      // Only one short way is left for the cart there, so it wins nothing.
+      expect(best(none(['catwalk', 'bridge']), gap(['gap', 'bridge']), cart(['gap', 'bridge'])).slice(0, 2), 'to Fort Knoxious').toEqual([false, true])
+      expect(best(none(['catwalk', 'bridge', ...BLAND]), gap(['gap', 'bridge', ...BLAND]), cart(['gap', 'bridge', ...BLAND])), 'to Blandzilla').toEqual([false, false, true])
     }
   })
   it('makes the climb in the tower depend on how somebody got in', () => {
@@ -316,7 +317,7 @@ describe('what is worth it', () => {
     expect([at(['planks']), at(['ladder'])]).toEqual([['board'], ['board', 'cleaners']])
     expect(from('site', 'plaza', 'reception', 'lab', 'express', 'reactor3', 'cleaners')).toBeLessThan(from('jam', 'plaza', 'reception', 'lab', 'express', 'reactor3', 'board'))
   })
-  it('uses planks up, but only if nothing else does it', () => {
+  it('uses planks up, but only if nothing else does it, and not for the cart', () => {
     const at = (items: E.Run['items']) => {
       const g = started({ done: everything, exp: strong })
       Object.assign(g.run, { at: 'plaza', items })
@@ -327,10 +328,12 @@ describe('what is worth it', () => {
     Object.assign(g.run, { at: 'forge1', items: ['planks'] })
     const before = E.hoursOf(g, 'queue')
     visit(g, 'cart')
-    expect([g.run.items, E.hoursOf(g, 'queue') / before, E.hoursOf(g, 'toll')]).toEqual([['cart'], E.TUNE.cart, 3])
-    // One pile of planks, one thing.
+    expect([g.run.items, E.hoursOf(g, 'queue') / before, E.hoursOf(g, 'toll')]).toEqual([['planks', 'cart'], E.TUNE.cart, 3])
+    // The planks left over lead over the catwalk, and then they are gone.
     Object.assign(g.run, { at: 'reactor2' })
-    expect(E.options(g).find((o) => o.id === 'gap')).toMatchObject({ ok: false, needs: ['planks'] })
+    expect(E.options(g).find((o) => o.id === 'gap')).toMatchObject({ ok: true, needs: null })
+    visit(g, 'gap')
+    expect(g.run.items).toEqual(['cart'])
   })
   it('says what the handcart would have saved on the last way, and nothing if that ended before', () => {
     const last = (path: NodeId[]) => ({ path, got: 0, news: 0 })
@@ -1234,7 +1237,7 @@ describe('the pace', () => {
       expect(coffee - lab).toBeGreaterThan(0)
       expect(roof - lab).toBeGreaterThan(3)
       // And there is something new on nearly every one of them.
-      expect(l.trips.slice(lab, roof).filter((t) => !t.news).length).toBeLessThan(2)
+      expect(l.trips.slice(lab, roof).filter((t) => !t.news).length).toBeLessThan(3)
       expect(l.hand.reactor3).toBeGreaterThan(2)
       // Counted in runs, so that it does not matter how long somebody cheers.
       expect(roof - bridge).toBeGreaterThan(14)
@@ -1246,7 +1249,7 @@ describe('the pace', () => {
       // Whoever stood right below the roof on the run before knows the longest way by now, and that takes half as long.
       const knew = ['board', 'cleaners'].includes(trips.at(-2)!.path.at(-1)!)
       expect(spare).toBeGreaterThan(0)
-      expect(spare).toBeLessThan(knew ? 60 : 16)
+      expect(spare).toBeLessThan(knew ? 60 : 20)
       expect([E.miles(g), g.last!.out]).toEqual([0, g.best])
     }
   })

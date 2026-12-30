@@ -12,7 +12,7 @@ Stand 30.12.2026. Seit diesem Tag ist das hier das Spiel und die Startseite (`in
 
 - **Alles ist ein Knoten.** Jeder zeigt Tätigkeit, Stunden und Ertrag, manche verlangen einen Gegenstand oder Bills. Auch jede Wahl ist ein eigener Knoten: zahlen, bauen, kaufen, jemanden mitnehmen. Der Plan nennt deshalb nur Orte, nie, was man dort tut (Vorgabe des Nutzers, 26.12.2026).
 - **Ein Lauf hat 100 Stunden**, dann fällt der Meteor. Die Gruppenstufe bleibt. Bills und Gekauftes sind weg, nur der Taucheranzug bleibt.
-- **Gegenstände gelten für einen Lauf.** Bretter sind verbraucht, sobald etwas daraus gebaut ist. Mengen gibt es keine: Ein Ort gibt immer genau so viel, wie ein Bau braucht.
+- **Gegenstände gelten für einen Lauf.** Bretter sind verbraucht, sobald etwas daraus gebaut ist, nur der Handkarren lässt genug übrig (§3). Mengen gibt es keine: Ein Ort gibt immer genau so viel, wie ein Bau braucht.
 - **Alle zehn Rätsel liegen auf dem Hauptweg** und werden gleich entlohnt: Bills nach Sternen, weniger Stunden, eine Memory je neuem Stern. Einen weiteren Bonus gibt es nirgends (Entscheidung des Nutzers, 26.12.2026). Vorher waren die Schmieden als Einzige freiwillig, brachten keine Bills und dafür ein Schwert für genau einen Boss. Der Umweg lohnte sich mit drei Kugeln nicht und mit vier gerade so. Das Schwert ist jetzt immer gleich stark.
 - **Sterne und Stufe haben getrennte Aufgaben:** Bei Rätseln zählen nur die Sterne (0, 1, 2, 3 Sterne kosten 20, 10, 5, 1 Stunden, überall gleich). Die Stufe macht nur die Wege schneller, alle gleichmäßig.
 - **Rätsel sind von Hand gebaut und fest.** Derselbe Knoten ist immer dasselbe Rätsel. Dieselbe Spielart kommt später wieder, anders und schwerer: drei Reaktoren, drei Bosse, zwei Bars, zwei Schmieden.
@@ -76,7 +76,7 @@ Anlass (Rückmeldung 26.12.2026): Zuerst gab es nur noch eine echte Wahl. Danach
 |---|---|
 | Nach Vaultron | Dächer: länger, bringen **Bretter**. Tunnel: kurz, bringt nichts |
 | Bar Cloud Nine | **Dirty dishes:** Stunden gegen 45 Bills |
-| Honest Hammer | **A pile of wheels:** Bretter zum Handkarren, alle Wege danach 25 % kürzer |
+| Honest Hammer | **A pile of wheels:** 3 Stunden für einen Handkarren, alle Wege danach 25 % kürzer. Braucht Bretter, verbraucht sie aber nicht |
 | Danach | **Zoll:** 110 Bills, 3 Stunden. **The queue:** umsonst, lang |
 | Reactor No. 2 | **Hardware store:** Dosenöffner für 60 Bills. Ohne ihn gibt es bei Fort Knoxious keine 3 Sterne, bis alle fünf Figuren dabei sind, und bei Blandzilla nie. Auswendig zählt immer der Bestwert: einmal mit Öffner 3 Sterne holen, lernen, danach den Laden auslassen (Idee des Nutzers, 26.12.2026) |
 | Danach | **Broken catwalk:** Bretter drüberlegen, sehr kurz. **Along the pipes:** lang, geht immer |
@@ -89,13 +89,24 @@ Anlass (Rückmeldung 26.12.2026): Zuerst gab es nur noch eine echte Wahl. Danach
 | Labor nach oben | **Fifty-nine floors:** die Treppe, sehr lang, geht immer. **The executive lift:** 2 Stunden, nur mit dem Besucherausweis vom Empfang. Wer unten den langen Weg nimmt, spart ihn oben |
 | Reactor No. 3 | **Window cleaners:** mit Leiter oder Brettern. **Board meeting:** länger, braucht nichts, 220 Bills. Ein Satz Bretter reicht für das Fenster unten oder die Gondel oben, die Leiter für beides |
 
-**Die Bretter sind die Kernentscheidung.** Ein Satz, drei Verwendungen, und welche passt, hängt vom Ziel des Laufs ab. Ein Test prüft das auf drei Gruppenstufen:
+**Die Bretter sind die Kernentscheidung.** Ob man sie holt und ob sich der Handkarren dazu lohnt, hängt vom Ziel des Laufs ab. Ein Test prüft das auf drei Gruppenstufen:
 
 | Ziel | am schnellsten |
 |---|---|
 | Reactor No. 2 | keine Bretter holen |
 | Fort Knoxious | Bretter für den Catwalk |
-| Blandzilla | Bretter für den Handkarren |
+| Blandzilla | Bretter für beides, Handkarren und Catwalk |
+
+**Der Handkarren verbraucht die Bretter nicht mehr** (Frage und Entscheidung des Nutzers, 31.12.2026: „Warum sollte ich hier A pile of wheels wählen?“). Vorher fehlten sie danach am Catwalk, und der lange Weg dort kostete mehr, als der Karren je einbrachte. Gespart auf dem schnellsten Weg, Stufe 8 mit drei Figuren:
+
+| Lauf bis | vorher | jetzt |
+|---|---|---|
+| Fort Knoxious | −33 h | −2 h |
+| Sword & Sandwich | −19 h | +11 h |
+| Company square | −9 h | +21 h |
+| Ende | +128 h | +159 h |
+
+Für einen kurzen Lauf lässt man ihn also stehen, für einen langen nimmt man ihn mit. **Damit ist überholt,** dass ein Satz Bretter nur für eines von beidem reicht: Zwischen Karren und Catwalk wählt man nicht mehr. Für Catwalk, Fenster und Gondel gilt es weiter. Verworfen: ein stärkerer Karren (halbe Wege), er wäre bis Fort Knoxious eine Falle geblieben (−20 h). Und 20 statt 25 %: Bis Sword & Sandwich und Company square spart er damit rund ein Viertel weniger, und genau dort soll er sich jetzt lohnen.
 
 **Warum der Plan dabei gültig bleibt:** Die Stufe macht alle Wege gleich viel schneller, sie dreht die Reihenfolge nicht um. Neu zu überlegen ist erst, wenn der Lauf weiter führen soll. Nur Spezialitäten verschieben die Grenzen etwas.
 
@@ -103,21 +114,21 @@ Anlass (Rückmeldung 26.12.2026): Zuerst gab es nur noch eine echte Wahl. Danach
 
 | | zügig | langsam |
 |---|---|---|
-| Dächer | 20 von 26 | 25 von 34 |
-| Geschirr | 5 von 23 | 9 von 30 |
-| Handkarren | 4 von 23 | 4 von 29 |
-| Zoll zahlen | 18 von 23 | 10 von 29 |
-| Dosenöffner | 10 von 19 | 11 von 23 |
-| Catwalk mit Brettern | 12 von 19 | 18 von 23 |
-| Hafen | 1 von 12 | 4 von 14 |
-| Kanal | 6 von 12 | 2 von 14 |
-| Empfang | 2 von 11 | 5 von 12 |
-| Fenster | 7 von 11 | 4 von 12 |
+| Dächer | 21 von 26 | 24 von 32 |
+| Geschirr | 5 von 24 | 9 von 28 |
+| Handkarren | 7 von 21 | 7 von 24 |
+| Zoll zahlen | 19 von 20 | 10 von 23 |
+| Dosenöffner | 11 von 18 | 9 von 21 |
+| Catwalk mit Brettern | 15 von 17 | 18 von 20 |
+| Hafen | 1 von 13 | 3 von 12 |
+| Kanal | 6 von 13 | 2 von 12 |
+| Empfang | 4 von 10 | 4 von 11 |
+| Fenster | 4 von 10 | 4 von 11 |
 | Sandwich | 5 von 6 | 6 von 6 |
 
-**Einschränkung:** Den Handkarren nehmen beide selten, die Schlange statt des Zolls der zügige nur einmal. Das Sandwich ist fast immer richtig, weil am Ende genug Bills da sind, auch bei 600 Bills. Das ist also noch keine Entscheidung. Ob es sich nach Entscheidung anfühlt, zeigt nur das Spielen.
+**Einschränkung:** Die Schlange statt des Zolls nimmt der zügige nur einmal. Der Catwalk mit Brettern ist fast immer richtig, seit der Karren sie nicht mehr verbraucht. Das Sandwich ist fast immer richtig, weil am Ende genug Bills da sind, auch bei 600 Bills. Das ist also noch keine Entscheidung. Ob es sich nach Entscheidung anfühlt, zeigt nur das Spielen.
 
-**Erst umständlich, dann leicht** (Vorgabe des Nutzers, 26.12.2026): Der Anzug macht den Hafen überflüssig, und das ist gewollt. Dafür muss er spät kommen. Mit 500 Stunden war er beim zweiten Besuch an der zweiten Bar bezahlbar, beim Nutzer wie bei beiden Testspielern. Mit 1500 schafft ihn der zügige beim vierten, der langsame beim siebten Besuch, wenn sie ihn zuerst wollen. Wer Botengänge lernt, bekommt ihn früher. Seit dem Ausbau des Turms haben ihn beide vor dem Ende, wenn sie ihn einfach nebenbei nehmen: beim 6. und beim 11. von 12 und 14 Besuchen. Verworfen: ein Wrack im Kanal als Belohnung, damit der Hafen nützlich bleibt.
+**Erst umständlich, dann leicht** (Vorgabe des Nutzers, 26.12.2026): Der Anzug macht den Hafen überflüssig, und das ist gewollt. Dafür muss er spät kommen. Mit 500 Stunden war er beim zweiten Besuch an der zweiten Bar bezahlbar, beim Nutzer wie bei beiden Testspielern. Mit 1600 schafft ihn der zügige beim vierten, der langsame beim neunten Besuch, wenn sie ihn zuerst wollen (bis 31.12.2026 waren es 1500, mit dem besseren Handkarren wäre er beim dritten dran gewesen). Wer Botengänge lernt, bekommt ihn früher. Seit dem Ausbau des Turms haben ihn beide vor dem Ende, wenn sie ihn einfach nebenbei nehmen: beim 7. und beim 11. von je 13 Besuchen. Verworfen: ein Wrack im Kanal als Belohnung, damit der Hafen nützlich bleibt.
 
 Die Baustelle war mit 340 Stunden nie die beste Wahl. Mit 240 dauert sie so lang wie Rush hour und bringt Bretter statt mehr Bills.
 
@@ -126,9 +137,9 @@ Die Baustelle war mit 340 Stunden nie die beste Wahl. Mit 240 dauert sie so lang
 | | Preise | zügig | langsam |
 |---|---|---|---|
 | vorher | 40, 96, 230, 553, 1327 | 0, 1, 2, 3, 4 | 0, 1, 2, 3, 5 |
-| **jetzt** | 220, 1000, 2000, 4000, 8000 | 1, 3, 8, 9 | 2, 5, 9, 14 |
+| **jetzt** | 220, 1000, 2200, 4400, 8800 | 1, 3, 5, 17, 24 | 1, 3, 9, 15, 28 |
 
-Das dritte und vierte kommen beim zügigen direkt nacheinander, wenn er vorher Botengänge gelernt hat. Das fünfte hat in der gemessenen Zeit von 70 Minuten keiner der beiden geschafft.
+Bis 31.12.2026 kosteten die letzten drei 2000, 4000 und 8000. Mit dem besseren Handkarren kam das dritte Beet sonst direkt nach dem zweiten.
 
 Weil ein Beet jetzt fast einen Lauf kostet, bringt es 5 statt 2 Stunden. Mit 2 Stunden wäre es ein schlechter Kauf. Ob jemand alle Beete gießt oder keines, macht bis zum Ende höchstens gut zwei Minuten aus. Verworfen: eine feste Wartezeit zwischen zwei Beeten (eine Sperre statt einer Entscheidung).
 
@@ -240,7 +251,7 @@ Der Nutzer will ausdrücklich keine Kopie. Eigene Karte, eigene Namen, eigene R�
 | 2 Zu früh automatisieren | erst nach dem ersten Klassentreffen, ein Ort nach dem anderen |
 | 3 Nur größere Zahlen | neue Orte, Leute, Kugeln und Wege statt nur Stufen |
 | 4 Zu viel auf einmal | vier Tätigkeiten, vier Spielarten, „By heart“ öffnet später. Neue Dinge kommen einzeln und nur dort, wo jemand schon war. An der zweiten Bar liegen aber bis zu sechs Möglichkeiten zugleich. Nach dem ersten Treffen liegen elf Käufe da, aber in drei Gruppen mit je einer Frage: weiter laufen, Aufgabe abgeben, schneller werden |
-| 5 Eine Wahl ist immer die beste | ein Test prüft, dass jede Gabelung auf mehr als eine Art genommen wird und jeder Zusatz mal ja, mal nein. **Offen:** Handkarren und Schlange werden selten gewählt, siehe §3 |
+| 5 Eine Wahl ist immer die beste | ein Test prüft, dass jede Gabelung auf mehr als eine Art genommen wird und jeder Zusatz mal ja, mal nein. **Offen:** Die Schlange wird selten gewählt, siehe §3 |
 | 6 Sinnlose Neustarts | bekannte Orte kosten nach dem Treffen die halbe Zeit, und wer vor etwas Neuem scheitert, erkundet es |
 | 7 Dünnes Ende | besser: vom Labor bis zum Ende 5 bis 6 Läufe, danach Meilensteine und Challenges. **Offen:** Vor dem ersten Sieg spielt man Blandzilla nur einmal |
 | 8 Klicks ohne Entscheidung | **offen:** der Weg bis Halt 4 ist jedes Mal gleich, bis die Wegplanung kommt |
@@ -290,7 +301,7 @@ Die letzten beiden (20 und 15 Stunden) hat in dieser Zeit keiner geschafft. Sie 
 |---|---|---|---|---|
 | **Not a single Bill:** kein Zoll, keine Läden | Lauf 4, 9 min | Lauf 4, 16 min | Bretter | 2 h, später 1 h |
 | **No fourth Meteor:** vor dem vierten Meteor hinaus | Lauf 3, 9 min | Lauf 4, 16 min, gerade so | Besucherausweis | 6 h, später 2 h |
-| **Two stay at home:** nur drei, frei gewählt | Lauf 4, 9 min | Lauf 6, 18 min | Handkarren | 5 h, später 4 h |
+| **Two stay at home:** nur drei, frei gewählt | Lauf 4, 9 min | Lauf 6, 18 min | Handkarren | 3 bis 4 h (vor dem 31.12.2026 5 h) |
 
 - **Mit drei Figuren wird jedes der zehn Rätsel ein anderes.** Die Lösungen aus der Stadt passen dort nicht.
 - **Offen:** Die Bretter sind das schwächste Fundstück.
