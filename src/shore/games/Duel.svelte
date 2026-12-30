@@ -2,6 +2,7 @@
   // A boss. On top everything it is going to do, on the right the four places, always the same ones.
   import { onDestroy } from 'svelte'
   import Backdrop from '../../grid/Backdrop.svelte'
+  import Sign, { signOf } from '../../grid/Sign.svelte'
   import type { Fight, Move } from '../../grid/puzzles'
   import { art } from '../../journey/draw'
   import Frame from '../../squelch/Frame.svelte'
@@ -48,6 +49,7 @@
     return { r, does, who: gone?.who ?? null, lost: gone ? duelTime(gone.f) - duelTime(was.f) - 1 : 0, helper: helperIn(p, crew, r), dazed: was && does === 'open' && was.f.stunned }
   }))
 
+  const sign = $derived(signOf(now, f.stunned, helperIn(p, crew, f.round) === 'vincent'))
   /** From behind a swing counts twice. Barrel’s bash does not. */
   const twice = (place: Place): boolean => now === 'back' && !over && place === 'strike'
   function play(id: Fighter) {
@@ -92,9 +94,8 @@
         {#if !over && now === 'spikes'}<svg class="behind" viewBox="-70 -60 140 120" aria-hidden="true">{#each Array(14) as _, i (i)}<path d="M-9 -38L0 -60L9 -38z" transform="rotate({(i / 14) * 360})" fill={i % 2 ? '#ffd15c' : '#ff9b45'} />{/each}</svg>{/if}
         <img class:hurt={!!blow?.hurt} src={art(p.art)} alt={p.name} />
         {#if !over && now === 'front'}<svg class="over" viewBox="0 0 100 60" aria-hidden="true"><path d="M8 4h84v44l-42 10L8 48z" fill="#8fa6c4" stroke="#dfe8f5" stroke-width="3" /><path d="M50 6v50" stroke="#5f7592" stroke-width="3" /></svg>
-        {:else if !over && now === 'slam'}<svg class="over arm" viewBox="0 0 100 100" aria-hidden="true"><g stroke="#2a1712" stroke-width="3" stroke-linejoin="round"><path d="M34 0h32v34H34z" fill="#6b7688" /><path d="M28 26h44v14H28z" fill="#8fa6c4" /><path d="M18 40h64v30q0 6-6 6H24q-6 0-6-6z" fill="#ff6f55" /><path d="M20 62h15v24q0 6-7.500 6T20 86zM35 62h15v28q0 6-7.500 6T35 90zM50 62h15v28q0 6-7.500 6T50 90zM65 62h15v24q0 6-7.500 6T65 86z" fill="#ff9b86" /></g></svg>
-        {:else if !over && (now === 'yawn' || (f.stunned && now === 'open'))}<b class="sign" style:color={MOVES[now][2]}>{now === 'open' ? '✦ ✧ ✦' : 'Zzz'}</b>
-        {:else if !over && now === 'back'}<b class="sign twice">×2</b>{/if}
+        {/if}
+        {#if sign && !over}<Sign id={sign} />{/if}
       </div>
       {#if blow?.hurt}<b class="fly dealt">−{blow.hurt}</b>{/if}
       {#if blow?.lost}<b class="fly lost">+{blow.lost} rounds</b>{/if}
@@ -159,19 +160,15 @@
   .boss { position: relative; display: grid; place-items: center; width: 300px; height: 204px; }
   .boss img { position: relative; width: 190px; height: 180px; filter: drop-shadow(0 8px 3px #0008); }
   .boss svg { position: absolute; }
-  .behind { inset: 0; }
+  .behind { left: 0; top: -5px; width: 300px; height: 212px; }
   .over { width: 164px; bottom: 4px; }
-  /* The fist is up. It comes down on whoever moves. */
-  .arm { width: 96px; bottom: auto; top: -4px; right: 0; animation: arm 0.9s infinite; }
-  @keyframes arm { 0%, 55% { transform: translateY(0); } 70% { transform: translateY(26px); } 100% { transform: translateY(0); } }
   .back img { transform: scaleX(-1); filter: brightness(0.65); }
-  .sign.twice { color: #12301f; text-shadow: none; }
-  .sign { position: absolute; top: 2px; right: 6px; font-size: 27px; text-shadow: 0 0 5px #000; }
   .down img { transform: rotate(82deg) translate(20px, 0); filter: brightness(0.6); transition: transform 0.3s; }
   .hurt { animation: hurt 0.35s; }
   @keyframes hurt { 0% { filter: brightness(3); } 40% { translate: 8px 0; } }
   .fly { position: absolute; top: 34px; font-size: 27px; text-shadow: 0 2px 3px #000, 0 0 6px #000; animation: fly 1.3s forwards; pointer-events: none; }
-  .dealt { left: 72%; z-index: 1; color: var(--gold); }
+  /* Below the sign in the corner, also while it flies. */
+  .dealt { left: 72%; top: 92px; z-index: 1; color: var(--gold); }
   .lost { right: 70%; color: #ff8a73; }
   @keyframes fly { 70% { opacity: 1; } to { translate: 0 -26px; opacity: 0; } }
   .ring p { position: relative; z-index: 1; font-weight: bold; color: var(--gold); text-shadow: 0 0 4px #000, 0 0 4px #000; }
@@ -204,5 +201,5 @@
   .seats .does b { font-size: 14px; color: var(--gold); }
   .does em { font-style: normal; }
   .does .bad { color: #ff8a73; }
-  @media (prefers-reduced-motion: reduce) { .arm, .ouch, .hurt { animation: none; } }
+  @media (prefers-reduced-motion: reduce) { .ouch, .hurt { animation: none; } }
 </style>

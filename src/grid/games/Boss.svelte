@@ -4,6 +4,7 @@
   import { HEROES } from '../content'
   import Frame from '../../squelch/Frame.svelte'
   import Goals from '../Goals.svelte'
+  import Sign, { signOf } from '../Sign.svelte'
   import { ACTS, BOOM, FUSE, HIT, act, canAct, fightTime, fighters, moveIn, moveNow, nextUp, overAt, prey, startFight, type Boss, type HeroId, type Move, type Quirk } from '../puzzles'
   import { store } from '../store.svelte'
 
@@ -20,6 +21,7 @@
   onDestroy(() => (gone = true))
   const over = $derived(overAt(p, f))
   const now = $derived(moveNow(p, f))
+  const sign = $derived(signOf(now, f.stunned))
 
   const LABEL = opener ? 'your can opener goes through' : 'swings bounce off'
   const MOVES: Record<Move, [string, string, string]> = {
@@ -70,16 +72,15 @@
 <div class="foe">
 {#key done.length}
   <div class="arena" class:ouch={blow?.hit}>
-    <div class="boss {over ? '' : now}">
+    <div class="boss {!over ? now : f.hp > 0 ? '' : 'down'}">
       {#if !over && now === 'spikes'}
         <svg class="behind" viewBox="-70 -60 140 120">{#each Array(14) as _, i (i)}<path d="M-9 -38L0 -60L9 -38z" transform="rotate({(i / 14) * 360})" fill={i % 2 ? '#ffd15c' : '#ff9b45'} />{/each}</svg>
       {/if}
       <img class:hurt={!!blow?.hurt} src={art(p.art)} alt={p.name} />
       {#if !over && now === 'front'}
         <svg class="over" viewBox="0 0 100 60"><path d="M8 4h84v44l-42 10L8 48z" fill="#8fa6c4" stroke="#dfe8f5" stroke-width="3" /><path d="M50 6v50" stroke="#5f7592" stroke-width="3" />{#each [16, 84] as x (x)}<circle cx={x} cy="13" r="3" fill="#43566f" /><circle cx={x} cy="42" r="3" fill="#43566f" />{/each}</svg>
-      {:else if !over && now === 'slam'}
-        <svg class="over arm" viewBox="0 0 100 100"><g stroke="#2a1712" stroke-width="3" stroke-linejoin="round"><path d="M34 0h32v34H34z" fill="#6b7688" /><path d="M28 26h44v14H28z" fill="#8fa6c4" /><path d="M18 40h64v30q0 6-6 6H24q-6 0-6-6z" fill="#ff6f55" /><path d="M20 62h15v24q0 6-7.500 6T20 86zM35 62h15v28q0 6-7.500 6T35 90zM50 62h15v28q0 6-7.500 6T50 90zM65 62h15v24q0 6-7.500 6T65 86z" fill="#ff9b86" /><path d="M10 46q0-6 6-6h6v26h-6q-6 0-6-6z" fill="#ff9b86" /></g></svg>
-      {:else if !over && (now === 'yawn' || now === 'asleep' || now === 'nod' || (f.stunned && now === 'open'))}<b class="sign" style:color={MOVES[now][2]}>{now === 'nod' ? 'z…' : now === 'open' ? '✦ ✧ ✦' : 'Zzz'}</b>{/if}
+      {/if}
+      {#if sign && !over}<Sign id={sign} />{/if}
     </div>
     {#if p.quirk === 'fuse' && !over}<div class="fuse" class:soon={f.fuse < 3} title="Rounds until he goes off">{#each Array(FUSE) as _, i (i)}<i class:lit={i < f.fuse}></i>{/each}<b>{f.fuse === 1 ? 'goes off now' : `goes off in ${f.fuse}`}</b></div>{/if}
     {#if blow?.hurt}<b class="fly dealt">−{blow.hurt}</b>{/if}
@@ -124,13 +125,10 @@
   .boss { position: relative; display: grid; place-items: center; width: 300px; height: 200px; }
   .boss img { position: relative; height: 186px; max-width: 270px; object-fit: contain; }
   .boss svg { position: absolute; }
-  .behind { inset: 0; }
+  .behind { left: 0; top: -7px; width: 300px; height: 210px; }
   .over { width: 168px; bottom: 0; }
-  /* The fist is up. It comes down on whoever moves. */
-  .arm { width: 96px; bottom: auto; top: -10px; right: 4px; animation: arm 0.9s infinite; }
-  @keyframes arm { 0%, 55% { transform: translateY(0); } 70% { transform: translateY(26px); } 100% { transform: translateY(0); } }
   .back img { transform: scaleX(-1); filter: brightness(0.6); }
-  .sign { position: absolute; top: -4px; right: 4px; font-size: 26px; }
+  .down img { transform: rotate(82deg) translate(20px, 0); filter: brightness(0.6); transition: transform 0.3s; }
   .heap img { transform: scaleY(0.42); transform-origin: bottom; filter: saturate(0.5); }
   .asleep img { filter: brightness(0.75); }
   .quirk { color: #ffd9a0; }
@@ -142,7 +140,8 @@
   .hurt { animation: hurt 0.35s; }
   @keyframes hurt { 0% { filter: brightness(3); } 40% { translate: 8px 0; } }
   .fly { position: absolute; top: 26px; font-size: 25px; text-shadow: 0 2px 3px #000; animation: fly 1.3s forwards; pointer-events: none; }
-  .dealt { left: 68%; color: var(--gold); }
+  /* Below the sign in the corner, also while it flies. */
+  .dealt { left: 71%; top: 88px; color: var(--gold); }
   .lost { right: 66%; color: #ff8a73; }
   @keyframes fly { 70% { opacity: 1; } to { translate: 0 -26px; opacity: 0; } }
   .hp { position: relative; width: 100%; height: 19px; background: #0c0818; border-radius: 5px; overflow: hidden; text-align: center; }
@@ -170,5 +169,4 @@
   .rounds i { display: grid; place-items: center; height: 17px; font-style: normal; font-size: 8px; letter-spacing: -1px; color: var(--gold); background: #120d22; border-radius: 3px; }
   .rounds .used { background: #56738d; }
   .rounds .red { background: var(--hot); }
-  @media (prefers-reduced-motion: reduce) { .arm { animation: none; } }
 </style>

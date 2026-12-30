@@ -195,7 +195,12 @@ Am Tempo ändert das nichts. Verworfen: +2 je Kugel, dann ändert sich an den St
 Der Nutzer fand die beste Lösung bei Vaultron sofort: nur Bash, und erst bei „Open“ schwingen. Nachgerechnet stimmte das, der Kampf war also kein Rätsel. Außerdem war die Strafe für einen Schwung in die Stacheln (zwei Runden) nur an einer Zahl zu sehen.
 
 - **Neue Regel:** Stoppt Barrel einen Slam, taumelt der Boss und steht die nächste Runde offen. Wer nur auf „Open“ wartet, bekommt einen Stern, nur Bash gewinnt gar nicht.
-- **Sichtbar:** Jeder Knopf zeigt vorher Schaden und Runden, verlorene Runden stehen rot in der Leiste, Stacheln, Stahl und Slam sieht man am Boss.
+- **Sichtbar:** Jeder Knopf zeigt vorher Schaden und Runden, verlorene Runden stehen rot in der Leiste, Was der Boss gerade tut, sieht man an ihm.
+- **Zwei Arten von Bildern am Boss** (Nutzer, 30.12.2026, gilt in allen Kapiteln). Vorher gab es vier durcheinander, und die bewegte Faust passte zu keinem der anderen.
+  - *Um den Boss herum* steht, was passiert, **wenn man ihn schlägt**: Stacheln, Stahlplatte.
+  - *In der Ecke oben rechts* steht, was **er selbst tut**, immer gleich groß und still (`Sign.svelte`): rote Faust für den Slam, Zzz fürs Gähnen, Sterne für „Wide open“, ×2 beim Wegschauen, eine Flasche mit Vin Cent, ein Mond, wenn er selbst schläft (gestrichelt, wenn er gleich einschläft).
+  - Dass er sich umdreht, zusammenfällt oder dunkler wird, bleibt. Besiegt kippt er jetzt überall um, vorher nur in Kapitel 3.
+  - *Verworfen:* ein stählerner Arm hinter dem Boss (passt nicht zu neun verschiedenen Körpern, wirkte fremd) und Eckzeichen für alles (Stacheln und Platte sind die zwei Bilder, die am besten funktionieren).
 - **„False trail“ geht nur alle vier Runden** (Rückmeldung 27.12.2026: Tofa, Red Herring, Claude war ein festes Muster). Der Boss drehte sich danach immer weg, egal was er vorhatte, seine Züge zählten also nicht mehr. Stur wiederholte Folgen aus bis zu drei Zügen brachten bei Vaultron und Fort Knoxious drei Sterne, jetzt bei keinem Boss mehr. Längere Folgen dürfen das (Einwand des Nutzers, nachgerechnet richtig): Jede mit bis zu fünf Zügen passt nur zu einem einzigen Boss, sie ist also seine Lösung. Beste Zeiten und Schwellen bleiben gleich. Verworfen: nur einmal je Kampf, dann wäre Blandzilla ohne Dosenöffner nicht mehr mit zwei Sternen zu schaffen.
 - **Einen Slam stoppt nur noch Barrel** (Rückmeldung 28.12.2026: „Aerith“ wirke sehr stark und mache Barrel womöglich überflüssig). Nachgerechnet stimmte das: „Excuse me?“ hielt auch einen Slam auf. Ohne Barrel blieben bei Vaultron alle drei Sterne, ebenso bei Blandzilla und Baron Bale in voller Gruppe dieselbe Rundenzahl. Jetzt hört der Boss mitten im Slam nicht zu. Air is... muss eine Runde vorher reden, dann kommt er gar nicht erst. **Sie beugt vor, Barrel hält auf.**
   - Verworfen: zwei Schaden für Bash (Vorschlag des Nutzers). Ohne Barrel blieben bei Vaultron trotzdem drei Sterne. Auch eine Pause für „Excuse me?“ wie bei „False trail“ änderte dort nichts.
@@ -375,7 +380,7 @@ Der Testspieler hat beide Kapitel und alle sechs Challenges gespielt, dabei wurd
 
 **Gestaffelt statt alles auf einmal** (Leitfaden §4 Nr. 4): Bills und Stufe erscheinen erst mit den ersten Bills. „The first time: +22 h“ und „Wait for the Meteor“ fehlen im ersten Lauf, solange es weitergeht. Oben rechts steht jetzt das Ziel im Klartext („Goal: stop 10 before the Meteor falls“), die Startszene nennt den Grund.
 
-**Außerdem:** Unter den Sternen steht „takes 10 h“ statt „10 · 10 h“. Der Pfeil über dem Boss war kein Tutorial, sondern sein erhobener Arm beim Slam; jetzt ist es eine Faust. Am Reaktor lässt sich nichts mehr öffnen, solange niemand vor einer Tür steht.
+**Außerdem:** Unter den Sternen steht „takes 10 h“ statt „10 · 10 h“. Der Pfeil über dem Boss war kein Tutorial, sondern sein erhobener Arm beim Slam; jetzt ist es eine Faust (seit 30.12.2026 still in der Ecke, §4). Am Reaktor lässt sich nichts mehr öffnen, solange niemand vor einer Tür steht.
 
 **Wer sieht es:** Was jemand in irgendeinem Kapitel schon gemacht hat, wird nicht erklärt. Start over in Kapitel 1 bringt alles zurück. Gemerkt wird es im Browser (`incrementalfantasy.grid.guided`), nicht im Spielstand.
 
