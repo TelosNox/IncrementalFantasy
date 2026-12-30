@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { runBot } from '../src/grid/bot'
-import { CHAPTERS, HEROES, TRIALS, node, opensAfter, originOf, type NodeId, type TrialId } from '../src/grid/content'
+import { CHAPTERS, TRIALS, node, opensAfter, originOf, type NodeId, type TrialId } from '../src/grid/content'
 import * as E from '../src/grid/engine'
 import { GAMES, HEART, MAP } from '../src/grid/guide'
 import { BAR_HELP, HIT, TRAIL, act, bestOf, canAct, fightTime, moveNow, overAt, pours, rate, serve, starsFor, startFight, valueOf, type Answer, type Bar, type Boss, type MarbleId, type Party } from '../src/grid/puzzles'
@@ -1327,7 +1327,7 @@ describe('the pace', () => {
     expect(node('jam').bills).toBeGreaterThan(node('site').bills as number)
   })
   it('gets everybody and everything together', () => {
-    expect(quick.g.crew).toHaveLength(Object.keys(HEROES).length - 1)
+    expect(quick.g.crew).toHaveLength(CHAPTERS[1].crew.length + CHAPTERS[1].all.filter((id) => node(id).joins).length)
     expect(quick.g.marbles).toHaveLength(6)
   })
 })

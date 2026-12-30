@@ -17,6 +17,8 @@
   /** A challenge that waits in an earlier chapter. */
   const waits = $derived(store.waiting[0])
   const last = CHAPTER_IDS.length
+  /** What comes after this chapter, if it is there yet. */
+  const onward = $derived(CHAPTER_IDS.find((id) => id === g.chapter + 1))
   const per = (n: number) => Math.round(n * E.MILES.each * 100)
 
   function dare(id: TrialId) {
@@ -28,12 +30,9 @@
 </script>
 
 <div class="records">
-  {#if g.chapter === 1}
-    <section class="on"><p><b>Chapter 2: {CHAPTERS[2].name}.</b> A new map, new people, level 0. Your marbles and your milestones come along.</p><button class="go" onclick={() => store.visit(2)}>{store.fresh ? 'Out into the green' : 'Back to chapter 2'}</button></section>
-  {:else}
-    {#if waits}<section class="on"><p><b>{CHAPTERS[TRIALS[waits].chapter].name} has a challenge for you now: {TRIALS[waits].name}.</b> Every chapter you leave opens one more in the ones before it.</p><button class="go" onclick={() => store.visit(TRIALS[waits].chapter)}>Go there</button></section>{/if}
-    <section class="on"><p><b>Chapter 3 is not there yet.</b> Until then you can be quicker, here or in the city. Both help everywhere.</p></section>
-  {/if}
+  {#if onward}<section class="on"><p><b>Chapter {onward}: {CHAPTERS[onward].name}.</b> A new map, new people, level 0. Your marbles and your milestones come along.</p><button class="go" onclick={() => store.visit(onward!)}>{store.fresh === onward ? { 2: 'Out into the green', 3: 'Across the sea' }[onward as 2 | 3] : `Back to chapter ${onward}`}</button></section>{/if}
+  {#if waits}<section class="on"><p><b>{CHAPTERS[TRIALS[waits].chapter].name} has a challenge for you now: {TRIALS[waits].name}.</b> Every chapter you leave opens one more in the ones before it.</p><button class="go" onclick={() => store.visit(TRIALS[waits].chapter)}>Go there</button></section>{/if}
+  {#if !onward}<section class="on"><p><b>Chapter {last + 1} is not there yet.</b> Until then you can be quicker, here or in the chapters before. It helps everywhere.</p></section>{/if}
   {#if store.still}<p class="still"><b>The clock stands still in here.</b><button class="go" onclick={() => store.goOn()}>Go on</button></p>{/if}
   <h3>Be quicker <small>From {node(store.chapter.start).name.replace('The ', 'the ')} until {node(store.chapter.end).name} falls</small></h3>
   <section>
@@ -43,9 +42,9 @@
       {#each Array(E.MILES.count) as _, i (i)}<li class:done={i < got} class:next={i === got}><b>{E.mileAt(i + 1)} h</b><small>{i < got ? '✓' : `−${per(1)} %`}</small></li>{/each}
     </ol>
     <p>{#if got}<b class="yes">All ways are {per(got)} % shorter, in every chapter.</b>{:else}Each milestone makes all ways {per(1)} % shorter, in every chapter.{/if}</p>
-    <small>Only the hours you need count.{g.chapter === 1 ? ' Flowers and sandwiches do not help here.' : ''}{#each g.elsewhere.filter(Boolean) as n (n)}{' '}The other chapter adds {per(n)} %.{/each}</small>
+    <small>Only the hours you need count.{g.chapter === 1 ? ' Flowers and sandwiches do not help here.' : ''}{#each g.elsewhere.filter(Boolean) as n (n)}{' '}Another chapter adds {per(n)} %.{/each}</small>
   </section>
-  <h3>Do it differently <small>From level 0. No plan, and every task manually once</small></h3>
+  {#if trialsOf(g.chapter).length}<h3>Do it differently <small>From level 0. No plan, and every task manually once</small></h3>{/if}
   {#each trialsOf(g.chapter) as id (id)}
     {@const t = TRIALS[id]}
     {@const won = g.trials[id]}

@@ -1,7 +1,7 @@
 // A test player who thinks for a while before every decision. Plays like somebody who understands the rules, not like a machine that knows the map.
 import { CHAPTERS, LASTING, node, type ChapterId, type NodeId } from './content'
 import * as E from './engine'
-import { bestOf, isNew, rate, starsFor, type Answer, type Boss, type HeroId, type Party, type Puzzle } from './puzzles'
+import { bestOf, isNew, lessIsMore, rate, starsFor, type Answer, type Boss, type HeroId, type Party, type Puzzle } from './puzzles'
 import { rng, shuffle } from '../journey/random'
 
 /** Seconds the player needs, guessed. */
@@ -48,7 +48,7 @@ function ways(g: E.Game): Way[] {
 function worse(p: Puzzle, with_: Party): Answer {
   const best = bestOf(p, with_)
   const goal = starsFor(p, best.value) - 1
-  if (isNew(p)) return goal > 0 ? p.goals[goal - 1] : p.type === 'story' ? 0 : p.goals[0] + 5
+  if (isNew(p)) return goal > 0 ? p.goals[goal - 1] : lessIsMore(p) ? p.goals[0] + 5 : 0
   const r = rng(3)
   for (let k = 0; k < 4000; k++) {
     const any = p.type === 'reactor' ? with_.crew.map(() => Math.floor(r() * (p.doors.length + 1)) - 1) : p.type === 'bar' ? shuffle(p.guests.map((_, i) => i), r) : p.type === 'forge' ? shuffle(with_.marbles, r).slice(0, p.sockets) : Array.from({ length: (p as Boss).limit }, () => with_.crew[Math.floor(r() * with_.crew.length)])
@@ -155,7 +155,8 @@ export function runBot({ limit = 7200, stopAtEnd = true, slow = 1, sloppy = fals
       const end = path.findIndex((id) => !g.done[id] || node(id).once)
       return E.trim(g, end < 0 ? path : path.slice(0, end))
     }
-    if (E.atStart(g) && E.coming(g) && looked < g.runs) {
+    // Also if the group has just set off by itself: the plan can be changed at any time, and nobody watches the same run for ever.
+    if (E.atStart(g) && (E.coming(g) || (g.run.auto && g.run.phase === 'walk' && !g.last?.news)) && looked < g.runs) {
       looked = g.runs
       const way = stops(pick().path)
       if (way.join() !== E.planned(g).join()) {

@@ -1,7 +1,8 @@
 // The kinds of puzzle on the map as pure functions. Every node has one fixed puzzle of its own.
 // What changes from one time to the next is the group: more people, more marbles, a can opener.
 import type { Kind } from '../journey/content'
-import { bestValue, starsFor as starsOf, type HeroId, type Lure, type Story, type Worm } from '../squelch/puzzles'
+import { bestValue, lessIsMore as fewer, starsFor as starsOf, type HeroId, type Lure, type Story, type Worm } from '../squelch/puzzles'
+import { bestValue as bestFar, lessIsMore as quicker, starsFor as starsFar, type Puzzle as Far } from '../shore/puzzles'
 
 export type { HeroId }
 export type MarbleId = 'fire' | 'spark' | 'opener' | 'echo' | 'double' | 'finale' | 'twin'
@@ -24,6 +25,8 @@ export const SYMBOLS: Record<HeroId, [Kind, Kind]> = {
   airis: ['talk', 'terrain'],
   herring: ['guards', 'errands'],
   wifi: ['terrain', 'errands'],
+  vincent: ['fights', 'guards'],
+  cider: ['errands', 'talk'],
 }
 /** Brings more if the door to the left is open too, or opens for a single person only. */
 export type DoorRule = 'left' | 'alone'
@@ -151,8 +154,10 @@ export type Quirk = 'heap' | 'sleeper' | 'fuse'
 export interface Boss { type: 'boss'; name: string; art: string; hp: number; moves: Move[]; quirk?: Quirk; /** The only one of the helpers who takes part. The others watch. */ helper?: HeroId; goals: Goals; /** Rounds after which it gives up out of boredom. */ limit: number }
 
 export interface Act { name: string; about: string }
+/** Vin Cent and Cider only join where four fight and one helps from the side. */
+export type Actor = Exclude<HeroId, 'vincent' | 'cider'>
 /** Everybody has exactly one thing they do. */
-export const ACTS: Record<HeroId, Act> = {
+export const ACTS: Record<Actor, Act> = {
   claude: { name: 'Swing', about: 'the big sword' },
   barrel: { name: 'Bash', about: 'stops a slam' },
   tofa: { name: 'Wind up', about: 'next swing ×2' },
@@ -163,7 +168,7 @@ export const ACTS: Record<HeroId, Act> = {
 /** Claude, Tofa, Air is... and Barrel take part everywhere, and of these never more than one with a rule of their own. */
 export const HELPERS: HeroId[] = ['wifi', 'herring']
 /** Who takes part in this fight. */
-export const fighters = (p: Boss, crew: HeroId[]): HeroId[] => crew.filter((id) => !p.helper || id === p.helper || !HELPERS.includes(id))
+export const fighters = (p: Boss, crew: HeroId[]): Actor[] => (crew as Actor[]).filter((id) => !p.helper || id === p.helper || !HELPERS.includes(id))
 export interface Fight {
   hp: number; round: number; hits: number; ready: boolean; stunned: boolean; turned: boolean
   /** Moves Wi-Fi has stolen so far. */
@@ -236,11 +241,15 @@ export const fightTime = (f: Fight): number => f.round + HIT * f.hits
 
 // --- All of them ------------------------------------------------------------
 
-export type Puzzle = Reactor | Forge | Bar | Boss | Story | Worm | Lure
-/** The door of everybody, the guests in order, the marbles in order, or who moves in which round. The story, the snake and the bird check every move themselves, so there it is what came out. */
+export type Puzzle = Reactor | Forge | Bar | Boss | Story | Worm | Lure | Far
+/** The door of everybody, the guests in order, the marbles in order, or who moves in which round. The games of the later chapters check every move themselves, so there it is what came out. */
 export type Answer = number[] | Sword | HeroId[] | number
-/** The three games of the second chapter. */
-export const isNew = (p: Puzzle): p is Story | Worm | Lure => p.type === 'story' || p.type === 'worm' || p.type === 'lure'
+/** The games of the third chapter. */
+export const isFar = (p: Puzzle): p is Far => ['fire', 'attic', 'claw', 'square', 'duel'].includes(p.type)
+/** The games of the second and the third chapter. */
+export const isNew = (p: Puzzle): p is Story | Worm | Lure | Far => p.type === 'story' || p.type === 'worm' || p.type === 'lure' || isFar(p)
+/** Where it is about being quick, and not about getting a lot. */
+export const lessIsMore = (p: Puzzle): boolean => p.type === 'boss' || (isFar(p) ? quicker(p) : isNew(p) && fewer(p))
 
 export function valueOf(p: Puzzle, party: Party, answer: Answer): number {
   if (isNew(p)) return answer as number
@@ -252,7 +261,7 @@ export function valueOf(p: Puzzle, party: Party, answer: Answer): number {
   return f.hp > 0 ? p.limit * 2 : fightTime(f)
 }
 /** Bosses are about being quick, everything else about getting a lot. */
-export const starsFor = (p: Puzzle, value: number): number => isNew(p) ? starsOf(p, value) : p.goals.filter((goal) => (p.type === 'boss' ? value <= goal : value >= goal)).length
+export const starsFor = (p: Puzzle, value: number): number => isFar(p) ? starsFar(p, value) : isNew(p) ? starsOf(p, value) : p.goals.filter((goal) => (p.type === 'boss' ? value <= goal : value >= goal)).length
 export const rate = (p: Puzzle, party: Party, answer: Answer): number => starsFor(p, valueOf(p, party, answer))
 
 export interface Best { value: number; answer: Answer }
@@ -262,7 +271,7 @@ const known = new Map<string, Best>()
 export function bestOf(p: Puzzle, party: Party): Best {
   const key = JSON.stringify([p, p.type === 'forge' ? party.marbles : party.crew, p.type === 'boss' ? !!party.opener : 0])
   let best = known.get(key)
-  if (!best) known.set(key, (best = isNew(p) ? ((value) => ({ value, answer: value }))(bestValue(p, party.crew)) : p.type === 'boss' ? quickest(p, party) : richest(p, party)))
+  if (!best) known.set(key, (best = isNew(p) ? ((value) => ({ value, answer: value }))(isFar(p) ? bestFar(p, party.crew) : bestValue(p, party.crew)) : p.type === 'boss' ? quickest(p, party) : richest(p, party)))
   return best
 }
 

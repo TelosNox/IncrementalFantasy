@@ -1,7 +1,9 @@
 // Three new kinds of puzzle for the second chapter, as pure functions: a story to blow up, a snake to sneak past, a bird to lure.
 // Every board is fixed and every game has one rule. Nobody has a button of their own: whoever is there simply changes the board.
 
-export type HeroId = 'claude' | 'tofa' | 'airis' | 'barrel' | 'wifi' | 'herring'
+import type { HeroId } from '../journey/content'
+
+export type { HeroId }
 /** In the order in which they join. */
 export const JOINS: HeroId[] = ['claude', 'tofa', 'airis', 'barrel', 'wifi', 'herring']
 export type XY = [x: number, y: number]

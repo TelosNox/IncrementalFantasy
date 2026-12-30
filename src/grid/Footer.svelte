@@ -13,7 +13,7 @@
 <footer class="panel">
   {#if sure}
     <span>Everything in {store.chapter.name} will be gone. Start again:</span>
-    <button class="bad" onclick={() => restart(E.newGame(store.g.chapter))}>{store.g.chapter === 1 ? 'At the train' : 'At the back door'}</button>
+    <button class="bad" onclick={() => restart(E.newGame(store.g.chapter))}>{{ 1: 'At the train', 2: 'At the back door', 3: 'On the ship' }[store.g.chapter]}</button>
     {#if import.meta.env.DEV && store.g.chapter === 1}<button class="bad" onclick={() => restart(E.atReunion())}>At the class reunion</button>{/if}
     <button onclick={() => (sure = false)}>Never mind</button>
   {:else}

@@ -1,6 +1,6 @@
 # Die weiteren Kapitel
 
-Stand 27.12.2026. Baut auf dem ersten Kapitel auf ([12_Karte.md](12_Karte.md)), das der Nutzer ganz durchgespielt und vorerst für gut befunden hat. **Kapitel 2 ist gebaut und wartet auf sein Urteil, der Rest ist Entwurf.**
+Stand 30.12.2026. Baut auf dem ersten Kapitel auf ([12_Karte.md](12_Karte.md)), das der Nutzer ganz durchgespielt und vorerst für gut befunden hat. **Kapitel 2 und 3 sind gebaut und warten auf sein Urteil, der Rest ist Entwurf.**
 
 **Verhältnis zu [10_FF7_Reise.md](10_FF7_Reise.md):** Geschichte, Orte und Figuren kommen von dort. Die getrennten Kapitel mit echtem Finale ersetzen den vorläufigen Schluss dort: Air is... geht am Ende von Kapitel 3 verloren und wird erst im Finale gerettet.
 
@@ -16,7 +16,7 @@ Stand 27.12.2026. Baut auf dem ersten Kapitel auf ([12_Karte.md](12_Karte.md)), 
 |---|---|---|---|---|
 | **1 The Grid** (gebaut) | Zug | Was nehme ich mit? | Reaktor, Boss, Bar, Schmiede | aus der Stadt |
 | **2 The Squelchlands** (gebaut) | zu Fuß, dann Choco | **Welchen Vogel reite ich?** | Übertreiben, Schlange, Vogel anlocken | das Schiff legt ab |
-| **3 The Far Shore** | Schiff | **Wo gehe ich an Land?** | Licht, Wortgefecht | Air is... geht verloren |
+| **3 The Far Shore** (gebaut) | Schiff | **Wo gehe ich an Land?** | Feuer, Dachboden, Greifautomat, Battle Square | Air is... geht verloren |
 | **4 The Whole Sky** | Luftschiff | **Welche vier von acht?** | Du bist der Boss, verkehrte Spiele | der Weg in den Krater ist offen |
 | **Finale** | alles nacheinander | Reicht es, um sie zu retten? | ein Kampf mit allen acht | Schluss |
 
@@ -31,6 +31,75 @@ Stand 27.12.2026. Baut auf dem ersten Kapitel auf ([12_Karte.md](12_Karte.md)), 
 - **Jedes Kapitel beginnt mit drei Figuren, und zwar mit anderen.** Gerechnet an der Stadt: Schon mit drei statt fünf Figuren wird jedes Rätsel ein anderes. Bis zum Ende werden es sechs.
 - **Drei Sterne gibt es meist erst, wenn später jemand dazukommt,** wie bisher.
 - **Vorschlag: Fertige Kapitel heben die Obergrenze** von „Goes quicker“ in allen früheren um eine Stufe *(nicht gebaut, Wirkung vorher messen, siehe §12)*.
+
+### Bosse: vier Plätze *(Entwurf, 30.12.2026, ein Probeboss ist spielbar)*
+
+**Zum Ausprobieren:** Her Jelliness auf `shore.html` (nur lokal), mit seekranker Tofa, leerem Block-Platz bis Barrel kommt und Red Herring als einzigem Helfer. Code in `src/shore/duel.ts` und `src/shore/games/Duel.svelte`, gesucht mit [duel_search.mjs](spec/assets/sim/kapitel3/duel_search.mjs). Wartet auf das Urteil des Nutzers.
+
+| Her Jelliness, 22 Leben | erste vier | + Barrel | ein, zwei, drei Sterne |
+|---|---|---|---|
+| beste Rundenzahl | **9** | 7 | 14, 11, 8 |
+
+- **Die Leiste läuft mit und zeigt die nächsten sechs Runden,** dazu die letzte. Die erste Fassung zeigte zwölf feste Kästchen. Der Nutzer fand die Leiste gut, sie deute aber eine höchste Zugzahl an, und aus dem Boss sei „ein Planungsspiel“ geworden (30.12.2026). Jetzt rechnet sie wie bei den gebauten Bossen („now“, „in 1“) und läuft nach rechts aus. Verworfen: zwölf Kästchen mit Pünktchen am Ende, das hätte nur den ersten Punkt gelöst. Planen über den ganzen Kampf bleibt dem Battle Square.
+- **×2 steht da, wo es gilt.** Dass Claudes Schlag doppelt zählt, wenn der Boss wegschaut, stand nur klein unter der Runde. Barrels Bash zählt dabei nicht doppelt.
+- **Red Herring hilft früh,** in Runde 3, damit man gleich sieht, wozu er da ist. Das ist auch der eine Gedanke des Kampfes: in Runde 2 ausholen, in Runde 3 zuschlagen, das sind 12 von 22 Leben.
+- **Vin Cents Kästchen ist gefunden:** Er trinkt mit dem Boss, in der Runde tut der nichts. Verworfen: „Schlag zählt je Runde ohne Schlag eins mehr“, das steht nicht in der Leiste. Gebraucht wird es erst beim nächsten Boss.
+- **Je Boss nur ein Helfer** (30.12.2026, vorher drei, je Runde höchstens einer). Anlass: „Muss man denn immer so viele Figuren dazunehmen?“ Kapitel 3 hat drei Bosse und drei Helfer, jeder bekommt seinen: Red Herring bei Her Jelliness, Vin Cent und Cider bei den beiden anderen *(Vorschlag, noch nicht gebaut)*. Der Boss selbst ist auch kürzer geworden: vier Züge im Kreis statt fünf, 22 Leben statt 29.
+- **Zurücknehmen geht,** anders als bei den Bossen aus Kapitel 1 und 2. Das ist wie bei den anderen neuen Spielen.
+- **Geprüft:** Keine sture Folge aus bis zu drei Zügen bringt drei Sterne, eine Runde Vorausdenken auch nicht, zwei immer. Blindes Klicken schafft sie in unter 1 % der Fälle. Mit Barrel gibt es 116 Wege zu drei Sternen.
+- **Noch nicht drin:** eine Eigenheit nur dieses Bosses (Regel aus [12_Karte.md](12_Karte.md) §4). Die seekranke Tofa und das Kästchen sind für den ersten Versuch neu genug.
+- **Ausholen steht als „next swing: 6, not 4“ da** statt als ×1,5, damit niemand rechnen muss.
+
+Ausgangspunkt sind Vorschläge des Nutzers: vier feste Figuren, die anderen helfen nur. Figuren dürfen sich entwickeln oder für ein ganzes Kapitel getauscht werden, „es soll einigermaßen einheitlich bleiben und nicht zu wild werden“.
+
+**Einheitlich ist der Platz, nicht die Figur.** Jeder Kampf hat dieselben vier Knöpfe an derselben Stelle, in derselben Farbe, mit derselben Aufgabe. Wer dort sitzt, darf wechseln.
+
+| Platz | Aufgabe | Heute | Was sich ändern darf |
+|---|---|---|---|
+| **Schlag** | macht den Schaden | Claude, 4 | wie viel, und was Stahl davon durchlässt |
+| **Block** | stoppt den Slam, danach steht der Boss offen | Barrel | wie lange er offen steht |
+| **Ausholen** | macht den nächsten Schlag stärker | Tofa, ×2 | um wie viel |
+| **Reden** | der Boss tut nichts | Air is..., 2 Runden | wie lange, und die Pause danach |
+
+**Regeln**
+
+1. **Eine Änderung je Platz und Kapitel,** und nur an dem, was in der Tabelle steht. Neue Arten von Zügen gibt es nicht.
+2. **Sie gilt das ganze Kapitel,** für jeden Boss. Wer getauscht wird, bleibt so lange auf der Bank.
+3. **Lieber schwächer oder anders als stärker.** Stärker macht einen Platz zur Pflicht: Mit ×3 braucht man Tofa bei 100 % der Bosse, mit ×2 bei 89 %, mit ×1,5 bei 41 %.
+4. **Alle anderen helfen ohne Knopf, und je Boss nur einer.** Er ist ein Kästchen in der Leiste des Bosses, in einer festen Runde. Der Rest schaut zu. Red Herring: Der Boss schaut weg. Vin Cent: Der Boss trinkt mit ihm und tut nichts. Cider: Seine Rakete schlägt ein (6 Schaden, Stahl hält sie auf). Reine Zahlen-Buffs sind erlaubt, wo nichts Eigenes passt.
+5. **Die alte Reihenfolge darf die beste bleiben** und einfach mehr Sterne bringen (Nutzer, 30.12.2026). Nur die Regel soll das nicht sein.
+
+**Entwicklung je Kapitel**
+
+| Kapitel | Schlag | Block | Ausholen | Reden | Helfer |
+|---|---|---|---|---|---|
+| 1 und 2 | Claude | Barrel | Tofa | Air is... | Red Herring, ab Kapitel 2 auch Wi-Fi |
+| 3 | Claude | Barrel | **Tofa, seekrank: ×1,5** | Air is... | je Boss einer: Red Herring, Vin Cent, Cider |
+| 4 | **Cider: Sein Speer geht halb durch Stahl** (2 statt 0) | Barrel | Tofa, wieder gesund: ×2 | **Vin Cent: 3 Runden, dann 3 Pause** | je Boss einer: Wi-Fi, Red Herring |
+| Finale | Claude | Barrel | Tofa | Air is..., wenn sie gerettet ist | die übrigen vier |
+
+- **Kapitel 3:** Bei ×1,5 bringen zwei Schläge mehr als einmal Ausholen und Schlagen (8 statt 6). Ausholen lohnt sich also nur noch in Runden, in denen Claude ohnehin nicht schlagen kann. Aus einem festen Griff wird eine Entscheidung.
+- **Kapitel 4** ändert zwei Plätze, weil die Geschichte es so will: Claude ist krank und Air is... ist weg. Ihr Platz bleibt leer, bis Vin Cent sich setzt. Cider und Vin Cent haben in Kapitel 3 schon geholfen, man kennt sie also.
+- **Finale:** Vier Plätze und vier Helfer sind genau acht, das passt zum „Kampf mit allen acht“ (§6). Das wäre die einzige Ausnahme von „je Boss nur einer“. Ob vier Helfer auf einmal dort noch beherrschbar sind, ist offen.
+
+**Gerechnet** auf 2.606 Zufallsbossen, ohne Helfer. „Gebraucht“ heißt: Ohne diesen Platz dauert der Kampf länger. [boss_roles.mjs](spec/assets/sim/kapitel3/boss_roles.mjs)
+
+| Fassung | Runden im Schnitt | Block / Ausholen / Reden gebraucht | alte Reihenfolge bleibt die beste |
+|---|---|---|---|
+| heute | 8,3 | 61 / 89 / 37 % | |
+| Kapitel 3, Tofa ×1,5 | 9,7 | 61 / 41 / 52 % | 7 % |
+| Kapitel 4, Cider und Vin Cent | 8,1 | 45 / 75 / 37 % | 73 % |
+
+**Verworfen:**
+- *Der Speer geht ganz durch Stahl* oder *Stacheln tun Cider nichts:* Dann braucht man Reden nur noch in 11 bis 15 % der Fälle.
+- *Härter schlagen und danach eine Runde ruhen:* Ausholen wird zu 95 bis 97 % Pflicht, der Kampf ein festes Hin und Her.
+- *Barrel macht 2 Schaden:* Reden wird fast überflüssig (14 %).
+- *Höchstens drei Figuren vor dem Kampf auswählen* (mein Vorschlag davor): Wer auf der Bank sitzt, ändert nichts, und bei falscher Wahl fängt man neu an.
+
+**Offen**
+- **Kapitel 3 beginnt dann mit Claude, Tofa und Air is...**, derselben Dreiergruppe wie Kapitel 2, dazu Red Herring. Gegen die Regel oben („und zwar mit anderen“) spricht das nur halb, denn Tofa ist seekrank. In den drei neuen Spielen auf `shore.html` hat sie bisher keine Rolle.
+- **Wi-Fi braucht eine Hilfe von der Seite.** „Stiehlt den dritten Zug“ half nur in 28 % der Fälle.
+- **Die gebauten Bosse** (Kapitel 1 und 2) haben noch einen Knopf für Red Herring oder Wi-Fi, seit dem 30.12.2026 aber je Boss nur für einen von beiden (§3). Den Knopf ganz wegzunehmen geht, dabei müssen bei Vaultron, Fort Knoxious und Baron Bale Grenzen oder Runden neu gesucht werden, sonst reicht stures Wiederholen für drei Sterne ([boss_four.mjs](spec/assets/sim/kapitel3/boss_four.mjs)).
 
 ---
 
@@ -181,26 +250,83 @@ Schneller wurde der erste Sieg dadurch nicht. Seitdem gilt:
 
 ---
 
-## 4. Kapitel 3: The Far Shore
+## 4. Kapitel 3: The Far Shore (gebaut)
 
-**Die Regel: Wo gehe ich an Land?** Jeder Lauf beginnt auf dem Schiff. Es gibt vier Häfen, und wer einen einmal erreicht hat, kann dort beginnen. So lässt sich der Anfang überspringen, wie es sich der Nutzer für das späte Spiel gewünscht hat.
+**Seit 30.12.2026 im Spiel**, Code in `src/grid/farshore.ts` (Orte, Szenen), `src/shore/` (Spiele und Bretter) und `src/grid/Shore.svelte` (Landschaft), Tests in `tests/far.test.ts` und `tests/shore.test.ts`. Kapitel 3 öffnet sich, sobald das Schiff in Kapitel 2 abgelegt hat. Wie die Spiele gehen und wie sie dorthin gekommen sind, steht in [14_Spielideen.md](14_Spielideen.md) „Kapitel 3: die drei Spiele, spielbar“.
 
-**Warum das eine Wahl bleibt:** Am Ende steht der Ancient Attic, und der verlangt in jedem Lauf einen **Schlüssel**. Den gibt es an drei Stellen: vorn im Fizz Saucer als Theaterpreis, in der Mitte im Spukhaus, hinten beim Sammler für sehr viele Bills. Wer spät anlegt, spart Zeit, hat aber weder Schlüssel noch Geld. *(Annahme: noch nicht gerechnet.)*
+### Die Regel: Wo gehe ich an Land?
 
-**Orte:** Costa del Sofa, Fizz Saucer, Stargazer Gulch, Mount Nibble, Ghosttown Estates, Blastoff Burg, Ancient Attic. Bilder und Bosse gibt es für alle schon aus dem Durchstich.
+Jeder Lauf beginnt auf dem Schiff. Es legt zuerst nur an der Costa del Sofa an, und außerdem in jedem Hafen, den jemand **einmal zu Fuß erreicht** hat (`port`, `exits` in `engine.ts`). Auf der Karte sind das die blauen gestrichelten Linien.
 
-**Gruppe:** Claude, Air is... und Red Herring gehen an Land, die anderen sind seekrank. Dazu kommen Barrel, Vin Cent (schläft im Keller des Spukhauses) und Cider in Blastoff Burg.
+| Hafen | Halt | Was man dort gewinnt | Was man dort nicht hat |
+|---|---|---|---|
+| **Costa del Sofa** | 1 | alle Bills und den billigen Schlüssel | Zeit |
+| **Stargazer Gulch** | 12 | elf Halte weniger | den Schlüssel, er kostet hier 700 Stunden am Tresor oder 600 Bills hinten |
+| **Blastoff Burg** | 20 | fast alles gespart | Schlüssel und Geld |
 
-| Spiel | Wie oft | |
+**Der Schlüssel** öffnet die Dachluke und gilt nur für einen Lauf. Es gibt ihn an drei Stellen, immer an einer Weggabelung: *The main event* im Fizz Saucer (statt *The Big One*, das mehr als doppelt so viele Bills bringt), *The safe* hinter dem Spukhaus (viel Zeit), *The key collector* am Strand (600 Bills).
+
+**Gerechnet** ([harbours.mjs](spec/assets/sim/kapitel3/harbours.mjs)): der schnellste Weg bis zum Ende, je nachdem, wie stark die Gruppe ist.
+
+| Gruppe | Costa del Sofa | Stargazer Gulch | Blastoff Burg |
+|---|---|---|---|
+| Stufe 16, zweimal gelernt | 80 h | 72 h | 93 h |
+| Stufe 18, dreimal | 41 h | 38 h | 45 h |
+| Stufe 20, viermal | 23 h | 21 h | 23 h |
+| Stufe 24, sechsmal | 9 h | 7 h | 7 h |
+
+Zum Bills-Sammeln ist der erste Hafen der beste, zum Üben des hinteren Stücks der letzte. **Schwachstelle:** Für die reine Bestzeit liegt der mittlere Hafen immer ein paar Stunden vorn.
+
+### Entscheidungen
+
+- **Drei Häfen statt vier.** Ein vierter kurz vor dem Ende könnte nie einen Lauf gewinnen, weil dort weder Schlüssel noch Bills zu holen sind.
+- **Der Rost am dritten Hafen kostet 700 statt 1500 Stunden.** Mit 1500 war Blastoff Burg auch für starke Gruppen nie eine gute Wahl.
+- **Gruppe:** Claude, Air is... und Red Herring gehen an Land. Barrel kommt aus dem Sandpit dazu (Halt 9), Vin Cent im Keller des Spukhauses (16), Cider in Blastoff Burg (20). Tofa steht nur für die Bosse auf (§2 „Bosse: vier Plätze“), Wi-Fi bleibt an Bord.
+- **Höchstens eine Hilfsfigur je Spiel,** wie im ganzen Spiel. Den dritten Stern bringt überall jemand, der erst hinter dem Spiel dazukommt. Ausnahme ist der letzte Boss, dort sind alle schon da.
+- **Bestand hat zweierlei:** Die große Tombola (900 h) bringt das goldene Ticket und damit eine schnelle Kabine zum Fizz Saucer, die Höhle der Ältesten (1300 h) Großvaters Karte und damit den Weg durch den Berg. Beides gilt nur in diesem Kapitel.
+- **Der gebrauchte Buggy** (90 Bills) halbiert die langen Dünen, wie Banana die Straßen in Kapitel 2.
+- **Keine Schmiede und keine eigenen Challenges.** Challenges öffnen sich erst, wenn das Kapitel danach geschafft ist, und das gibt es noch nicht. Dafür öffnet Kapitel 3 eine weitere in Kapitel 1 und die erste in Kapitel 2. *Folge für Kapitel 4: Dann braucht Kapitel 3 drei eigene.*
+- **Der Schluss:** Air is... geht allein voraus zum stillen See und sagt nicht, was sie sagen wollte. Weil danach weitergespielt wird, ist sie im nächsten Lauf wieder auf dem Schiff. Der Text sagt das offen: „*On the ship she is there again, as always. But nobody has ever seen her come back from that lake.*“ Der erste Entwurf „kein Neustart ändert etwas daran“ hätte der Karte widersprochen.
+
+### Die zwölf Rätsel
+
+| Halt | Ort | Spiel | Zuerst | Dritter Stern mit |
+|---|---|---|---|---|
+| 2 | A villa for sale | Dachboden | 2 Sterne | Barrel |
+| 3 | Her Jelliness | Boss, Helfer Red Herring | 2 | Barrel |
+| 5 | Coal Comfort | Feuer im Dorf | 2 | Barrel |
+| 8 | Claw-o-Matic oder The matinee | Greifautomat, Battle Square | 2 | Barrel, Vin Cent |
+| 10 | The Big One oder The main event | Greifautomat, Battle Square | 2 | Vin Cent, Cider |
+| 14 | Nibble, by night (Klassentreffen) | Feuer an beiden Enden | 2 | Vin Cent |
+| 15 | The haunted house | Dachboden mit Doppelschritt | 2 | Cider |
+| 18 | Reactor on top | Reaktor mit fünf Türen | 2 | Cider |
+| 19 | Slime of the Times | Boss, gähnt | 2 | Cider (Helfer, Runde 5) |
+| 25 | The Thing | Boss, gähnt | 3 | Vin Cent ist schon da (Helfer, Runde 5) |
+
+**Der Reaktor** ist gesucht ([reactor_late.mjs](spec/assets/sim/kapitel3/reactor_late.mjs)): Wer nacheinander die gerade beste Tür öffnet, bekommt zu fünft nur einen Stern und zu sechst nur zwei. **Die beiden Bosse** kommen aus derselben Suche wie Her Jelliness ([duel_search.mjs](spec/assets/sim/kapitel3/duel_search.mjs)): Wer nur auf den nächsten Zug schaut, findet die beste Lösung nie.
+
+### Tempo
+
+Gemessen mit dem Testspieler ([pace.mjs](spec/assets/sim/kapitel3/pace.mjs)), in Klammern langsam und unachtsam. **Gespielt hat es noch niemand.**
+
+| Kapitel | Klassentreffen | Ende | Läufe |
+|---|---|---|---|
+| 1 | 16 min (29) | 45 min (64) | 27 (32) |
+| 2 | 12 min (24) | 42 min (64) | 26 (33) |
+| **3** | **22 min (29)** | **48 min (62)** | **36 (39)** |
+
+Beim ersten Sieg bleiben dem Testspieler 3 Stunden übrig, dem langsamen 18. Nie vergehen vier Läufe ohne etwas Neues.
+
+**Am Testspieler geändert:** Er überdenkt seinen Plan jetzt auch dann, wenn die Gruppe schon von selbst losgelaufen ist und der letzte Lauf nichts Neues brachte. Vorher ist er denselben Weg endlos gelaufen, sobald alles auswendig ging.
+
+### Anders als im Entwurf
+
+| Entwurf | Gebaut | Warum |
 |---|---|---|
-| **Licht** (neu) | 3 | Ein Strahl fällt durchs Fenster, jeder hält einen Spiegel. Wie viele Kristalle leuchten? Air is... teilt den Strahl, Cider zündet einen zweiten an |
-| **Wortgefecht** (aus dem Durchstich) | 2 | nach der Idee des Nutzers, mit festen Gegnern. Hier wächst nicht die Gruppe, sondern was man selbst gelernt hat: Verlorene Wechsel bringen den Konter fürs nächste Mal |
-| Verladen, Reaktor | je 1 | im Reaktor öffnet Vin Cent nur dunkle Türen |
-| Boss | 3 | Her Jelliness, Slime of the Times, The Thing in the Attic |
-
-**Gerechnet für Licht:** Wer die Spiegel einzeln an die gerade beste Stelle hält, findet nur in 14 von 772 vorausgewählten Rätseln die beste Lösung.
-
-**Der Schluss:** Air is... geht allein voraus zum stillen See. „*I have to tell you something. Air is—*“ Danach ist sie weg, und kein Neustart ändert etwas daran. Das ist der Grund, weiterzuspielen.
+| Licht, Wortgefecht, Verladen | Feuer, Dachboden, Greifautomat, Battle Square | Auswahl des Nutzers, [14_Spielideen.md](14_Spielideen.md) |
+| Schlüssel im Spukhaus | im Tresor dahinter | Das Haus steht auf dem einzigen Weg. Dort wäre der Schlüssel ein Geschenk und keine Entscheidung |
+| Vin Cent öffnet im Reaktor nur dunkle Türen | er bringt zwei Symbole wie alle | eine Regel pro Spiel |
+| Tofa ganz an Bord | sie holt nur bei Bossen aus, halb so stark | Bosse haben überall dieselben vier Plätze |
 
 ## 5. Kapitel 4: The Whole Sky
 
@@ -214,7 +340,7 @@ Schneller wurde der erste Sieg dadurch nicht. Seitdem gilt:
 | immer der gerade kürzeste | 6 bis 11 % |
 | die vier kürzesten sind die richtigen vier | nur in 12 bis 18 % der Fälle |
 
-**Gruppe:** Claude hat sich krankgemeldet, **Tofa führt**. Dazu Cider und Wi-Fi, später Barrel, Vin Cent und Red Herring. Claude kommt zum Schluss zurück.
+**Gruppe:** Claude hat sich krankgemeldet, **Tofa führt**. Dazu Cider und Wi-Fi, später Barrel, Vin Cent und Red Herring. Claude kommt zum Schluss zurück. In den Kämpfen schlägt Cider an Claudes Stelle, und Vin Cent redet anstelle von Air is... (§2 „Bosse: vier Plätze“).
 
 | Spiel | |
 |---|---|
@@ -262,14 +388,16 @@ Schneller wurde der erste Sieg dadurch nicht. Seitdem gilt:
 1. **Ob sich Kapitel 2 anders anfühlt als die Stadt.** Der Vogel ist die einzige neue Kartenregel. Gemessen ist nur, dass die Wahl vom Ziel abhängt, nicht, ob man das beim Spielen merkt. Der Testspieler nimmt fast immer Banana und ist damit nur wenig langsamer.
 2. **Die neuen Spiele beim zehnten Mal.** Die Schlange braucht die meisten Klicks von allen Rätseln, siehe §3 Tempo.
 3. **Den Verlust von Air is...** tragen nur Texte und Bilder. Wird die Szene ein Witz, verpufft das Finale.
-4. **Kapitel 3 und 4 sind mit Absicht grob** und nennen noch Spiele, die der Nutzer inzwischen verworfen hat (Fort, Verladen auf dem Schiff). Was gilt, steht in [14_Spielideen.md](14_Spielideen.md).
+4. **Ob das Schiff als Entscheidung ankommt.** Gerechnet ist es ausgewogen (§4), aber in der ersten Hälfte gibt es nur einen Hafen, und die Regel zeigt sich erst nach gut 20 Minuten.
+5. **Kapitel 4 ist mit Absicht grob** und nennt noch Spiele, die der Nutzer inzwischen verworfen hat (Fort). Was gilt, steht in [14_Spielideen.md](14_Spielideen.md).
 
 ## 10. Reihenfolge
 
 1. ~~Die drei neuen Spiele allein~~, gespielt und angenommen.
 2. ~~Kapitel 2 als Karte, Übergang~~, gebaut, **wartet auf das Urteil des Nutzers**.
-3. Kapitel 3, Kapitel 4, Finale, jeweils zuerst die neuen Spiele auf einer Probeseite.
-4. Mit dem Finale: Entscheidung über den großen Reset (§12).
+3. ~~Kapitel 3, erst die Spiele auf der Probeseite (`shore.html`), dann als Karte~~, gebaut, **wartet auf das Urteil des Nutzers**.
+4. Kapitel 4, Finale, jeweils zuerst die neuen Spiele auf einer Probeseite.
+5. Mit dem Finale: Entscheidung über den großen Reset (§12).
 
 ## 11. Prüfung gegen den Leitfaden
 
@@ -277,7 +405,7 @@ Schneller wurde der erste Sieg dadurch nicht. Seitdem gilt:
 |---|---|
 | Neue Systeme statt größerer Zahlen (§4 Nr. 3) | je Kapitel eine neue Kartenregel und zwei bis drei Spielarten |
 | Zu viel auf einmal (§4 Nr. 4) | in Kapitel 2 drei neue Spiele an den Halten 2, 3 und 5, jedes mit einer einzigen Regel. Wer dazukommt, wird erst dann erklärt |
-| Eine Wahl ist immer die beste (§4 Nr. 5) | für die Vögel und die großen Kugeln gerechnet, für die Häfen noch offen |
+| Eine Wahl ist immer die beste (§4 Nr. 5) | für die Vögel, die großen Kugeln und die Häfen gerechnet. Der mittlere Hafen liegt bei der Bestzeit immer knapp vorn (§4) |
 | Sinnlose Neustarts (§4 Nr. 6) | ein neues Kapitel beginnt von Hand. Das hat der Nutzer so entschieden, damit es nicht sofort automatisch läuft |
 | Dünnes Ende (§4 Nr. 7) | Finale mit zwei Ausgängen, der bessere verlangt Verbesserungen in allen Kapiteln |
 | Altes wieder wertvoll machen (§5) | jedes neue Kapitel öffnet Challenges in den früheren, Meilensteine wirken überall, verkehrte Spiele in Kapitel 4, Phasen im letzten Kampf |

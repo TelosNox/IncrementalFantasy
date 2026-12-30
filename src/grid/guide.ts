@@ -1,5 +1,6 @@
 // How everything works, told the first time it comes up: one short line at a time, and what it is about glows meanwhile.
 // It explains rules. Which answer is a good one is for the player to find out.
+import { GAMES as FAR } from '../shore/guide'
 import type { Puzzle } from './puzzles'
 
 /** What glows. */
@@ -13,6 +14,7 @@ export interface GuideStep {
 
 /** The first time in front of every kind of task. */
 export const GAMES: Record<Puzzle['type'], GuideStep[]> = {
+  ...FAR,
   reactor: [
     { text: 'Every door shows the symbols it asks for.', show: 'asks' },
     { text: 'Everybody brings two symbols. Click somebody, or drag them to a door.', show: 'pieces', on: 'move' },

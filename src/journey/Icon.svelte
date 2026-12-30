@@ -1,7 +1,7 @@
 <script lang="ts">
   import { KIND_INFO, STATIONS, type Kind, type StationId } from './content'
 
-  type Name = Kind | StationId | 'time' | 'boss' | 'crate' | 'star' | 'far' | 'own' | 'road' | 'side' | 'detour' | 'quest' | 'short' | 'auto'
+  type Name = Kind | StationId | 'time' | 'boss' | 'crate' | 'star' | 'far' | 'own' | 'road' | 'side' | 'detour' | 'quest' | 'short' | 'auto' | 'flame' | 'hole' | 'claw' | 'target'
   let { name, size = 18, color, title }: { name: Name; size?: number; color?: string; title?: string } = $props()
 
   const PATHS: Record<Name, string> = {
@@ -28,6 +28,10 @@
     quest: 'M5.500 1h5l-1 9h-3zM6 11.500h4V15H6z',
     auto: 'M8 1a7 7 0 0 1 6.300 4H16l-2.500 4L11 5h1.100A5 5 0 0 0 3.300 6.300L1.500 5.400A7 7 0 0 1 8 1zM2.500 7L5 11H3.900a5 5 0 0 0 8.800-1.300l1.800.900A7 7 0 0 1 1.700 11H0z',
     short: 'M1 3h3l5 5-5 5H1l5-5zM8 3h3l5 5-5 5H8l5-5z',
+    flame: 'M8 0c1 3 5 5 5 9.500A5.200 5.200 0 0 1 8 15a5.200 5.200 0 0 1-5-5.500C3 7.500 4 6 5 5c0 1.500.500 2 1.200 2.300C6 4.500 6.800 2 8 0zM8 8.500c-1.200 1.300-2 2.200-2 3.400A2 2 0 0 0 8 14a2 2 0 0 0 2-2.100c0-1.200-.800-2.100-2-3.400z',
+    hole: 'M1 1h14v14H1zM3 3v3l3-3zm5 1L4 8l2 4 4 1 3-4-1-4z',
+    claw: 'M7 0h2v3h2.500L15 7l-2.500 7L11 13l1.500-5.500L10 5.500 9 13H7L6 5.500 3.500 7.500 5 13l-1.500 1L1 7l3.500-4H7z',
+    target: 'M8 0a8 8 0 1 1 0 16A8 8 0 0 1 8 0zm0 2.500a5.500 5.500 0 1 0 0 11 5.500 5.500 0 0 0 0-11zM8 5a3 3 0 1 1 0 6 3 3 0 0 1 0-6z',
   }
   const auto = $derived(
     name in KIND_INFO ? KIND_INFO[name as Kind].color : name in STATIONS ? STATIONS[name as StationId].color : name === 'time' ? '#ff8fa8' : name === 'boss' ? '#f3e9ff' : 'currentColor',

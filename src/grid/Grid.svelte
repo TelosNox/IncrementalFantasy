@@ -15,10 +15,15 @@
   import Records from './Records.svelte'
   import TypeIcon from './TypeIcon.svelte'
   import Way from './Way.svelte'
+  import Arena from '../shore/games/Arena.svelte'
+  import Attic from '../shore/games/Attic.svelte'
+  import Claw from '../shore/games/Claw.svelte'
+  import Duel from '../shore/games/Duel.svelte'
+  import Fire from '../shore/games/Fire.svelte'
   import Lure from '../squelch/games/Lure.svelte'
   import Story from '../squelch/games/Story.svelte'
   import Worm from '../squelch/games/Worm.svelte'
-  import { CHAPTERS, CHAPTER_IDS, ITEMS, TRIALS, TYPES, aboutOf, node, typeOf } from './content'
+  import { CHAPTERS, ITEMS, TRIALS, TYPES, aboutOf, node, typeOf } from './content'
   import * as E from './engine'
   import { paintOf } from './scenes'
   import { bills, h, store } from './store.svelte'
@@ -72,9 +77,9 @@
 
 <main class:learns data-glow={scene ? undefined : store.tab === 'heart' ? store.lesson?.show : store.tip?.show}>
   <header class="panel bar">
-    {#if store.open}
+    {#if store.chapters.length > 1}
       <div class="chapters" title={trial ? 'Finish or leave the challenge first' : ''}>
-        {#each CHAPTER_IDS as id (id)}<button class:on={id === g.chapter} class:wants={id === 2 && id !== g.chapter && store.fresh && !trial} disabled={!!trial} aria-current={id === g.chapter} title={CHAPTERS[id].name} onclick={() => store.visit(id)}>{id}{#if id === g.chapter || (id === 2 && store.fresh)}{' '}<small>{CHAPTERS[id].name}</small>{/if}</button>{/each}
+        {#each store.chapters as id (id)}<button class:on={id === g.chapter} class:wants={id === store.fresh && id !== g.chapter && !trial} disabled={!!trial} aria-current={id === g.chapter} title={CHAPTERS[id].name} onclick={() => store.visit(id)}>{id}{#if id === g.chapter || id === store.fresh}{' '}<small>{CHAPTERS[id].name}</small>{/if}</button>{/each}
       </div>
     {/if}
     <div class="sky" title="Hours until the Meteor falls">
@@ -111,7 +116,9 @@
           {@const { crew } = $state.snapshot(g)}
           {@const most = E.possible(g, at.id)}
           {@const done = (value: number) => store.solve(value)}
-          {#if at.puzzle.type === 'story'}<Story p={at.puzzle} {crew} {most} {done} {hours} />{:else if at.puzzle.type === 'worm'}<Worm p={at.puzzle} {crew} {most} {done} {hours} />{:else}<Lure p={at.puzzle} {crew} {most} {done} {hours} />{/if}
+          {#if at.puzzle.type === 'story'}<Story p={at.puzzle} {crew} {most} {done} {hours} />{:else if at.puzzle.type === 'worm'}<Worm p={at.puzzle} {crew} {most} {done} {hours} />
+          {:else if at.puzzle.type === 'fire'}<Fire p={at.puzzle} {crew} {most} {done} {hours} />{:else if at.puzzle.type === 'attic'}<Attic p={at.puzzle} {crew} {most} {done} {hours} />{:else if at.puzzle.type === 'claw'}<Claw p={at.puzzle} {crew} {most} {done} {hours} />
+          {:else if at.puzzle.type === 'square'}<Arena p={at.puzzle} {crew} {most} {done} {hours} />{:else if at.puzzle.type === 'duel'}<Duel p={at.puzzle} {crew} {most} {done} {hours} />{:else}<Lure p={at.puzzle} {crew} {most} {done} {hours} />{/if}
         {/if}
       {/key}
     </div></div>

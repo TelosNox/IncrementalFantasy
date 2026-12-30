@@ -4,10 +4,10 @@ Projektkontext und Arbeitsanweisungen für IncrementalFantasy – ein parodistis
 
 ## Welches Spiel (seit 30.12.2026)
 
-**Das Spiel ist die Zeitschleife mit Karte:** Der Meteor fällt nach 100 Stunden, dann beginnt alles von vorn. Zwei Kapitel sind gebaut und live unter https://telosnox.github.io/IncrementalFantasy/, Kapitel 3, 4 und das Finale sind entworfen.
+**Das Spiel ist die Zeitschleife mit Karte:** Der Meteor fällt nach 100 Stunden, dann beginnt alles von vorn. Drei Kapitel sind gebaut, das Spiel läuft live unter https://telosnox.github.io/IncrementalFantasy/, Kapitel 4 und das Finale sind entworfen.
 
-- **Maßgeblich:** `docs/12_Karte.md` (Regeln, Kapitel 1) und `docs/13_Weitere_Kapitel.md` (Kapitel 2, Entwürfe, Reihenfolge).
-- **Code:** `src/grid/`, dazu mitbenutzte Teile aus `src/squelch/` und `src/journey/`. Tests: `tests/grid.test.ts`, `tests/land.test.ts`, `tests/squelch.test.ts`.
+- **Maßgeblich:** `docs/12_Karte.md` (Regeln, Kapitel 1) und `docs/13_Weitere_Kapitel.md` (Kapitel 2 und 3, Entwürfe, Reihenfolge).
+- **Code:** `src/grid/`, dazu mitbenutzte Teile aus `src/squelch/`, `src/shore/` und `src/journey/`. Tests: `tests/grid.test.ts`, `tests/land.test.ts`, `tests/far.test.ts`, `tests/squelch.test.ts`, `tests/shore.test.ts`.
 - **Die erste Fassung ist abgelöst** (Kampf/ATB, Zonen, Gasthaus): die Dokumente 03, 04, 06 und 07 in `docs/`, fast alles in `docs/spec/`, der übrige Code unter `src/`. Sie läuft nur noch lokal unter `classic.html`. Daran wird nicht gearbeitet und daraus nichts abgeleitet, außer der Nutzer sagt es ausdrücklich.
 
 ## Sprache (verbindlich)
@@ -76,7 +76,7 @@ Weicht ein Vorschlag bewusst vom Leitfaden ab, ist das **explizit zu kennzeichne
 **Für das aktuelle Spiel:**
 
 - `docs/12_Karte.md` – Regeln der Karte, Kapitel 1, Tempo, Meilensteine, Challenges, Nicht-Genommenes.
-- `docs/13_Weitere_Kapitel.md` – Kapitel 2 (gebaut), Entwürfe für Kapitel 3, 4 und das Finale, §10 Reihenfolge, §12 großer Reset.
+- `docs/13_Weitere_Kapitel.md` – Kapitel 2 und 3 (gebaut), Entwürfe für Kapitel 4 und das Finale, §10 Reihenfolge, §12 großer Reset.
 - `docs/14_Spielideen.md` – Spielideen je Kapitel mit Auswahl und Rückmeldungen des Nutzers.
 - `docs/02_Leitfaden_Kernmechaniken.md` – Mechanik-Leitfaden (Kernmechaniken, Synergien, Widersprüche, Anti-Patterns, Leitplanken).
 - `docs/01_Recherche_Incremental_Games.md` – Recherchegrundlage (Plattformen, Titel, Rezensionsmuster, Erfolgsfaktoren).

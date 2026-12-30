@@ -1,9 +1,9 @@
 <script lang="ts">
   // How much there is, what the stars need, and how many this group can reach at all.
   import Ball from '../grid/Ball.svelte'
-  import type { MarbleId } from '../grid/puzzles'
+  import { lessIsMore, starsFor, type MarbleId, type Puzzle } from '../grid/puzzles'
   import Stars from '../grid/Stars.svelte'
-  import { lessIsMore, starsFor, type Hours, type Puzzle } from './puzzles'
+  import type { Hours } from './puzzles'
 
   let { p, value, unit, most, hours }: { p: Puzzle; value: number; unit: string; most: number; /** What every star would take on the map. */ hours?: Hours[] } = $props()
   const now = $derived(starsFor(p, value))

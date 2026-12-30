@@ -3,12 +3,14 @@
   import Icon from '../journey/Icon.svelte'
   import { art } from '../journey/draw'
   import Pic from './Pic.svelte'
-  import { HEROES, ITEMS, aboutOf } from './content'
+  import { HEROES, ITEMS, aboutOf, type ItemId } from './content'
   import * as E from './engine'
   import { ACTS, SYMBOLS } from './puzzles'
   import { bills, store } from './store.svelte'
 
   const g = $derived(store.g)
+  /** What has hatched from an egg. Everything else that stays is carried around. */
+  const BIRD: Partial<Record<ItemId, ItemId>> = { egg1: 'mint', egg2: 'mouthwash' }
   const level = $derived(store.level)
   const less = $derived(Math.round((1 - 1 / E.strength(g)) * 100))
 </script>
@@ -21,12 +23,12 @@
   </div>{/key}
   <div class="crew">
     {#each g.crew as id (id)}
-      <span title="{HEROES[id].name}. Against bosses: {ACTS[id].name}. At reactors: the symbols below."><img src={art(id)} alt={HEROES[id].name} height="32" /><i>{#each SYMBOLS[id] as k (k)}<Icon name={k} size={14} />{/each}</i></span>
+      <span title="{HEROES[id].name}. {g.chapter < 3 ? `Against bosses: ${ACTS[id as keyof typeof ACTS].name}. ` : ''}At reactors{g.chapter < 3 ? '' : ' and in the Battle Square'}: the symbols below."><img src={art(id)} alt={HEROES[id].name} height="32" /><i>{#each SYMBOLS[id] as k (k)}<Icon name={k} size={14} />{/each}</i></span>
     {/each}
   </div>
   <div class="bag">
     {#if g.suit}<span title={ITEMS.suit.about}><Pic name="suit" size={26} /><small>{ITEMS.suit.name}</small></span>{/if}
-    {#each g.eggs.filter((id) => !g.run.items.includes(id === 'egg1' ? 'mint' : 'mouthwash')) as id (id)}<span title={ITEMS[id].about}><Pic name={id === 'egg1' ? 'mint' : 'mouthwash'} size={26} /><small>In the stable</small></span>{/each}
+    {#each g.eggs.filter((id) => !BIRD[id] || !g.run.items.includes(BIRD[id])) as id (id)}<span title={ITEMS[id].about}><Pic name={BIRD[id] ?? id} size={26} /><small>{BIRD[id] ? 'In the stable' : ITEMS[id].name}</small></span>{/each}
     {#each g.run.items as id, i (i)}<span title={aboutOf(g.chapter, id)}><Pic name={id} size={26} /><small>{id === 'sandwich' ? 'Eaten' : ITEMS[id].name}</small></span>{/each}
   </div>
 </div>

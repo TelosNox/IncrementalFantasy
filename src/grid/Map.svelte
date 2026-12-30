@@ -6,13 +6,14 @@
   import City, { H, W, near } from './City.svelte'
   import Land from './Land.svelte'
   import Pic from './Pic.svelte'
+  import Shore from './Shore.svelte'
   import { ITEMS, SKILLS, TYPES, isStart, node, typeOf, type NodeId } from './content'
   import * as E from './engine'
   import { anyOf, h, store } from './store.svelte'
 
   const g = $derived(store.g)
   const known = $derived(g.seen.map(node))
-  const edges = $derived(known.filter((n) => isStart(n.id) || g.done[n.id]).flatMap((n) => n.to.filter((t) => !(node(t).to.includes(n.id) && E.STOPS[t] < E.STOPS[n.id])).map((t) => ({ from: n, to: node(t), key: `${n.id}-${t}` }))))
+  const edges = $derived(known.filter((n) => isStart(n.id) || g.done[n.id]).flatMap((n) => E.exits(g, n.id).filter((t) => !(node(t).to.includes(n.id) && E.STOPS[t] < E.STOPS[n.id])).map((t) => ({ from: n, to: node(t), key: `${n.id}-${t}` }))))
   const walked = $derived(new Set([store.chapter.start, ...g.run.path, ...(g.run.to ? [g.run.to] : [])].map((id, i, all) => `${all[i - 1]}-${id}`)))
   const plan = $derived(store.plan)
   /** While somebody plans, every planned stop shows what it takes. */
@@ -73,19 +74,20 @@
     <radialGradient id="clear"><stop offset="55%" stop-color="#000" /><stop offset="100%" stop-color="#000" stop-opacity="0" /></radialGradient>
     <mask id="fog"><rect width={W} height={H} fill="#fff" />{#each known as n (n.id)}<circle cx={n.x} cy={n.y} r={g.done[n.id] || isStart(n.id) ? 112 : 66} fill="url(#clear)" />{/each}</mask>
   </defs>
-  {#if g.chapter === 1}<City />{:else}<Land />{/if}
+  {#if g.chapter === 1}<City />{:else if g.chapter === 2}<Land />{:else}<Shore />{/if}
   <g mask="url(#fog)" aria-hidden="true">
     <rect width={W} height={H} fill="#0d0819" opacity=".96" />
     <!-- The tower can be seen from everywhere, long before anybody gets there. So can the ship and the cannon. -->
     {#if g.chapter === 1}
     <path d="M850 640V134L884 108H1070V42h4v66h14V640z" fill="#222c52" opacity=".6" /><circle cx="1072" cy="40" r="4" fill="#ff5d4a" />
     {#each TOWER as [x, y] (`${x} ${y}`)}<rect {x} {y} width="6" height="6" fill="#ffd98a" opacity=".5" />{/each}
+    {:else if g.chapter === 3}<path d="M744 268V258L806 130 846 96 900 22 944 74 986 44 1052 150 1100 210V268zM338 104Q392 78 392 96 438 20 484 96 538 104 538 104L516 156Q470 176 450 172L456 288H422L428 172Q400 174 360 156z" fill="#3a2c56" opacity=".6" />{#each [366, 394, 422, 450, 478, 506] as x (x)}<circle cx={x} cy="128" r="3" fill="#ffd98a" opacity=".6" />{/each}
     {:else}<path d="M20 420H74V352H150V310H176V352H194V420H304L270 624H64zM640 330L372 300v-22L640 292v-12h44v70h-44z" fill="#2c3a5c" opacity=".6" />{#each [92, 116, 140, 164] as x (x)}<rect {x} y="376" width="6" height="6" fill="#ffd98a" opacity=".5" />{/each}{/if}
   </g>
 
   {#each edges as e (e.key)}
     {@const locked = !!E.missing(g, e.to.id) || E.isClosed(g, e.to.id)}
-    <line x1={e.from.x} y1={e.from.y} x2={e.to.x} y2={e.to.y} class="way" class:road={e.to.road} class:locked class:planned={planned.has(e.key)} class:walked={walked.has(e.key)} />
+    <line x1={e.from.x} y1={e.from.y} x2={e.to.x} y2={e.to.y} class="way" class:road={e.to.road} class:sea={isStart(e.from.id) && e.to.port} class:locked class:planned={planned.has(e.key)} class:walked={walked.has(e.key)} />
   {/each}
 
   {#each known as n (n.id)}
@@ -144,6 +146,8 @@
   text { text-anchor: middle; font-weight: bold; fill: var(--ink); }
   .way { stroke: #8d7bb8; stroke-width: 5; stroke-linecap: round; opacity: 0.75; }
   .road { stroke: #d9b36a; stroke-width: 7; }
+  /* Not on foot: the ship lands there. */
+  .sea { stroke: #7fd8ff; stroke-dasharray: 14 9; }
   .planned { stroke: var(--life); opacity: 0.8; }
   .walked { stroke: var(--gold); opacity: 1; }
   .locked { stroke-dasharray: 3 11; }

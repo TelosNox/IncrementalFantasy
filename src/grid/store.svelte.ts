@@ -5,7 +5,7 @@ import { GAMES, HEART, MAP, type GuideStep } from './guide'
 import type { Answer, HeroId, Puzzle } from './puzzles'
 
 /** Every chapter has a save of its own. */
-const KEYS: Record<ChapterId, string> = { 1: 'incrementalfantasy.grid.v1', 2: 'incrementalfantasy.grid.v1.land' }
+const KEYS: Record<ChapterId, string> = { 1: 'incrementalfantasy.grid.v1', 2: 'incrementalfantasy.grid.v1.land', 3: 'incrementalfantasy.grid.v1.shore' }
 const NOW = 'incrementalfantasy.grid.chapter'
 const GUIDED = 'incrementalfantasy.grid.guided'
 /** Something that is explained once. */
@@ -25,6 +25,11 @@ function enter(id: ChapterId, g = load(id) ?? E.newGame(id)): E.Game {
   if (!g.trial) E.bring(g, others(id))
   return g
 }
+/** A chapter opens with the first way out of the one before it. */
+const opened = (): ChapterId[] => CHAPTER_IDS.filter((id) => {
+  const before = load((id - 1) as ChapterId)
+  return id === 1 || !!before?.ended || !!before?.aside?.ended || !!load(id)
+})
 export interface Bubble { id: number; x: number; y: number; text: string; color: string }
 
 /** Hours, short. */
@@ -38,12 +43,12 @@ export const anyOf = (items: ItemId[]): string => items.map((id) => (NO_A.includ
 export const lacks = (l: E.Lack): string => (l.closed ? 'nothing that costs Bills in this challenge' : l.needs ? `you need ${anyOf(l.needs)}` : l.bills > 0 ? `${bills(Math.ceil(l.bills))} Bills short` : `${h(l.hours)} short`)
 
 class GridStore {
-  g = $state<E.Game>(enter(localStorage.getItem(NOW) === '2' ? 2 : 1))
+  g = $state<E.Game>(enter(opened().find((id) => String(id) === localStorage.getItem(NOW)) ?? 1))
   chapter = $derived(CHAPTERS[this.g.chapter])
-  /** The second chapter opens with the first way out of the city. */
-  open = $state(!!load(1)?.ended || !!load(1)?.aside?.ended || !!load(2))
-  /** Nobody has been there yet. */
-  fresh = $state(!load(2))
+  /** Where somebody can go. */
+  chapters = $state(opened())
+  /** Open, but nobody has been there yet. */
+  fresh = $state(opened().find((id) => id > 1 && !load(id)) ?? null)
   /** Challenges this chapter has opened in the ones before it, and nobody has won so far. */
   waiting = $derived(this.g.ended ? others(this.g.chapter).filter((o) => o.ended && o.chapter < this.g.chapter).flatMap((o) => {
     E.bring(o, [this.g, ...others(o.chapter).filter((q) => q.chapter !== this.g.chapter)])
@@ -172,10 +177,10 @@ class GridStore {
     const was = this.g.scene
     if (was === 'won' || was === 'lost') return this.leave()
     E.closeScene(this.g)
-    if (was === 'end' && this.g.chapter === 1) this.open = true
     if (was === 'end' || was === 'miles') this.tab = 'record'
     else if (this.g.reunions && !this.g.trial && (this.payable.length || this.asks.length) && E.atStart(this.g)) this.tab = 'heart'
     this.save()
+    if (was === 'end') this.#look()
   }
   /** Off into a challenge. The city stands still until somebody comes back. */
   dare(id: TrialId, crew?: HeroId[]): void {
@@ -244,19 +249,23 @@ class GridStore {
     this.save()
   }
 
+  #look(): void {
+    this.chapters = opened()
+    this.fresh = this.chapters.find((id) => id > 1 && !load(id)) ?? null
+  }
   /** Off to another chapter. This one stands still until somebody comes back. */
   visit(id: ChapterId): void {
     if (this.g.trial || id === this.g.chapter) return
     this.save()
     localStorage.setItem(NOW, String(id))
     this.put(enter(id))
-    this.fresh = false
+    this.#look()
     if (this.g.ended && !this.g.scene) this.tab = 'record'
   }
   /** Everything in this chapter from the start. The others stay as they are. */
   restart(g: E.Game): void {
-    // Whoever starts over gets it all explained once more, but nothing the chapter before has explained.
-    const before = kinds(CHAPTERS[1].all)
+    // Whoever starts over gets it all explained once more, but nothing the chapters before have explained.
+    const before = CHAPTER_IDS.filter((id) => id < g.chapter).flatMap((id) => kinds(CHAPTERS[id].all))
     this.guided = g.chapter === 1 ? [] : this.guided.filter((q) => before.includes(q) || q === 'heart')
     localStorage.setItem(GUIDED, JSON.stringify(this.guided))
     this.put(enter(g.chapter, g))

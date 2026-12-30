@@ -38,7 +38,7 @@
   {#if all.length && !scouted.some((s) => s.id === all[0].id)}<p class="scout">{all.length > 1 ? 'Closest: ' : ''}{g.done[all[0].id] ? node(all[0].id).name : 'Somewhere new'}, <b class="no">{lacks(all[0])}</b>.</p>{/if}
 {/snippet}
 
-<div class="strip" class:many={g.run.phase === 'choose' && store.options.length > 3}><Painting view={{ left: 0, top: 0, width: 448, height: 256 }} paint={(t) => wayScene(t, $state.snapshot(g.run), g.crew)} /></div>
+<div class="strip" class:many={g.run.phase === 'choose' && store.options.length > 2}><Painting view={{ left: 0, top: 0, width: 448, height: 256 }} paint={(t) => wayScene(t, $state.snapshot(g.run), g.crew)} /></div>
 <div class="where">
   <h2>{g.done[at.id] || busy || isStart(at.id) ? at.name : 'Somewhere new'}</h2>
   {#if at.line && busy}<p class="dim">{at.line}</p>{/if}
@@ -89,7 +89,7 @@
           {#if have === 'planks'}<small class="uses">Uses up your planks</small>{/if}
           {#if way.length > 1}<small>All {way.length} stops this way: {h(way.reduce((n, q) => n + E.hoursOf(g, q), 0))}, +{way.reduce((n, q) => n + E.billsOf(q), 0)} Bills</small>{/if}
           {#each way.flatMap((q) => (E.isNamed(g, q) && node(q).gives ? [node(q).gives!] : [])) as item (item)}<small class="gives"><Pic name={item} size={16} /> <b>{ITEMS[item].name}</b>: {aboutOf(g.chapter, item)}</small>{/each}
-          {#if n.road}{@const by = g.run.items.find((q) => BIRDS.includes(q)) === 'banana' || E.has(g, 'boots')}<small class="road">A road{by ? `: ${Math.round((1 - E.onRoad(g)) * 100)} % less with ${E.has(g, 'banana') ? 'Banana' : 'your boots'}${E.has(g, 'banana') && E.has(g, 'boots') ? ' and your boots' : ''}` : ''}</small>{/if}
+          {#if n.road}{@const by = g.run.items.find((q) => BIRDS.includes(q)) === 'banana' || E.has(g, 'boots') || E.has(g, 'buggy')}<small class="road">A road{by ? `: ${Math.round((1 - E.onRoad(g)) * 100)} % less with ${E.has(g, 'banana') ? 'Banana' : E.has(g, 'buggy') ? 'the buggy' : 'your boots'}${E.has(g, 'banana') && E.has(g, 'boots') ? ' and your boots' : ''}` : ''}</small>{/if}
           {#if n.broke}<small class="first">Costs you everything in your purse</small>{/if}
           {#if o.id === 'cart' && h(helps.now) !== h(helps.then)}<small class="gives">On your last way: {h(helps.now)} → {h(helps.then)}</small>{/if}
           {#if n.times && old}<small class="gives">{E.BED} more hours for every run, for good. {g.done[o.id]}/{n.times.length} so far</small>{/if}
@@ -115,7 +115,8 @@
   .strip { flex: 0 1 35.7cqw; min-height: 76px; }
   .strip :global(canvas) { height: 100%; object-fit: cover; object-position: 50% 90%; }
   .tip { margin: 0 10px; }
-  .where { padding: 0 10px; min-height: 74px; }
+  /* The sky gives way first. */
+  .where { flex: 0 0.001 auto; padding: 0 10px; min-height: 74px; }
   h2 { font-size: 20px; line-height: 1.25; }
   .result { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; font-size: 17px; }
   .result b { color: var(--gold); }

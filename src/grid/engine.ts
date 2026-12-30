@@ -19,7 +19,7 @@ export const TUNE = {
   skill: 0.7,
   /** What is left of a way with a handcart. Only in the city: it sinks into the mud. */
   cart: 0.75,
-  /** What is left of a road with a bird in a hurry, and with hiking boots. */
+  /** What is left of a road with a bird in a hurry or a buggy, and with hiking boots. */
   ride: 0.5, boots: 0.75,
   /** What is left of the hours of a puzzle once the group knows it by heart. */
   heart: 0.5,
@@ -45,7 +45,7 @@ export const SCOUTS = 3
 export const SANDWICH = 12
 /** Milestones for the quickest run out of the city: how many hours it may take for the first one, how many less for every next one, and how much shorter each one makes all ways. */
 export const MILES = { first: 60, step: 5, count: 10, each: 0.02 }
-export const LEARN_PRICE: Partial<Record<NodeId, number>> = { reactor1: 5, vaultron: 5, bar1: 5, forge1: 4, reactor2: 7, bridge: 7, bar2: 6, forge2: 5, reactor3: 9, pond: 5, life: 5, farm: 5, bale: 4, worm: 6, funkus: 6, wood: 6, pick: 5, mess: 9 }
+export const LEARN_PRICE: Partial<Record<NodeId, number>> = { villa: 5, jelly: 5, coal: 5, grabber: 5, matinee: 5, bigone: 6, evening: 6, nibble: 6, manor: 7, reactor4: 8, slime: 9, reactor1: 5, vaultron: 5, bar1: 5, forge1: 4, reactor2: 7, bridge: 7, bar2: 6, forge2: 5, reactor3: 9, pond: 5, life: 5, farm: 5, bale: 4, worm: 6, funkus: 6, wood: 6, pick: 5, mess: 9 }
 
 export interface Result { stars: number; hours: number; bills: number; news: string[]; /** Found here for the first time. */ marble?: MarbleId }
 /** A new way right in front of the group: what it would have taken, what was left, and what scouting takes off. */
@@ -138,11 +138,13 @@ export interface Game {
 
 const newRun = (at: NodeId = 'train'): Run => ({ at, to: null, h: DAY, used: 0, phase: 'choose', sec: 0, total: 0, path: [], bills: 0, items: [], got: 0, result: null, scouted: [], short: [], byHand: false, kept: 0, auto: false })
 export const newGame = (chapter: ChapterId = 1): Game => ({
-  chapter, eggs: [], elsewhere: [], beaten: [], clock: 0, runs: 0, reunions: 0, exp: 0, crew: [...CHAPTERS[chapter].crew], suit: false, marbles: ['fire', 'spark', 'opener'], seen: [CHAPTERS[chapter].start, ...node(CHAPTERS[chapter].start).to], done: {}, hand: {}, stars: {},
+  chapter, eggs: [], elsewhere: [], beaten: [], clock: 0, runs: 0, reunions: 0, exp: 0, crew: [...CHAPTERS[chapter].crew], suit: false, marbles: ['fire', 'spark', 'opener'], seen: [CHAPTERS[chapter].start, node(CHAPTERS[chapter].start).to[0]], done: {}, hand: {}, stars: {},
   memories: 0, spent: 0, steps: 0, learned: [], practice: 0, skills: {}, scouted: {}, train: false, plan: [], again: [], last: null, run: newRun(CHAPTERS[chapter].start), news: 0, scene: 'start', scenes: ['start'], ended: false, best: null, finds: [], trials: {}, trial: null,
 })
 const here = (g: Game): Chapter => CHAPTERS[g.chapter]
 const startOf = (g: Game): NodeId => here(g).start
+/** Where ways lead from a place. From the ship they lead to the first harbour, and to every other one that somebody has reached over land. */
+export const exits = (g: Game, id: NodeId): NodeId[] => (isStart(id) ? node(id).to.filter((q, i) => !i || !!g.done[q]) : node(id).to)
 /** Nobody has set off yet. */
 export const atStart = (g: Game): boolean => g.run.at === startOf(g)
 /** Marbles and milestones are yours in every chapter. What challenges have brought stays in the chapter it comes from. */
@@ -229,7 +231,7 @@ export const asks = (g: Game, id: NodeId): ItemId[] | undefined => {
 /** What is left of all ways after the milestones of every chapter. */
 export const shorter = (g: Game): number => [miles(g), ...g.elsewhere].reduce((n, m) => n * (1 - MILES.each * m), 1)
 /** What is left of a road with whatever helps there. */
-export const onRoad = (g: Game): number => (has(g, 'banana') ? TUNE.ride : 1) * (has(g, 'boots') ? TUNE.boots : 1)
+export const onRoad = (g: Game): number => (has(g, 'banana') || has(g, 'buggy') ? TUNE.ride : 1) * (has(g, 'boots') ? TUNE.boots : 1)
 /** Hours of a way for everybody who has been there. */
 function usual(g: Game, id: NodeId): number {
   const n = node(id)
@@ -244,7 +246,7 @@ export function strange(g: Game, id: NodeId): number {
 }
 /** New ways right in front of the group, and how many hours quicker they get if the run ends here. */
 export const scouting = (g: Game): Scouted[] =>
-  node(g.run.at).to.filter((id) => strange(g, id) > 0 && !missing(g, id)).map((id) => ({ id, less: (usual(g, id) * TUNE.first) / SCOUTS, took: hoursOf(g, id), left: g.run.h }))
+  exits(g, g.run.at).filter((id) => strange(g, id) > 0 && !missing(g, id)).map((id) => ({ id, less: (usual(g, id) * TUNE.first) / SCOUTS, took: hoursOf(g, id), left: g.run.h }))
 /** Hours a node takes, with that many stars. */
 export function hoursOf(g: Game, id: NodeId, stars = 0): number {
   const n = node(id)
@@ -310,7 +312,7 @@ export function detour(g: Game, id: NodeId): NodeId[] {
 export const isBack = (g: Game, id: NodeId): boolean => g.run.path.includes(id)
 /** Where the group could go from a node. */
 export const optionsFrom = (g: Game, from: NodeId): Option[] =>
-  node(from).to.filter((id) => (isBack(g, id) ? !!node(from).once : !isOver(g, id))).map((id) => {
+  exits(g, from).filter((id) => (isBack(g, id) ? !!node(from).once : !isOver(g, id))).map((id) => {
     if (isBack(g, id)) return { id, cost: 0, needs: null, least: 0, hours: 0, bills: 0, ok: true }
     const needs = missing(g, id)
     const cost = costOf(g, id)
@@ -594,7 +596,7 @@ export const stepsOf = (g: Game): number => g.reunions * STEPS.free + g.steps
 /** As much of a way as the group can walk by itself. */
 export const trim = (g: Game, way: NodeId[]): NodeId[] => way.slice(0, stepsOf(g))
 /** Where a planned way could go on from there. */
-const onwards = (g: Game, from: NodeId): NodeId[] => (g.reunions ? node(from).to.filter((id) => g.done[id] && !node(id).once && !isOver(g, id) && !isClosed(g, id)) : [])
+const onwards = (g: Game, from: NodeId): NodeId[] => (g.reunions ? exits(g, from).filter((id) => g.done[id] && !node(id).once && !isOver(g, id) && !isClosed(g, id)) : [])
 export const nextStops = (g: Game, plan: NodeId[] = g.plan): NodeId[] => onwards(g, plan.at(-1) ?? startOf(g))
 /** The planned way, led through a place that is not on it. Everything in front of the last fork that leads there stays, and behind the place the old way goes on as soon as the two meet. */
 export function through(g: Game, plan: NodeId[], id: NodeId): { way: NodeId[]; /** Which stop the place would be. */ stop: number; /** Old stops there is no room for any more. */ lost: NodeId[] } | null {
@@ -795,11 +797,11 @@ export function advance(g: Game, dt: number, emit: Emit = quiet): void {
 
 // --- How far it is ----------------------------------------------------------
 
-/** Stops from the start of the chapter on the shortest way. */
+/** Stops from the start of the chapter on the shortest way over land: nobody lands at the second harbour before they have walked there. */
 export const STOPS: Record<NodeId, number> = (() => {
   const next = CHAPTER_IDS.map((k) => CHAPTERS[k].start)
   const out = Object.fromEntries(next.map((id) => [id, 0])) as Record<NodeId, number>
-  for (const at of next) for (const id of node(at).to) if (!(id in out)) (out[id] = out[at] + 1), next.push(id)
+  for (const at of next) for (const id of isStart(at) ? node(at).to.slice(0, 1) : node(at).to) if (!(id in out)) (out[id] = out[at] + 1), next.push(id)
   return out
 })()
 /** The next class reunion: which stop it is, and how far anybody has come. */

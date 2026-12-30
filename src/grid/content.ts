@@ -1,11 +1,12 @@
 // The chapters as maps: every node, what it costs, what it brings, and the few scenes. The city is right here, the others have a file of their own. All names are our own.
+import { SHORE, SHORE_SCENES } from './farshore'
 import { LAND, LAND_SCENES, LAND_TRIALS } from './squelchlands'
 import type { HeroId, MarbleId, Puzzle } from './puzzles'
 import type { Kind } from '../journey/content'
 
 /** What waits at a node. */
-export type Type = 'reactor' | 'boss' | 'bar' | 'forge' | 'story' | 'worm' | 'lure' | 'bird' | 'quest' | 'shop' | 'way'
-export const HEROES: Record<HeroId, { name: string }> = { claude: { name: 'Claude' }, barrel: { name: 'Barrel' }, tofa: { name: 'Tofa' }, airis: { name: 'Air is...' }, herring: { name: 'Red Herring' }, wifi: { name: 'Wi-Fi' } }
+export type Type = 'reactor' | 'boss' | 'bar' | 'forge' | 'story' | 'worm' | 'lure' | 'fire' | 'attic' | 'claw' | 'square' | 'bird' | 'quest' | 'shop' | 'way'
+export const HEROES: Record<HeroId, { name: string }> = { claude: { name: 'Claude' }, barrel: { name: 'Barrel' }, tofa: { name: 'Tofa' }, airis: { name: 'Air is...' }, herring: { name: 'Red Herring' }, wifi: { name: 'Wi-Fi' }, vincent: { name: 'Vin Cent' }, cider: { name: 'Cider' } }
 export const TYPES: Record<Type, { name: string; color: string }> = {
   reactor: { name: 'Reactor', color: '#6ee7a0' },
   boss: { name: 'Boss', color: '#ff7f6a' },
@@ -14,17 +15,21 @@ export const TYPES: Record<Type, { name: string; color: string }> = {
   story: { name: 'Tall story', color: '#ffb0d8' },
   worm: { name: 'Snake', color: '#c3ec6c' },
   lure: { name: 'Loose bird', color: '#ffe27a' },
+  fire: { name: 'Fire', color: '#ff9b3f' },
+  attic: { name: 'Rotten floor', color: '#d9b08a' },
+  claw: { name: 'Claw machine', color: '#ff9fd0' },
+  square: { name: 'Battle Square', color: '#ff8f8f' },
   bird: { name: 'A bird to ride', color: '#7fd8ff' },
   quest: { name: 'Side quest', color: '#d79bff' },
   shop: { name: 'Shop', color: '#ffd15c' },
   way: { name: 'On the way', color: '#9fb4d8' },
 }
 
-export type ItemId = 'planks' | 'cart' | 'opener' | 'suit' | 'clerk' | 'ladder' | 'sandwich' | 'badge' | Bird | 'egg1' | 'egg2' | 'ore' | 'uniform' | 'boots' | 'whistle'
+export type ItemId = 'planks' | 'cart' | 'opener' | 'suit' | 'clerk' | 'ladder' | 'sandwich' | 'badge' | Bird | 'egg1' | 'egg2' | 'ore' | 'uniform' | 'boots' | 'whistle' | 'key' | 'pass' | 'chart' | 'buggy' | 'plug'
 export type Bird = 'banana' | 'mint' | 'mouthwash'
 export const BIRDS: ItemId[] = ['banana', 'mint', 'mouthwash']
 /** Yours for good, once found. */
-export const LASTING: ItemId[] = ['suit', 'egg1', 'egg2']
+export const LASTING: ItemId[] = ['suit', 'egg1', 'egg2', 'pass', 'chart']
 /** Everything else is gone when the Meteor falls. Planks are gone as soon as something is built from them. */
 export const ITEMS: Record<ItemId, { name: string; about: string }> = {
   planks: { name: 'Planks', about: 'builds one thing' },
@@ -44,6 +49,11 @@ export const ITEMS: Record<ItemId, { name: string; about: string }> = {
   uniform: { name: 'Uniform', about: 'opens the gangway' },
   boots: { name: 'Hiking boots', about: 'roads take 25 % less time' },
   whistle: { name: 'Dolphin whistle', about: 'calls the dolphin' },
+  key: { name: 'Strange key', about: 'opens the attic, whatever that is' },
+  pass: { name: 'Golden ticket', about: 'opens the golden cabin, for good' },
+  chart: { name: 'Grandpa’s map', about: 'shows the way through the mountain, for good' },
+  buggy: { name: 'Buggy', about: 'dunes take half the time' },
+  plug: { name: 'Spark plug', about: 'starts the Tiny Bronze' },
 }
 
 /** What somebody can teach the others for all ways of that kind. Fighting helps on none. */
@@ -85,13 +95,15 @@ export const trialsOf = (chapter: ChapterId): TrialId[] => (Object.keys(TRIALS) 
 /** Every chapter that is done opens one more challenge in each chapter before it. This is the number of the one it takes. */
 export const opensAfter = (id: TrialId): number => TRIALS[id].chapter + trialsOf(TRIALS[id].chapter).indexOf(id) + 1
 
-export type SceneId = 'miles' | 'won' | 'lost' | 'start' | 'meteor' | 'tofa' | 'reunion' | 'airis' | 'suit' | 'herring' | 'end' | 'barrel' | 'wifi' | 'egg1' | 'egg2'
+export type SceneId = 'miles' | 'won' | 'lost' | 'start' | 'meteor' | 'tofa' | 'reunion' | 'airis' | 'suit' | 'herring' | 'end' | 'barrel' | 'wifi' | 'egg1' | 'egg2' | 'vincent' | 'cider' | 'pass' | 'chart'
 export interface SceneDef { title: string; lines: string[]; go: string }
 export type NodeId =
   | 'train' | 'gate' | 'reactor1' | 'vaultron' | 'roofs' | 'loft' | 'laundry' | 'tunnel' | 'bar1' | 'cat' | 'dishes' | 'forge1' | 'cart' | 'toll' | 'queue' | 'reactor2' | 'tools' | 'gap' | 'catwalk' | 'bridge'
   | 'cellar' | 'garden' | 'haggle' | 'forge2' | 'bar2' | 'dress' | 'harbour' | 'smokers' | 'jam' | 'site' | 'canal' | 'boat' | 'stall' | 'plaza' | 'reception' | 'lift' | 'window' | 'lab' | 'canteen' | 'stairs' | 'express' | 'reactor3' | 'board' | 'cleaners' | 'roof'
   | 'door' | 'wheat' | 'pond' | 'life' | 'encore' | 'sill' | 'farm' | 'bale' | 'banana' | 'mint' | 'mouthwash' | 'road' | 'goats' | 'worm' | 'nest' | 'mine' | 'ore' | 'funkus'
   | 'valley' | 'stones' | 'wood' | 'reeds' | 'shady' | 'round' | 'tops' | 'pick' | 'steps' | 'goods' | 'dolphin' | 'parade' | 'customs' | 'coat' | 'mess' | 'crates' | 'gangway' | 'gulls' | 'hold' | 'engines' | 'porthole' | 'kaboom'
+  | 'deck' | 'sofa' | 'villa' | 'jelly' | 'shift' | 'cliffs' | 'coal' | 'raffle' | 'rails' | 'cable' | 'cabin' | 'saucer' | 'grabber' | 'matinee' | 'pit' | 'bigone' | 'evening' | 'dealer' | 'dunes' | 'quicksand'
+  | 'gulch' | 'cave' | 'lecture' | 'canyon' | 'nibble' | 'manor' | 'crypt' | 'safe' | 'ropes' | 'shaft' | 'reactor4' | 'slime' | 'blast' | 'rust' | 'plug' | 'bronze' | 'raft' | 'beach' | 'collector' | 'jungle' | 'hatch' | 'thing'
 
 export interface NodeDef {
   id: NodeId
@@ -112,8 +124,10 @@ export interface NodeDef {
   cost?: number
   /** Takes the same time for everybody, whatever the level. */
   flat?: true
-  /** A bird in a hurry takes half the time. */
+  /** A bird in a hurry, or a buggy, takes half the time. */
   road?: true
+  /** The ship lands here, as soon as somebody has been here over land. */
+  port?: true
   /** Whoever goes there has an empty purse afterwards. */
   broke?: true
   /** What helps on this way. After the class reunion somebody can teach it to everybody. */
@@ -218,18 +232,19 @@ const CITY: NodeDef[] = [
     puzzle: { type: 'boss', name: 'Blandzilla', art: 'blandzilla', hp: 28, moves: ['slam', 'front', 'front', 'yawn'], goals: [11, 8, 7], limit: 14 },
   },
 ]
-const NODES: NodeDef[] = [...CITY, ...LAND]
+const NODES: NodeDef[] = [...CITY, ...LAND, ...SHORE]
 const byId = Object.fromEntries(NODES.map((n) => [n.id, n])) as Record<NodeId, NodeDef>
 export const node = (id: NodeId): NodeDef => byId[id]
 /** Where a marble comes from. The first three were in the pocket from the start. */
 export const originOf = (id: MarbleId): NodeDef | undefined => NODES.find((n) => n.marble?.id === id)
 export const typeOf = (id: NodeId): Type => {
   const n = byId[id]
-  return n.puzzle?.type ?? (n.once || n.times ? 'quest' : n.gives && BIRDS.includes(n.gives) ? 'bird' : n.cost && n.gives ? 'shop' : 'way')
+  if (n.puzzle) return n.puzzle.type === 'duel' ? 'boss' : n.puzzle.type
+  return (n.once || n.times ? 'quest' : n.gives && BIRDS.includes(n.gives) ? 'bird' : n.cost && n.gives ? 'shop' : 'way')
 }
 
 /** Every chapter is a map of its own, with its own 100 hours, level and memories. */
-export type ChapterId = 1 | 2
+export type ChapterId = 1 | 2 | 3
 export interface Chapter {
   id: ChapterId
   name: string
@@ -263,9 +278,10 @@ const CITY_SCENES: Partial<Record<SceneId, SceneDef>> = {
 export const CHAPTERS: Record<ChapterId, Chapter> = {
   1: { id: 1, name: 'The Grid', place: 'the city', start: 'train', end: 'roof', all: ids(CITY), crew: ['claude', 'barrel'], scenes: CITY_SCENES, about: { boots: 'cross the broken catwalk', whistle: 'gets everybody through the canal', uniform: 'opens the staff lift' } },
   2: { id: 2, name: 'The Squelchlands', place: 'the Squelchlands', start: 'door', end: 'kaboom', all: ids(LAND), crew: ['claude', 'tofa', 'airis'], scenes: { miles: CITY_SCENES.miles, ...LAND_SCENES }, about: { planks: 'lead over the tree tops, once a run', cart: 'fits into the goods lift. The mud is too deep for wheels', badge: 'opens the gangway', opener: 'swings go through steel' } },
+  3: { id: 3, name: 'The Far Shore', place: 'the far shore', start: 'deck', end: 'thing', all: ids(SHORE), crew: ['claude', 'airis', 'herring'], scenes: { miles: CITY_SCENES.miles, ...SHORE_SCENES }, about: {} },
 }
-export const CHAPTER_IDS: ChapterId[] = [1, 2]
-export const chapterOf = (id: NodeId): ChapterId => (CHAPTERS[2].all.includes(id) ? 2 : 1)
+export const CHAPTER_IDS: ChapterId[] = [1, 2, 3]
+export const chapterOf = (id: NodeId): ChapterId => CHAPTER_IDS.find((k) => CHAPTERS[k].all.includes(id))!
 export const isStart = (id: NodeId): boolean => id === CHAPTERS[chapterOf(id)].start
 /** What an item does in that chapter. */
 export const aboutOf = (chapter: ChapterId, item: ItemId): string => CHAPTERS[chapter].about[item] ?? ITEMS[item].about

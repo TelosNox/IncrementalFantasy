@@ -74,7 +74,7 @@ export const BOARDS: Board[] = [
 ]
 export const board = (id: BoardId): Board => BOARDS.find((b) => b.id === id)!
 
-export const NAMES: Record<HeroId, string> = { claude: 'Claude', tofa: 'Tofa', airis: 'Air is...', barrel: 'Barrel', wifi: 'Wi-Fi', herring: 'Red Herring' }
+export const NAMES: Record<HeroId, string> = { claude: 'Claude', tofa: 'Tofa', airis: 'Air is...', barrel: 'Barrel', wifi: 'Wi-Fi', herring: 'Red Herring', vincent: 'Vin Cent', cider: 'Cider' }
 export const RULE: Record<Puzzle['type'], string> = {
   story: 'Claude tells it from top to bottom. Click to exaggerate. Each exaggeration must beat the last one above it, or they yawn.',
   worm: 'You take one step, then it takes two: sideways first. Trees stop it, and so do your friends.',

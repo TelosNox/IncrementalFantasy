@@ -1,19 +1,21 @@
 // The paintings: one small strip for the way, and the few scenes of the story.
-import { GROUND, bob, box, burst, c, easeIn, figure, meteor, mix, noise, orb, part, place, shake, speedLines, sprite, stars, veil } from '../journey/draw'
+import { GROUND, art, bob, box, burst, c, easeIn, figure, meteor, mix, noise, orb, part, place, shake, speedLines, sprite, stars, veil } from '../journey/draw'
 import { hatch, intro, jump, reunion, type Scene } from '../journey/scenes'
-import { BIRDS, CHAPTERS, node, typeOf, type ChapterId, type NodeId, type SceneId } from './content'
+import { BIRDS, CHAPTERS, CHAPTER_IDS, node, typeOf, type ChapterId, type NodeId, type SceneId } from './content'
 
 const CITY = CHAPTERS[1].all
-const LAND = CHAPTERS[2].all
-/** The land from its first to its last place. */
-const AREAS: [NodeId, string][] = [['door', 'quaintsville'], ['farm', 'ranch'], ['road', 'squelchlands'], ['mine', 'ore_snore'], ['valley', 'condo'], ['wood', 'ranch'], ['pick', 'port_bombast']]
+/** The later chapters from their first to their last place. */
+const AREAS: [NodeId, string][] = [['door', 'quaintsville'], ['farm', 'ranch'], ['road', 'squelchlands'], ['mine', 'ore_snore'], ['valley', 'condo'], ['wood', 'ranch'], ['pick', 'port_bombast'],
+  ['deck', 'costa_del_sofa'], ['sofa', 'costa_del_sofa'], ['coal', 'mount_nibble'], ['saucer', 'fizz_saucer'], ['pit', 'ghosttown_estates'], ['bigone', 'fizz_saucer'], ['dealer', 'ghosttown_estates'], ['gulch', 'stargazer_gulch'],
+  ['nibble', 'mount_nibble'], ['blast', 'blastoff_burg'], ['beach', 'costa_del_sofa'], ['collector', 'ancient_attic']]
+const LATER = CHAPTER_IDS.filter((id) => id > 1).flatMap((id) => CHAPTERS[id].all)
 import type { Run } from './engine'
 import type { HeroId } from './puzzles'
 
 const area = (id: NodeId): string => {
   if (node(id).puzzle?.type === 'forge') return 'forge'
   if (node(id).puzzle?.type === 'bar') return 'bar'
-  if (LAND.includes(id)) return AREAS.findLast(([from]) => LAND.indexOf(id) >= LAND.indexOf(from))![1]
+  if (LATER.includes(id)) return AREAS.findLast(([from]) => LATER.indexOf(id) >= LATER.indexOf(from))![1]
   const i = CITY.indexOf(id)
   return i >= CITY.indexOf('reception') ? 'megacorp_tower' : i >= CITY.indexOf('cellar') ? 'bargain_bazaar' : 'reactor_row'
 }
@@ -24,6 +26,15 @@ export function wayScene(t: number, run: Run, crew: HeroId[]): void {
   const id = run.to ?? run.at
   const walks = run.phase === 'walk'
   place(area(id), walks ? -t * 120 : 0)
+  if (id === 'deck' && !walks) {
+    // Planks and a railing, and the shore behind it.
+    const sway = Math.sin(t * 1.2) * 3
+    box(0, 196 + sway, 448, 80, '#8a5a34')
+    for (let i = 0; i < 6; i++) box(0, 206 + i * 12 + sway, 448, 2, '#6d4330')
+    for (let x = 14; x < 448; x += 60) box(x, 158 + sway, 6, 40, '#e9d9b8')
+    box(0, 156 + sway, 448, 6, '#fff6e2')
+    box(0, 176 + sway, 448, 4, '#e9d9b8')
+  }
   if (run.phase === 'fall') {
     const p = 1 - run.sec / run.total
     meteor(mix(420, 224, p), mix(90, 200, easeIn(p)), mix(30, 150, easeIn(p)), t)
@@ -37,7 +48,7 @@ export function wayScene(t: number, run: Run, crew: HeroId[]): void {
       box(312, 170, 96, 66, '#41566b')
       box(322, 180, 76, 46, '#1c3a2c')
       box(322, 200 + Math.sin(t * 2) * 3, 76, 26, '#6ee7a0')
-    } else if (run.to && !DRAWN.includes(n.art) && !crew.includes(n.art as HeroId)) {
+    } else if (run.to && art(n.art) && !DRAWN.includes(n.art) && !crew.includes(n.art as HeroId)) {
       // Whoever was in the way is gone as soon as that is done, and nobody is there twice. Never mirrored: they look the same way in the task and on the map.
       const type = typeOf(id)
       if (!works || type === 'bird') sprite(n.art, 352, GROUND, 1.4, { up: bob(t, 2, 2, 5) })
@@ -205,4 +216,57 @@ const LAND_PAINT: Partial<Record<SceneId, Scene>> = {
     SIX.forEach((id, i) => figure(id, 62 + i * 64, GROUND + 6 + Math.sin(t * 1.6 + i * 0.2) * 5, 1.4, { up: id === 'claude' ? 0 : bob(t, i, 6, 7), turn: Math.sin(t * 1.6) * 0.05 }))
   },
 }
-export const paintOf = (chapter: ChapterId, id: SceneId): Scene => (chapter === 2 && LAND_PAINT[id]) || PAINT[id]!
+const EIGHT = ['claude', 'tofa', 'airis', 'barrel', 'wifi', 'herring', 'vincent', 'cider']
+const ASHORE = ['claude', 'airis', 'herring']
+/** Something that stays, held up high. */
+const found = (where: string): Scene => (t) => {
+  place(where)
+  ;[...ASHORE, 'barrel'].forEach((id, i) => figure(id, 90 + i * 88, GROUND + 6, 1.7, { up: i ? bob(t, i, 3, 5) : Math.abs(Math.sin(t * 5)) * 18 }))
+  burst(90, 90, (t % 1.6) - 0.1, 22, ['#ffd15c', '#fff0b8', '#86f0ac'], 150, 150, 6, 0.9)
+}
+/** And on the far shore. */
+const SHORE_PAINT: Partial<Record<SceneId, Scene>> = {
+  start: (t) => {
+    const p = part(t, 0.3, 1.8)
+    place('costa_del_sofa', -p * 40)
+    meteor(380, 56, 20, t, 'bored')
+    ASHORE.forEach((id, i) => figure(id, mix(-40, 206 + i * 84, 1 - (1 - p) ** 3), GROUND + 6, 1.8, { up: p < 1 ? bob(t, i, 9, 14) : bob(t, i, 3, 5) }))
+    // Flat on the sand.
+    figure('tofa', mix(-70, 118, 1 - (1 - p) ** 3), GROUND - 12, 1.5, { turn: -1.5 })
+  },
+  meteor: (t) => {
+    veil('#fff')
+    if (t < 1.1) return
+    place('port_bombast', Math.sin(t * 1.4) * 8)
+    ;[...ASHORE, 'tofa'].forEach((id, i) => figure(id, 110 + i * 78, GROUND + 6 + Math.sin(t * 1.4 + i) * 5, 1.7, { up: bob(t, i, 2, 5), turn: Math.sin(t * 1.4) * 0.07 }))
+    veil('#fff', 1 - part(t, 1.1, 1.9))
+  },
+  barrel: joins('ghosttown_estates', 'barrel', ASHORE),
+  vincent: joins('mount_nibble', 'vincent', [...ASHORE, 'barrel']),
+  cider: joins('blastoff_burg', 'cider', [...ASHORE, 'barrel', 'vincent']),
+  pass: found('fizz_saucer'),
+  chart: found('stargazer_gulch'),
+  reunion: (t) => {
+    place('mount_nibble')
+    ;['guard', 'caffiend', 'stache', 'bandbox', 'blando'].forEach((id, i) => figure(id, 60 + i * 84, GROUND - 26, 1.1, { up: bob(t, i, 2, 4) }))
+    ;[...ASHORE, 'barrel'].forEach((id, i) => figure(id, 96 + i * 86, GROUND + 10, 1.6, { up: i ? Math.abs(Math.sin(t * 7 + i)) * 12 : bob(t, 0, 2, 5) }))
+  },
+  miles: (t) => {
+    place('stargazer_gulch', -t * 90)
+    EIGHT.forEach((id, i) => figure(id, 40 + i * 53, GROUND + 6, 1.3, { up: bob(t, i, 10, 18) }))
+    speedLines(t, 0.4, 16)
+  },
+  end: (t) => {
+    // She walks away from the others, slowly, and the light comes with her.
+    place('ancient_attic')
+    veil('#0c1830', 0.45)
+    const p = part(t, 0.8, 7)
+    EIGHT.filter((id) => id !== 'airis').forEach((id, i) => figure(id, 26 + i * 29, GROUND + 6 + (i % 2) * 6, 1.15, { up: bob(t, i, 1, 3) }))
+    const x = mix(250, 378, p)
+    for (let i = 0; i < 26; i++) orb(x - 46 + noise(i, 511) * 92, GROUND - ((t * (12 + noise(i, 512) * 16) + noise(i, 513) * 190) % 190), 1.5 + noise(i, 514) * 2.5, '#86f0ac', '#eafff2')
+    figure('airis', x, GROUND + 6, 1.7, { up: p < 1 ? bob(t, 0, 4, 6) : 0 })
+    veil('#fff', part(t, 7.4, 9.4) * 0.8)
+  },
+}
+const PAINTS: Record<ChapterId, Partial<Record<SceneId, Scene>>> = { 1: PAINT, 2: LAND_PAINT, 3: SHORE_PAINT }
+export const paintOf = (chapter: ChapterId, id: SceneId): Scene => PAINTS[chapter][id] ?? PAINT[id]!
