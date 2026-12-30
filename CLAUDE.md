@@ -14,7 +14,7 @@ Projektkontext und Arbeitsanweisungen für IncrementalFantasy – ein parodistis
 
 - **Antworten/Kommunikation:** immer auf Deutsch.
 - **Code:** immer auf Englisch (Bezeichner, Kommentare, Commit-Messages).
-- **Texte im Spiel:** Englisch. Ausnahme sind die Knöpfe „gut“ und „nervt“ mit ihren Gründen und Notizen, die sind Deutsch.
+- **Texte im Spiel:** Englisch, ohne Ausnahme.
 
 ## Arbeitsmodi (verbindlich)
 

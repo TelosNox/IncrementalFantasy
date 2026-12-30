@@ -2,7 +2,6 @@
 import { BIRDS, CHAPTERS, CHAPTER_IDS, ITEMS, TRIALS, node, trialsOf, type ChapterId, type ItemId, type NodeId, type TrialId } from './content'
 import * as E from './engine'
 import { GAMES, HEART, MAP, type GuideStep } from './guide'
-import { notes } from './notes.svelte'
 import type { Answer, HeroId, Puzzle } from './puzzles'
 
 /** Every chapter has a save of its own. */
@@ -87,7 +86,6 @@ class GridStore {
   })
   #id = 0
   #saved = 0
-  #since = performance.now()
 
   options = $derived(E.options(this.g))
   coming = $derived(E.coming(this.g))
@@ -106,7 +104,7 @@ class GridStore {
     if (this.g.clock - this.#saved > 3) this.save()
   }
   #on(e: E.GameEvent): void {
-    if (e.type === 'fall') return notes.did('Lauf', 0, `Meteor nach ${this.g.run.path.length} Stationen`)
+    if (e.type === 'fall') return
     if (e.type === 'level') return this.#bubble(node(this.g.run.at).x, node(this.g.run.at).y - 24, `Level ${e.n}!`, '#86f0ac')
     const { x, y } = node(e.at)
     this.#bubble(x, y, e.type === 'bills' ? `+${e.n}` : e.text, e.type === 'bills' ? '#ffd15c' : '#86f0ac')
@@ -116,13 +114,6 @@ class GridStore {
     const above = this.bubbles.filter((b) => b.x === x && b.y - y < 1).length
     this.bubbles.push({ id, x, y: y - above * 20, text, color })
     setTimeout(() => (this.bubbles = this.bubbles.filter((b) => b.id !== id)), 1700)
-  }
-  /** Seconds since the last decision, for the notes. */
-  #took(): number {
-    const now = performance.now()
-    const sec = (now - this.#since) / 1000
-    this.#since = now
-    return sec
   }
 
   /** The next line, or the end of it. */
@@ -153,18 +144,15 @@ class GridStore {
   go(id: NodeId): void {
     if (!E.go(this.g, id)) return
     this.tab = 'way'
-    notes.did('Weg', this.#took(), node(id).name)
     this.save()
   }
   solve(answer: Answer): void {
-    const id = this.g.run.to
     if (this.task) this.#know(this.task)
-    const stars = E.solve(this.g, answer)
-    if (id && stars !== null) notes.did(`Rätsel ${node(id).puzzle!.type}`, this.#took(), `${node(id).name}: ${stars} Sterne`)
+    E.solve(this.g, answer)
     this.save()
   }
   learn(what: E.Lesson): void {
-    if (E.learn(this.g, what)) notes.did('Gelernt', this.#took(), `Gelernt: ${what}`)
+    E.learn(this.g, what)
     this.save()
   }
   again(id: NodeId): void {
@@ -176,7 +164,6 @@ class GridStore {
     if (was === 'won' || was === 'lost') return this.leave()
     E.closeScene(this.g)
     if (was === 'end' && this.g.chapter === 1) this.open = true
-    this.#took()
     if (was === 'end' || was === 'miles') this.tab = 'record'
     else if (this.g.reunions && !this.g.trial && (this.payable.length || this.asks.length) && E.atStart(this.g)) this.tab = 'heart'
     this.save()
@@ -185,19 +172,16 @@ class GridStore {
   dare(id: TrialId, crew?: HeroId[]): void {
     const g = E.startTrial(this.g, id, crew)
     if (!g) return
-    notes.did('Challenge', this.#took(), `Challenge begonnen: ${TRIALS[id].name}`)
     this.put(g)
   }
   /** Back to the city, done or not. */
   leave(): void {
-    const { trial, runs } = this.g
-    if (!trial) return
-    notes.did('Challenge', this.#took(), `Challenge ${trial.won ? `geschafft in ${trial.won} Läufen` : `verlassen nach ${runs} Läufen`}: ${TRIALS[trial.id].name}`)
+    if (!this.g.trial) return
     this.put(E.leaveTrial(this.g))
     this.tab = 'record'
   }
   giveUp(): void {
-    if (E.giveUp(this.g)) notes.did('Lauf', 0, 'Lauf beendet')
+    E.giveUp(this.g)
   }
 
   // The plan, drawn on the map.
@@ -205,12 +189,12 @@ class GridStore {
     this.draft = [...E.planned(this.g)]
   }
   buyStep(): void {
-    if (E.buyStep(this.g)) notes.did('Gelernt', this.#took(), `Noch ein Halt: ${E.stepsOf(this.g)}`)
+    E.buyStep(this.g)
     this.save()
   }
   /** Says where the next stop is. */
   addStop(id: NodeId): void {
-    if (E.addStop(this.g, id)) notes.did('Gelernt', this.#took(), `Läuft weiter bis: ${node(id).name}`)
+    E.addStop(this.g, id)
     this.save()
   }
   /** Back to the city: the clock goes on. */
@@ -246,7 +230,7 @@ class GridStore {
     return this.draft.includes(id) || (E.through(this.g, this.draft, id)?.stop ?? Infinity) <= E.stepsOf(this.g)
   }
   keepDraft(): void {
-    if (this.draft && E.setPlan(this.g, this.draft)) notes.did('Plan', this.#took(), `Plan: ${this.draft.length} Stationen`)
+    if (this.draft) E.setPlan(this.g, this.draft)
     this.dropDraft()
     this.save()
   }
@@ -255,7 +239,6 @@ class GridStore {
   visit(id: ChapterId): void {
     if (this.g.trial || id === this.g.chapter) return
     this.save()
-    notes.did('Kapitel', this.#took(), `Kapitel ${id}: ${CHAPTERS[id].name}`)
     localStorage.setItem(NOW, String(id))
     this.put(enter(id))
     this.fresh = false

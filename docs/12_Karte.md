@@ -358,7 +358,7 @@ Der Testspieler hat beide Kapitel und alle sechs Challenges gespielt, dabei wurd
 - **Start over** bietet „At the class reunion“ nur noch im Entwicklungsserver an. Es überspringt das halbe Kapitel und war nur zum Testen da.
 - **Handy:** Die Seite zeigt sich dort immer 1.280 Pixel breit, also vollständig, aber klein. Quer ist sie spielbar, gedacht bleibt sie für den Rechner.
 
-„gut“ und „nervt“ bleiben für Mitspieler drin. Die Notizen liegen nur im eigenen Browser, „Notizen kopieren“ macht daraus Text zum Verschicken.
+„gut“, „nervt“ und „Notizen kopieren“ sind seit dem 30.12.2026 ausgebaut (Entscheidung des Nutzers), samt dem Mitschreiben im Hintergrund. Unten steht nur noch „Start over“. Rückmeldungen kommen jetzt direkt im Gespräch.
 
 ## 11. Einführung (30.12.2026)
 
