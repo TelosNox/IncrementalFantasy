@@ -1245,13 +1245,13 @@ describe('the pace', () => {
     expect(at.length).toBeGreaterThan(3)
     expect(at.length).toBeLessThan(E.MILES.count)
   })
-  it('can win every challenge within minutes', () => {
+  it('can win every challenge on the sixth run at the latest', () => {
     for (const id of CITY_TRIALS) {
       const main = E.deserialize(E.serialize(quick.g))!
       E.closeScene(main)
       main.beaten = [2, 3, 4]
       const g = E.startTrial(main, id, id === 'three' ? ['claude', 'barrel', 'herring'] : undefined)!
-      runBot({ limit: 1200, stopAtEnd: false, wants: 'roof', start: g, until: (x) => !!x.trial!.won || x.scene === 'lost' })
+      runBot({ limit: Infinity, stopAtEnd: false, wants: 'roof', start: g, until: (x) => !!x.trial!.won || x.scene === 'lost' || x.runs > 5 })
       expect(g.trial!.won, id).toBeGreaterThan(1)
     }
   })

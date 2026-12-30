@@ -415,13 +415,13 @@ describe('the pace of the land', () => {
     const forks: [NodeId, NodeId[]][] = [['life', ['encore', 'sill']], ['bale', ['banana', 'mint', 'mouthwash', 'road']], ['funkus', ['valley', 'stones']], ['wood', ['shady', 'round', 'tops']], ['pick', ['steps', 'goods', 'dolphin']], ['parade', ['customs', 'coat']], ['mess', ['crates', 'gangway', 'gulls']]]
     for (const [from, ways] of forks) expect(new Set(trips.filter((t) => t.path.includes(from)).map((t) => ways.find((id) => t.path.includes(id)))).size, from).toBeGreaterThan(1)
   })
-  it('can win every challenge', () => {
+  it('can win every challenge on the fifteenth run at the latest', () => {
     for (const id of LAND_TRIALS) {
       const main = E.deserialize(E.serialize(quick.g))!
       E.closeScene(main)
       main.beaten = [3, 4, 5]
       const g = E.startTrial(main, id)!
-      runBot({ limit: 4000, chapter: 2, stopAtEnd: false, wants: 'kaboom', start: g, until: (x) => !!x.trial!.won || x.scene === 'lost' })
+      runBot({ limit: Infinity, chapter: 2, stopAtEnd: false, wants: 'kaboom', start: g, until: (x) => !!x.trial!.won || x.scene === 'lost' || x.runs > 14 })
       expect(g.trial!.won, id).toBeGreaterThan(1)
     }
   })

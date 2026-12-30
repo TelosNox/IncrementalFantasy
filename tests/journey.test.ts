@@ -268,7 +268,7 @@ describe('routes', () => {
     }
     expect(more).toBeGreaterThan(7)
     expect(further).toBeGreaterThan(5)
-  }, 30_000)
+  })
 
   it('promise crates only where somebody has been', () => {
     for (const seed of SEEDS) {
@@ -1186,7 +1186,7 @@ describe('what the player is told', () => {
       }
     }
     expect(swaps).toBeGreaterThan(20)
-  }, 30_000)
+  })
 
   it('names exactly the levels that get the group past what stops it', () => {
     let told = 0
@@ -1204,8 +1204,7 @@ describe('what the player is told', () => {
       }
     }
     expect(told).toBeGreaterThan(20)
-    // Sixteen whole games: close to the usual limit once every test file runs at the same time.
-  }, 30_000)
+  })
 
   it('explains every station in a few short lines, and notices when it is done', () => {
     for (const s of RING) {
@@ -1244,7 +1243,7 @@ describe('the real tempo', () => {
       return JSON.parse(E.serialize(g))
     })
     await expect(JSON.stringify(out) + '\n').toMatchFileSnapshot('../src/journey/saves.json')
-  }, 120_000)
+  })
 
   it('has games to start from, further every evening', () => {
     const games = saves.map((s) => E.deserialize(JSON.stringify(s))!)
@@ -1263,7 +1262,7 @@ describe('the real tempo', () => {
     const r = runBot({ seed: 1, tempo: 'real', limit: EVENING })
     expect(r.g.best).toBeGreaterThanOrEqual(9)
     expect(r.longestIdle).toBeLessThan(10 * 60)
-  }, 30_000)
+  })
 })
 
 it('random numbers are fair enough', () => {

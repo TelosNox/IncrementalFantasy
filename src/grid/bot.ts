@@ -57,6 +57,9 @@ function worse(p: Puzzle, with_: Party): Answer {
   return []
 }
 
+/** Whoever takes that many turns goes round in circles. Playing a whole chapter takes about 8,000. */
+const TURNS = 60_000
+
 export function runBot({ limit = 7200, stopAtEnd = true, slow = 1, sloppy = false, wants, aim = false, start, until, chapter = 1 }: { limit?: number; stopAtEnd?: boolean; slow?: number; sloppy?: boolean; /** Goes there before anything else, whenever there is time for it. */ wants?: NodeId; /** And as quickly as possible. */ aim?: boolean; /** Goes on from there instead of a new game. */ start?: E.Game; until?: (g: E.Game) => boolean; chapter?: ChapterId } = {}): Log {
   const g = start ?? E.newGame(chapter)
   const last = g.clock + limit
@@ -73,7 +76,8 @@ export function runBot({ limit = 7200, stopAtEnd = true, slow = 1, sloppy = fals
   const think = (sec: number) => E.advance(g, sec)
   const click = () => (clicks++, log.clicks++)
 
-  while (g.clock < last && !until?.(g)) {
+  for (let turn = 0; g.clock < last && !until?.(g); turn++) {
+    if (turn > TURNS) throw new Error(`Still going round in circles after ${TURNS} turns: run ${g.runs + 1}, at ${g.run.at}`)
     if (g.runs > runs) {
       log.runs.push({ sec: g.clock - started, path: g.last?.path.length ?? 0, clicks })
       say(`-- run ${g.runs}: ${g.last?.path.length} stops to ${g.last?.path.at(-1)}, +${g.last?.got} bills, news ${g.last?.news}, ${clicks} clicks, ${Math.round(g.clock - started)} s, level ${E.level(g).n}, purse ${purse}`)
