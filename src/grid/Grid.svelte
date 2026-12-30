@@ -6,6 +6,7 @@
   import Boss from './games/Boss.svelte'
   import Forge from './games/Forge.svelte'
   import Reactor from './games/Reactor.svelte'
+  import Cheer from './Cheer.svelte'
   import Footer from './Footer.svelte'
   import Heart from './Heart.svelte'
   import Heroes from './Heroes.svelte'
@@ -29,8 +30,10 @@
   const at = $derived(node(g.run.to ?? g.run.at))
   const left = $derived(g.run.h / E.dayOf(g))
   const learns = $derived(g.reunions > 0)
+  /** The bar opens, the hammer comes down, the doors open: only then does anybody cheer. */
+  const opens = $derived(store.cheers && g.run.phase === 'work' && ['bar', 'forge', 'reactor'].includes(at.puzzle?.type ?? ''))
   /** A task is on the table, and nobody is looking at the plan instead. */
-  const playing = $derived(g.run.phase === 'play' && store.tab === 'way')
+  const playing = $derived((g.run.phase === 'play' || opens) && store.tab === 'way')
   const trial = $derived(g.trial && TRIALS[g.trial.id])
   /** What every star takes here. */
   const hours = $derived([1, 2, 3].map((n) => ({ text: h(E.hoursOf(g, at.id, n)), late: E.hoursOf(g, at.id, n) > g.run.h, never: E.whyNot(g, at.id, n) === 'trial', ...(at.marble?.stars === n && !g.marbles.includes(at.marble.id) && { marble: at.marble.id }) })))
@@ -97,7 +100,7 @@
   </div>
   <!-- Beside it stays where the group is, whatever happens on the left. -->
   <div class="panel body">{#if learns && store.tab === 'heart'}<Heart />{:else if store.tab === 'record'}<Records />{:else}<Way />{/if}</div>
-  {#if g.run.phase === 'play' && at.puzzle}
+  {#if (g.run.phase === 'play' || opens) && at.puzzle}
     <!-- In place of the map. Only out of sight while somebody plans: whoever comes back finds the task as it was. -->
     <div class="panel body task" style:display={playing ? null : 'none'}><div class="game">
       <h2>{at.name} <small><TypeIcon type={typeOf(at.id)} size={15} /> {TYPES[typeOf(at.id)].name}. <span class:no={E.hoursOf(g, at.id) > g.run.h}>Without a star: {h(E.hoursOf(g, at.id))}{E.hoursOf(g, at.id) > g.run.h ? ', and the Meteor is here' : ''}</span></small></h2>
@@ -113,6 +116,7 @@
       {/key}
     </div></div>
   {/if}
+  {#if store.cheers && !opens}<Cheer />{/if}
   <div class="panel crew"><Heroes /></div>
   <Footer />
   <!-- On top of whatever is large. -->

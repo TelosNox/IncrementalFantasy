@@ -29,7 +29,7 @@ export const TUNE = {
   price: 26, priceGrowth: 1.5,
 }
 /** Seconds. */
-export const SEC = { walk: 1.1, work: 1, known: 0.45, show: 1.4, fall: 2.6, pause: 0.25 }
+export const SEC = { walk: 1.1, work: 1, known: 0.45, show: 1.4, /** With something new to look at. */ proud: 2.4, fall: 2.6, pause: 0.25 }
 
 // --- What can be learned by heart -------------------------------------------
 
@@ -449,7 +449,7 @@ function finish(g: Game, emit: Emit): void {
   if (g.trial?.won) return timer(g, 'choose', 0)
   if (n.milestone && first) return reunite(g, n.milestone)
   const look = !!n.once || !!n.times || (!!n.puzzle && !isLearned(g, id))
-  timer(g, look ? 'show' : 'choose', look ? SEC.show : 0)
+  timer(g, look ? 'show' : 'choose', !look ? 0 : n.puzzle && r.news.length ? SEC.proud : SEC.show)
 }
 
 /** Out of the city. What counts is how long it took, not what is left. */

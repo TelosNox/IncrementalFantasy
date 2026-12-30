@@ -67,6 +67,25 @@ export function wayScene(t: number, run: Run, crew: HeroId[]): void {
   if (walks) speedLines(t, 0.25, 12)
 }
 
+/** Right after a task. The more stars, the higher they jump. `wide` is how much of the picture can be seen. */
+export function cheerScene(t: number, id: NodeId, crew: HeroId[], n: number, wide: number): void {
+  // A little larger than usual, so that there is a sky for the stars.
+  place(area(id), -56, -60, 316 / 128)
+  veil('#120c24', n ? 0.25 : 0.5)
+  const gap = Math.min(70, (wide - 24) / crew.length)
+  crew.forEach((who, i) => {
+    const up = n === 3 ? bob(t, i, 30, 9) : n === 2 ? bob(t, i, 13, 8) : n ? bob(t, i, 4, 6) : 0
+    figure(who, 224 + (i - (crew.length - 1) / 2) * gap, GROUND + 6 + (i % 2) * 5, Math.min(1.35, gap / 50), { up, sy: n ? 1 : 0.88 })
+  })
+  if (n < 3) return
+  const colors = ['#ffd15c', '#86f0ac', '#ff8a73', '#7fd8ff', '#ffb0d8']
+  for (let i = 0; i < 90; i++) {
+    const y = -80 + ((t * (90 + noise(i, 71) * 90) + noise(i, 72) * 340) % 340)
+    if (t * 170 > y - 40) box(noise(i, 73) * 448 + Math.sin(t * 3 + i) * 9, y, 3 + (i % 3), Math.abs(Math.sin(t * 7 + i)) * 5 + 1, colors[i % colors.length])
+  }
+  for (const [x, y, from] of [[96, 20, 0.2], [224, -5, 0.36], [352, 20, 0.52]]) burst(x, y, t - from, 26, colors, 200, 180, 7, 1)
+}
+
 /** A place, and somebody new in the middle of it. */
 const joins = (where: string, who: string, others: string[]): Scene => (t) => {
   place(where)

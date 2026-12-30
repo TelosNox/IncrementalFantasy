@@ -27,6 +27,23 @@
   const option = (id: NodeId) => store.options.find((o) => o.id === id)
   const cost = (o: E.Option) => (!o.ok ? h(o.least) : Math.ceil(o.least) < Math.ceil(o.hours) ? `${Math.ceil(o.least)}–${h(o.hours)}` : h(o.hours))
 
+  interface Box { x: number; y: number; w: number; h: number }
+  const meets = (a: Box, b: Box): boolean => Math.abs(a.x - b.x) < (a.w + b.w) / 2 && Math.abs(a.y - b.y) < (a.h + b.h) / 2
+  /** Where the name of a place is written, seen from the middle of its circle. */
+  const nameAt = (id: NodeId): Box => ({ x: 0, y: (node(id).puzzle ? 53 : 41) + (how(id) ? 2 : -5), w: node(id).name.length * 7.4 + 6, h: how(id) ? 29 : 15 })
+  const boxes = $derived(known.flatMap((n) => [{ x: n.x, y: n.y, w: 54, h: 54 }, ...(E.isNamed(g, n.id) ? [nameAt(n.id)].map((b) => ({ ...b, x: n.x, y: n.y + b.y })) : [])]))
+  /** The hours belong above a place. Where they would hide a name, they go beside it. */
+  function priceAt(id: NodeId, text: string): Box {
+    const n = node(id), w = text.length * 8.4 + 20, h = 21
+    const spots = [{ x: 0, y: -37.5 }, ...[0, -26, 15].flatMap((y) => [{ x: 31 + w / 2, y }, { x: -31 - w / 2, y }])].map((q) => ({ ...q, w, h }))
+    return spots.find((q) => !boxes.some((b) => (b.x !== n.x || b.y !== n.y) && meets(b, { ...q, x: n.x + q.x, y: n.y + q.y }))) ?? spots[0]
+  }
+  /** What it takes to get there, or that it takes nothing. */
+  const priceOf = (id: NodeId): string => {
+    const o = store.draft ? undefined : option(id)
+    return !o || o.needs || o.closed || (plans && plan.includes(id)) || (store.tab === 'heart' && store.asks.includes(id)) ? '' : E.isBack(g, id) ? 'Back' : cost(o)
+  }
+
   /** Where the group is right now. */
   const spot = $derived.by(() => {
     const a = node(g.run.at)
@@ -72,7 +89,6 @@
   {/each}
 
   {#each known as n (n.id)}
-    {@const o = store.draft ? undefined : option(n.id)}
     {@const old = E.isNamed(g, n.id)}
     {@const over = E.isOver(g, n.id)}
     {@const step = plans ? plan.indexOf(n.id) : -1}
@@ -96,17 +112,29 @@
       {#if old && n.gives && typeOf(n.id) === 'way' && n.gives !== n.art}<g transform="translate(13 -21)"><title>Brings {ITEMS[n.gives].name.toLowerCase()}</title><circle r="12" cx="6" cy="6" class="badge gives" /><Pic name={n.gives} x={-3} y={-3} size={18} /></g>{/if}
       {#if E.isLearned(g, n.id)}<g transform="translate(-25 9)"><circle r="10.500" cx="6" cy="6" class="badge heart" /><svg x="-2" y="-2" width="16" height="16"><Icon name="auto" size={16} color={g.again.includes(n.id) ? '#6d5d94' : '#86f0ac'} /></svg></g>{/if}
       {#if n.puzzle && old}<text class="stars" y="39">{#each [1, 2, 3] as i (i)}{@const got = i <= (g.stars[n.id] ?? 0)}{@const could = !got && i <= E.possible(g, n.id)}<tspan fill={got || could ? '#ffd15c' : '#5c4d86'}>{could ? '☆' : '★'}</tspan>{/each}</text>{/if}
-      {#if old}<text class="name" y={n.puzzle ? 53 : 41}>{n.name}{over && !g.trial ? ' ✓' : ''}</text>{/if}
-      {#if how(n.id)}<text class="name how" class:pay={!!n.cost || n.broke} y={(n.puzzle ? 53 : 41) + 14}>{how(n.id)}</text>{/if}
+      <!-- Names and hours are written on top of everything, further below. Here is only where to click them. -->
+      {#if old}{@const b = nameAt(n.id)}<rect class="hit" x={-b.w / 2} y={b.y - b.h / 2} width={b.w} height={b.h} />{/if}
+      {#if priceOf(n.id)}{@const b = priceAt(n.id, priceOf(n.id))}<rect class="hit" x={b.x - b.w / 2} y={b.y - b.h / 2} width={b.w} height={b.h} />{/if}
       {#if step >= 0}<g transform="translate(0 -38)"><circle r="12" fill="#86f0ac" /><text class="step" y="5">{step + 1}</text></g>
       {:else if asked}<g transform="translate(0 -38)"><circle r="14" fill="#ffd15c" /><text class="step" y="5">{plan.length + 1}?</text></g>
-      {:else if o && !o.needs && !o.closed}
-        {@const text = E.isBack(g, n.id) ? 'Back' : cost(o)}<g transform="translate(0 -37)"><rect x={-text.length * 4.2 - 10} y="-11" width={text.length * 8.4 + 20} height="21" rx="6" class="cost" class:no={!o.ok} /><text class="hours" y="5">{text}</text></g>{/if}
+      {/if}
     </g>
   {/each}
 
   <g class="group" transform="translate({spot.x} {spot.y - (g.run.to ? 30 : 24)}) scale({near(spot.y)})" aria-hidden="true">
     {#each g.crew as id, i (id)}<image href={art(id)} x={(i - g.crew.length / 2) * 20 - 5} y={-30 - (g.run.phase === 'walk' ? Math.abs(Math.sin(g.run.sec * 11 + i)) * 5 : 0)} width="30" height="32" preserveAspectRatio="xMidYMax meet" />{/each}
+  </g>
+  <g class="labels" aria-hidden="true">
+    {#each known as n (n.id)}
+      {@const price = priceOf(n.id)}
+      <g transform="translate({n.x} {n.y})">
+        <g class:over={E.isOver(g, n.id)}>
+          {#if E.isNamed(g, n.id)}<text class="name" y={n.puzzle ? 53 : 41}>{n.name}{E.isOver(g, n.id) && !g.trial ? ' ✓' : ''}</text>{/if}
+          {#if how(n.id)}<text class="name how" class:pay={!!n.cost || n.broke} y={(n.puzzle ? 53 : 41) + 14}>{how(n.id)}</text>{/if}
+        </g>
+        {#if price}{@const b = priceAt(n.id, price)}<rect x={b.x - b.w / 2} y={b.y - b.h / 2} width={b.w} height={b.h} rx="6" class="cost" class:no={!option(n.id)?.ok} /><text class="hours" x={b.x} y={b.y + 5.5}>{price}</text>{/if}
+      </g>
+    {/each}
   </g>
   {#each store.bubbles as b (b.id)}<text class="bubble" x={b.x} y={b.y - 52} fill={b.color}>{b.text}</text>{/each}
 </svg>
@@ -141,7 +169,8 @@
   .hours { font-size: 15px; }
   .step { font-size: 15px; fill: #10251a; }
   image { image-rendering: pixelated; }
-  .group { pointer-events: none; }
+  .group, .labels { pointer-events: none; }
+  .hit { fill: transparent; }
   .bubble { font-size: 19px; paint-order: stroke; stroke: #0d0819; stroke-width: 5; animation: rise 1.7s forwards; pointer-events: none; }
   @keyframes rise { from { transform: translateY(12px); opacity: 0; } 15% { opacity: 1; } 75% { opacity: 1; } to { transform: translateY(-26px); opacity: 0; } }
   @media (prefers-reduced-motion: reduce) { .wants > circle { animation: none; stroke-width: 6; } }

@@ -380,3 +380,23 @@ Der Testspieler hat beide Kapitel und alle sechs Challenges gespielt, dabei wurd
 **Wer sieht es:** Was jemand in irgendeinem Kapitel schon gemacht hat, wird nicht erklärt. Start over in Kapitel 1 bringt alles zurück. Gemerkt wird es im Browser (`incrementalfantasy.grid.guided`), nicht im Spielstand.
 
 **Offen:** Ob das reicht, zeigt erst jemand, der das Spiel nicht kennt.
+
+## 12. Optik (seit 30.12.2026)
+
+**Anlass:** Der Nutzer wollte die Optik verbessern, die Bar zuerst als Muster. Boss und Schlange waren schon Szenen, Bar, Schmiede und Reaktor dagegen Kästen auf Lila. Und drei Sterne standen nur als kleine Zeile rechts, während links schon wieder die Karte lag.
+
+**Regel für alle Spiele: Das Brett ist der Ort.** Was man anklickt, steht im Raum, und eine Anzeige ist, wo es geht, ein Gegenstand darin. Regeln und Handgriffe bleiben gleich.
+
+**Bar (gebaut):** Die Gäste stehen im Lokal, mit Trinkgeld über dem Kopf und einem Schild vor sich. Wer bedient wird, setzt sich an den Tresen, und der Tresen ist die Zeitleiste. Wer zu spät dran ist, geht, sein Glas bleibt stehen. Neu als Auskunft: Wer auf einen Gast zeigt, sieht am Tresen, wie lange das Getränk dauern würde und wann der Gast geht. Das verrät nichts, was nicht schon als Zahl dasteht. Red Herrings Getränk ohne Zeit hat einen eigenen Platz vor der ersten Stunde.
+
+**Nach jeder selbst gespielten Aufgabe (gebaut):** Statt der Karte steht das große Feld kurz für die Gruppe und die Sterne da, mit Stunden, Bills und allem Neuen. Je mehr Sterne, desto höher springen sie, bei dreien regnet es Konfetti. Ein Klick geht sofort weiter. Was von selbst läuft, feiert nicht: Dort wäre es nur Wartezeit. Gibt es etwas Neues, bleibt das Bild eine Sekunde länger (`SEC.proud`), sonst dauert alles so lange wie vorher.
+
+**Schmiede (gebaut, nachdem der Nutzer die Bar gesehen hatte):** Das Schwert liegt vor dem Feuer auf dem Amboss, die Löcher sind in der Klinge. Beim dritten Schwert (Pick & Mix) kippt es auf einem Keil. Die Murmeln liegen in Mulden auf der Werkbank. Alle sieben Mulden sind von Anfang an da, die leeren zeigen „?“. Das ersetzt den Satz „The others are out there somewhere“. Bei „Forge it“ schlägt der Hammer zweimal zu, und die Klinge glüht.
+
+**Reaktor (gebaut):** Die Türen sind Stahltore in der Wand, wer noch keine hat, wartet davor. Sind alle Zeichen da, gehen die Torflügel auf, und dahinter leuchtet der Tee. Bei „Open the doors“ geht hinein, wer eine offene Tür hat, die anderen rütteln an ihrer.
+
+**Karte:** Namen stehen jetzt über den Figuren. Das Schild mit den Stunden rückt neben den Ort, wo es sonst einen Namen verdecken würde. Nachgemessen an allen Orten beider Kapitel in vier Ständen: Keines der 248 Schilder verdeckt mehr einen Namen.
+
+**Offen:** ob das Siegbild auch nach vielen Wiederholungen nicht stört.
+
+**Nicht genommen:** Ton. Der Nutzer spielt solche Spiele stumm und erwartet das auch von anderen. Ein bloßes Hintergrundbild hinter den Kästen: billiger, aber es bliebe ein Formular. Die Fristen aller Gäste dauerhaft am Tresen: zu viel auf einmal.

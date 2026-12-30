@@ -426,6 +426,18 @@ describe('a run', () => {
     for (let t = 0; t < 30 && !g.runs; t += 0.05) E.advance(g, 0.05)
     expect([g.runs, g.last!.path, g.last!.short!.map((l) => l.id)]).toEqual([1, ['gate', 'reactor1'], ['vaultron']])
   })
+  it('shows a new star a little longer than one that was there before', () => {
+    const solved = (stars: E.Game['stars']) => {
+      const g = started({ done: { reactor1: 1 }, stars })
+      Object.assign(g.run, { at: 'gate', to: 'reactor1', phase: 'play' })
+      E.solve(g, bestOf(node('reactor1').puzzle!, E.party(g)).answer)
+      E.advance(g, E.SEC.work)
+      expect(g.run.phase).toBe('show')
+      return g.run.total
+    }
+    expect(solved({})).toBe(E.SEC.proud)
+    expect(solved({ reactor1: 3 })).toBe(E.SEC.show)
+  })
   it('says how much was missing when a task took too long', () => {
     const g = started({ done: everything })
     Object.assign(g.run, { at: 'gate', h: 12, path: ['gate'] })
@@ -1218,13 +1230,14 @@ describe('the pace', () => {
   })
   it('does not end on the run that finds the lab', () => {
     for (const l of [quick, clumsy]) {
-      const [lab, coffee, roof] = (['lab', 'reactor3', 'roof'] as const).map((id) => l.trips.findIndex((t) => t.path.includes(id)))
+      const [bridge, lab, coffee, roof] = (['bridge', 'lab', 'reactor3', 'roof'] as const).map((id) => l.trips.findIndex((t) => t.path.includes(id)))
       expect(coffee - lab).toBeGreaterThan(0)
       expect(roof - lab).toBeGreaterThan(3)
       // And there is something new on nearly every one of them.
       expect(l.trips.slice(lab, roof).filter((t) => !t.news).length).toBeLessThan(2)
       expect(l.hand.reactor3).toBeGreaterThan(2)
-      expect((l.end! - l.reunion!) / l.reunion!).toBeGreaterThan(1.2)
+      // Counted in runs, so that it does not matter how long somebody cheers.
+      expect(roof - bridge).toBeGreaterThan(14)
     }
   })
   it('makes the first way out a close one', () => {

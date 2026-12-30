@@ -8,7 +8,7 @@
   import { h, store } from './store.svelte'
 
   let { p, value, unit }: { p: Puzzle; value: number; unit: string } = $props()
-  const id = $derived(store.g.run.to!)
+  const id = $derived(store.g.run.to ?? store.g.run.at)
   const now = $derived(starsFor(p, value))
   /** Still to be found here. */
   const marble = $derived(((m) => (m && !store.g.marbles.includes(m.id) ? m : undefined))(node(id).marble))

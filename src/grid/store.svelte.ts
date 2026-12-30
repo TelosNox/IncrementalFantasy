@@ -68,6 +68,9 @@ class GridStore {
   #at(what: Lesson): number {
     return this.#line.of === what ? this.#line.n : 0
   }
+  /** What somebody has just done without help. Only that is worth a cheer: whatever runs by itself does so quietly. */
+  #solved = $state<NodeId | null>(null)
+  cheers = $derived(this.tab === 'way' && !this.g.scene && ['work', 'show'].includes(this.g.run.phase) && this.#solved === (this.g.run.to ?? this.g.run.at))
   /** What the group stands in front of. */
   task = $derived(this.g.run.phase === 'play' ? (node(this.g.run.to!).puzzle?.type ?? null) : null)
   /** What is explained in a task right now. */
@@ -101,6 +104,7 @@ class GridStore {
   tick(dt: number): void {
     if (this.tab !== 'way') return
     E.advance(this.g, Math.min(dt, 1), (e) => this.#on(e))
+    if (this.#solved && !['work', 'show'].includes(this.g.run.phase)) this.#solved = null
     if (this.g.clock - this.#saved > 3) this.save()
   }
   #on(e: E.GameEvent): void {
@@ -148,8 +152,13 @@ class GridStore {
   }
   solve(answer: Answer): void {
     if (this.task) this.#know(this.task)
-    E.solve(this.g, answer)
+    const id = this.g.run.to
+    if (E.solve(this.g, answer) !== null) this.#solved = id
     this.save()
+  }
+  /** Enough cheering. */
+  hurry(): void {
+    if (this.cheers) this.g.run.sec = 0
   }
   learn(what: E.Lesson): void {
     E.learn(this.g, what)
