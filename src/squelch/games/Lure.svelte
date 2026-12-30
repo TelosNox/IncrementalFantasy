@@ -55,7 +55,7 @@
 </script>
 
 <svelte:window onkeydown={(e) => e.key === 'Backspace' && field.offsetParent && !(e.target as HTMLElement).closest?.('input, textarea') && back()} />
-{#snippet hint()}<p class:first={choosing}>{#if won}Banana is in. She will not move for a week.{:else if choosing}<img src={art(choosing)} alt="" height="34" /><span><b>Which bird does {NAMES[choosing]} hold?</b> It will stay there.</span>{:else if !m.greens}Yellow squares bring Banana, grey ones one of the others.{/if}</p>{/snippet}
+{#snippet hint()}<p class:first={choosing}>{#if won}Banana is in. She will not move for a week.{:else if choosing}<img src={art(choosing)} alt="" height="34" /><span><b>Which bird does {NAMES[choosing]} hold?</b> It will stay there.</span>{:else if !m.greens}Yellow dots bring Banana, grey ones another bird.{/if}</p>{/snippet}
 {#snippet board()}
 <div class="meadow" class:choosing bind:this={field} style:--w={p.w} style:--s="{SIZE}px">
   {#each cells as q (q.join())}
@@ -79,7 +79,7 @@
 </div>
 {/snippet}
 {#snippet goals()}<Goals {p} value={m.greens} unit="greens" {most} {hours} />{/snippet}
-<Frame rule={RULE.lure} width={p.w * SIZE} {hint} {board} {goals} back={{ go: back, off: busy || past.length < 2 }} />
+<Frame rule={RULE.lure} width={p.w * SIZE} {hint} {board} {goals} back={{ go: back, off: busy || past.length < 2 }} moves={m.greens} />
 
 <style>
   .meadow { position: relative; display: grid; grid-template-columns: repeat(var(--w), var(--s)); grid-auto-rows: var(--s); width: calc(var(--w) * var(--s)); margin: 0 auto; border-radius: 8px; overflow: hidden; }

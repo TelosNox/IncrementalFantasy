@@ -1,12 +1,23 @@
 // Reactive shell around the rules: clock, saves, and everything that only the eye needs.
 import { BIRDS, CHAPTERS, CHAPTER_IDS, ITEMS, TRIALS, node, trialsOf, type ChapterId, type ItemId, type NodeId, type TrialId } from './content'
 import * as E from './engine'
+import { GAMES, HEART, MAP, type GuideStep } from './guide'
 import { notes } from './notes.svelte'
-import type { Answer, HeroId } from './puzzles'
+import type { Answer, HeroId, Puzzle } from './puzzles'
 
 /** Every chapter has a save of its own. */
 const KEYS: Record<ChapterId, string> = { 1: 'incrementalfantasy.grid.v1', 2: 'incrementalfantasy.grid.v1.land' }
 const NOW = 'incrementalfantasy.grid.chapter'
+const GUIDED = 'incrementalfantasy.grid.guided'
+/** Something that is explained once. */
+type Lesson = Puzzle['type'] | 'heart'
+const kinds = (all: NodeId[]): Lesson[] => all.flatMap((id) => node(id).puzzle?.type ?? [])
+/** What nobody has to explain any more: whatever was explained, and whatever somebody has done in any chapter. */
+function known(): Lesson[] {
+  const all = CHAPTER_IDS.flatMap((q) => load(q) ?? [])
+  const done = all.flatMap((g) => kinds(CHAPTERS[g.chapter].all.filter((id) => g.done[id])))
+  return [...new Set([...(JSON.parse(localStorage.getItem(GUIDED) ?? '[]') as Lesson[]), ...done, ...(all.some((g) => g.spent) ? ['heart' as const] : [])])]
+}
 const load = (id: ChapterId): E.Game | null => E.deserialize(localStorage.getItem(KEYS[id]))
 /** The other chapters as they were left. */
 const others = (id: ChapterId): E.Game[] => CHAPTER_IDS.filter((q) => q !== id).flatMap((q) => load(q) ?? [])
@@ -52,6 +63,28 @@ class GridStore {
   hover = $state<NodeId | null>(null)
   /** Time only passes on the way, so nobody is torn away from what they want to learn. */
   still = $derived(this.tab !== 'way' && (!!this.g.run.to || !E.atStart(this.g) || !!E.coming(this.g)))
+  guided = $state<Lesson[]>(known())
+  /** Which line of which explanation it is. */
+  #line = $state<{ of: Lesson | null; n: number }>({ of: null, n: 0 })
+  #at(what: Lesson): number {
+    return this.#line.of === what ? this.#line.n : 0
+  }
+  /** What the group stands in front of. */
+  task = $derived(this.g.run.phase === 'play' ? (node(this.g.run.to!).puzzle?.type ?? null) : null)
+  /** What is explained in a task right now. */
+  step = $derived<GuideStep | null>(this.task && !this.guided.includes(this.task) ? GAMES[this.task][this.#at(this.task)] : null)
+  /** As in 2 of 4. */
+  count = $derived(this.task ? `${this.#at(this.task) + 1}/${GAMES[this.task].length}` : '')
+  /** The same for learning by heart. */
+  lesson = $derived<GuideStep | null>(this.g.reunions && !this.g.trial && !this.guided.includes('heart') ? HEART[this.#at('heart')] : null)
+  lessons = $derived(`${this.#at('heart') + 1}/${HEART.length}`)
+  /** What is explained on the map. Only on the first two runs, and only where it comes up. */
+  tip = $derived.by((): GuideStep | null => {
+    const { run, runs, chapter, reunions } = this.g
+    if (chapter > 1 || reunions || runs > 1 || run.phase !== 'choose') return null
+    if (runs) return E.atStart(this.g) ? MAP.again : null
+    return E.atStart(this.g) ? MAP.go : E.stuck(this.g) ? MAP.stuck : run.path.length === 1 ? MAP.level : null
+  })
   #id = 0
   #saved = 0
   #since = performance.now()
@@ -92,6 +125,25 @@ class GridStore {
     return sec
   }
 
+  /** The next line, or the end of it. */
+  explain(what: Lesson): void {
+    const all = what === 'heart' ? HEART : GAMES[what]
+    const n = this.#at(what) + 1
+    if (n < all.length) this.#line = { of: what, n }
+    else this.#know(what)
+  }
+  #know(what: Lesson): void {
+    this.#line = { of: null, n: 0 }
+    if (this.guided.includes(what)) return
+    this.guided = [...this.guided, what]
+    localStorage.setItem(GUIDED, JSON.stringify(this.guided))
+  }
+  /** Once more from the first line. */
+  repeat(what: Lesson): void {
+    this.guided = this.guided.filter((q) => q !== what)
+    this.#line = { of: null, n: 0 }
+  }
+
   /** Clicked on the map. */
   click(id: NodeId): void {
     if (this.tab === 'heart' && this.asks.includes(id)) return this.addStop(id)
@@ -106,6 +158,7 @@ class GridStore {
   }
   solve(answer: Answer): void {
     const id = this.g.run.to
+    if (this.task) this.#know(this.task)
     const stars = E.solve(this.g, answer)
     if (id && stars !== null) notes.did(`Rätsel ${node(id).puzzle!.type}`, this.#took(), `${node(id).name}: ${stars} Sterne`)
     this.save()
@@ -210,10 +263,15 @@ class GridStore {
   }
   /** Everything in this chapter from the start. The others stay as they are. */
   restart(g: E.Game): void {
+    // Whoever starts over gets it all explained once more, but nothing the chapter before has explained.
+    const before = kinds(CHAPTERS[1].all)
+    this.guided = g.chapter === 1 ? [] : this.guided.filter((q) => before.includes(q) || q === 'heart')
+    localStorage.setItem(GUIDED, JSON.stringify(this.guided))
     this.put(enter(g.chapter, g))
   }
   put(g: E.Game): void {
     this.g = g
+    this.#line = { of: null, n: 0 }
     this.dropDraft()
     this.tab = 'way'
     this.save()

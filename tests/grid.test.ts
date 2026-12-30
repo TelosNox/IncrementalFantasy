@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { runBot } from '../src/grid/bot'
 import { CHAPTERS, HEROES, TRIALS, node, opensAfter, originOf, type NodeId, type TrialId } from '../src/grid/content'
 import * as E from '../src/grid/engine'
+import { GAMES, HEART, MAP } from '../src/grid/guide'
 import { BAR_HELP, HIT, TRAIL, act, bestOf, canAct, fightTime, moveNow, overAt, pours, rate, serve, starsFor, startFight, valueOf, type Answer, type Bar, type Boss, type MarbleId, type Party } from '../src/grid/puzzles'
 
 const ALL = CHAPTERS[1].all
@@ -158,6 +159,26 @@ describe('the puzzles', () => {
       for (const who of [crewAt(id), FULL]) expect(rate(p, who, lazy as Answer), id).toBeLessThan(3)
       expect(Number.isFinite(valueOf(p, FULL, lazy as Answer))).toBe(true)
     }
+  })
+})
+
+describe('the explanation', () => {
+  const all = [...Object.values(GAMES).flat(), ...HEART, ...Object.values(MAP)]
+  it('covers every kind of task there is', () => {
+    const kinds = new Set(Object.values(CHAPTERS).flatMap((c) => c.all.map((id) => node(id).puzzle?.type)).filter((k) => k !== undefined))
+    expect([...kinds].filter((k) => !GAMES[k]?.length)).toEqual([])
+  })
+  it('is short, and ends with what the stars are for', () => {
+    for (const lines of Object.values(GAMES)) {
+      expect(lines.length).toBeLessThan(5)
+      expect(lines.at(-1)!.show).toBe('stars')
+      // Somebody has to touch it, reading alone explains nothing.
+      expect(lines.some((l) => l.on)).toBe(true)
+    }
+    for (const { text } of all) expect(text.length, text).toBeLessThan(135)
+  })
+  it('never gives an answer away', () => {
+    for (const { text } of Object.values(GAMES).flat()) expect(text).not.toMatch(/\bbest\b|\bshould\b|Door \d/i)
   })
 })
 

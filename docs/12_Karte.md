@@ -359,3 +359,24 @@ Der Testspieler hat beide Kapitel und alle sechs Challenges gespielt, dabei wurd
 - **Handy:** Die Seite zeigt sich dort immer 1.280 Pixel breit, also vollständig, aber klein. Quer ist sie spielbar, gedacht bleibt sie für den Rechner.
 
 „gut“ und „nervt“ bleiben für Mitspieler drin. Die Notizen liegen nur im eigenen Browser, „Notizen kopieren“ macht daraus Text zum Verschicken.
+
+## 11. Einführung (30.12.2026)
+
+**Anlass:** Der erste fremde Testspieler fand den Anfang chaotisch und wusste nicht, was er tun soll. Der Nutzer vermisste das Tutorial. Es gab es nur im Durchstich (`src/journey/guide.ts`), beim Umstieg auf die Karte war es liegen geblieben. Die Durchsicht (§10) hat das nicht bemerkt.
+
+**Wie im Durchstich, dort bewährt:** eine kurze Zeile nach der anderen an der Stelle der Regel, der gemeinte Teil leuchtet, der passende Zug blättert weiter, „?“ zeigt alles noch einmal. Texte in `src/grid/guide.ts`, höchstens vier Zeilen je Spielart. Sie erklären Regeln und verraten keine Lösung (frühere Rückmeldung: der Hinweis war zu direkt).
+
+| Wo | Was erklärt wird |
+|---|---|
+| Alle sieben Spielarten | beim ersten Mal, in beiden Kapiteln. Kapitel 2 erklärt nur, was neu ist |
+| Karte, erster Lauf | Wege kosten Stunden; Bills heben die Stufe; nichts mehr erreichbar ist kein Scheitern |
+| Karte, zweiter Lauf | bekannte Wege dauern halb so lang |
+| By heart, beim ersten Mal | gehen, können, schneller; die Ansicht rollt mit |
+
+**Gestaffelt statt alles auf einmal** (Leitfaden §4 Nr. 4): Bills und Stufe erscheinen erst mit den ersten Bills. „The first time: +22 h“ und „Wait for the Meteor“ fehlen im ersten Lauf, solange es weitergeht. Oben rechts steht jetzt das Ziel im Klartext („Goal: stop 10 before the Meteor falls“), die Startszene nennt den Grund.
+
+**Außerdem:** Unter den Sternen steht „takes 10 h“ statt „10 · 10 h“. Der Pfeil über dem Boss war kein Tutorial, sondern sein erhobener Arm beim Slam; jetzt ist es eine Faust. Am Reaktor lässt sich nichts mehr öffnen, solange niemand vor einer Tür steht.
+
+**Wer sieht es:** Was jemand in irgendeinem Kapitel schon gemacht hat, wird nicht erklärt. Start over in Kapitel 1 bringt alles zurück. Gemerkt wird es im Browser (`incrementalfantasy.grid.guided`), nicht im Spielstand.
+
+**Offen:** Ob das reicht, zeigt erst jemand, der das Spiel nicht kennt.

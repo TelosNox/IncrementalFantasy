@@ -26,8 +26,8 @@
   {#each p.goals as goal, i (i)}
     {@const late = E.hoursOf(store.g, id, i + 1) > store.g.run.h}
     {@const lack = E.whyNot(store.g, id, i + 1)}
-    <span class="goal" class:met={now > i && !lack} class:out={lack} class:late={late && !lack} title={[late ? 'Too late: the Meteor is here before that.' : '', lack ? why[lack][1] : '', marble?.stars === i + 1 ? 'Brings a new marble for the forges.' : ''].filter(Boolean).join(' ')}>
-      <span class="top"><Stars n={i + 1} of={0} size={13} />{#if marble?.stars === i + 1}<b>+</b><Ball id={marble.id} size={15} />{/if}{#if lack}<small>{p.type === 'boss' ? `≤ ${goal}` : goal}</small>{/if}</span><small>{#if lack}{why[lack][0]}{:else}{p.type === 'boss' ? `≤ ${goal}` : goal} · {h(E.hoursOf(store.g, id, i + 1))}{/if}</small>
+    <span class="goal g-stars" class:met={now > i && !lack} class:out={lack} class:late={late && !lack} title={[late ? 'Too late: the Meteor is here before that.' : '', lack ? why[lack][1] : '', marble?.stars === i + 1 ? 'Brings a new marble for the forges.' : ''].filter(Boolean).join(' ')}>
+      <span class="top"><Stars n={i + 1} of={0} size={13} />{#if marble?.stars === i + 1}<b>+</b><Ball id={marble.id} size={15} />{/if}<small>{p.type === 'boss' ? `≤ ${goal}` : goal}</small></span><small>{lack ? why[lack][0] : `takes ${h(E.hoursOf(store.g, id, i + 1))}`}</small>
     </span>
   {/each}
 </div>
@@ -43,6 +43,6 @@
   .out { border-style: dashed; color: var(--dim); }
   .out .top { opacity: 0.55; }
   .late { border-color: #a2483a; }
-  .late small { color: #ff8a73; text-decoration: line-through; }
+  .late > small { color: #ff8a73; text-decoration: line-through; }
   @container stage (max-width: 740px) { .value { justify-self: start; margin: 0; font-size: 28px; } .value small, .goal small { font-size: 13px; } }
 </style>

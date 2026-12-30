@@ -64,11 +64,10 @@
 {/snippet}
 
 {#snippet hint()}
-  {#if p.even}<p class="even">It has to balance on hole {middle + 1}: what one side has more than the other does not count.</p>
-  {:else}<p class="dim">The smith pays for a good blade. He hangs it in the window.</p>{/if}
+  {#if p.even}<p class="even">It has to balance on hole {middle + 1}: what one side has more than the other does not count.</p>{/if}
 {/snippet}
 {#snippet board()}
-<div class="blade" bind:this={blade} style:rotate="{tilt}deg">
+<div class="blade g-time" bind:this={blade} style:rotate="{tilt}deg">
   {#each Array(p.sockets) as _, i (i)}
     {@const extra = twin?.at === i ? twin.adds : 0}
     {@const id = order[i]}
@@ -82,13 +81,13 @@
   {#snippet weight(n: number, other: number)}<span class="side" class:heavy={n > other}><b>{n}</b>{#if n > other}<small>{n - other} too much</small>{/if}</span>{/snippet}
   <div class="scale" style:grid-template-columns="{middle}fr 1fr {middle}fr">{@render weight(side.left, side.right)}<i class="finger"></i>{@render weight(side.right, side.left)}</div>
 {/if}
-<div class="bench"><small>Your marbles: {store.g.marbles.length} of {Object.keys(MARBLES).length}. {#if store.g.marbles.length < Object.keys(MARBLES).length}The others are out there somewhere.{/if}</small>
+<div class="bench g-pieces"><small>Your marbles: {store.g.marbles.length} of {Object.keys(MARBLES).length}. {#if store.g.marbles.length < Object.keys(MARBLES).length}The others are out there somewhere.{/if}</small>
   <!-- Everybody has a place of their own here. Nobody moves up when one of them is in the sword. -->
   {#each store.g.marbles as id (id)}<div class="place">{#if !order.includes(id)}{@render marble(id, () => fill(id))}{/if}</div>{/each}</div>
 {/snippet}
 {#snippet goals()}<Goals {p} value={steps.reduce((a, b) => a + b, 0) - side.lost} unit="sharp" />{/snippet}
 {#snippet action()}<button class="go" disabled={!order.some(Boolean)} onclick={() => store.solve([...order])}>Forge it</button>{/snippet}
-<Frame rule="The marbles work from left to right. Click one to put it in or take it out, or drag it to any hole." width={660} {hint} {board} {goals} {action} />
+<Frame rule="The marbles work from left to right. Click one to put it in or take it out, or drag it to any hole." width={660} {hint} {board} {goals} {action} moves={order.join()} reached={order.filter(Boolean).length === Math.min(p.sockets, store.g.marbles.length)} />
 
 <style>
   .blade { display: flex; gap: 6px; padding: 9px 26px 9px 9px; background: linear-gradient(#aeb8c8, #7d8798 45%, #5d6779); border-radius: 8px 30px 30px 8px; transform-origin: calc(50% - 8.5px) 100%; transition: rotate 0.35s; }

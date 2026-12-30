@@ -1,6 +1,7 @@
 <script lang="ts">
   // What the group knows by heart, and what it could learn. Memories come from everything that happens for the first time.
   import Icon from '../journey/Icon.svelte'
+  import Guide from './Guide.svelte'
   import Pic from './Pic.svelte'
   import Stars from './Stars.svelte'
   import { ITEMS, SKILLS, TYPES, node, typeOf, type NodeId } from './content'
@@ -35,6 +36,15 @@
     const items = all.flatMap((id) => (node(id).gives ? [ITEMS[node(id).gives!].name.toLowerCase()] : []))
     return [`${all.length > 1 ? `${all.length} stops: ` : ''}${h(hours)}`, purse ? `${purse > 0 ? '+' : '−'}${Math.abs(purse)} Bills` : '', ...items, all.some((id) => node(id).times) ? 'just once' : ''].filter(Boolean).join(', ')
   }
+  let root: HTMLElement
+  /** What is explained has to be in sight. Afterwards it all begins at the top again. */
+  let shown = false
+  $effect(() => {
+    const show = store.lesson?.show
+    if (show) root.querySelector(`.g-${show}`)?.scrollIntoView({ block: 'nearest' })
+    else if (shown) root.scrollIntoView({ block: 'start' })
+    shown = !!show
+  })
   /** Per cent less time after so many lessons. */
   const less = (n: number) => Math.round((1 - E.TUNE.skill ** n) * 100)
 </script>
@@ -62,12 +72,13 @@
   </button>
 {/snippet}
 
-<div class="heart">
+<div class="heart" bind:this={root}>
   {#if store.still}<p class="still"><b>The clock stands still in here.</b><button class="go" onclick={() => store.goOn()}>Go on</button></p>{/if}
   {#if g.trial}<p>A challenge starts manually, your plan for {store.chapter.place} stays at home. You can make a new one here at any time, or go without. A task runs by itself once you have solved it in here.</p>
   {:else}<p><b class="free">{store.free}</b> {store.free === 1 ? 'memory' : 'memories'} to spend. One for every first time, and one for every {E.TUNE.stops} stops of a run.</p>{/if}
+  {#if store.lesson}<div class="tutor"><Guide text={store.lesson.text} count={store.lessons} next={() => store.explain('heart')} /></div>{/if}
   <h3>Walks by itself <small>Saves the clicks. Hours and Bills stay as they are</small></h3>
-  <section class="plan">
+  <section class="plan g-plan">
     <b>Length {all}: the first {all} stops from {node(store.chapter.start).name.replace('The ', 'the ')} on, whichever way you like.</b>
     <ol class="slots">
       {#each slots as slot, i (i)}
@@ -105,7 +116,7 @@
     {/if}
   </section>
   {#if tasks.length || g.learned.length}<h3>Knows the place by heart <small>Always with {E.isStrict(g) ? 'the stars of your first try' : g.trial ? 'your best stars of this challenge' : 'your best stars'}, in half the hours</small></h3>{/if}
-  <div class="list">
+  <div class="list g-tasks">
     {#each tasks as w (w)}{@render lesson(w)}{/each}
     {#each g.learned as id (id)}
       {@const more = E.possible(g, id) > (g.stars[id] ?? 0)}
@@ -115,7 +126,7 @@
   </div>
   {#if !g.trial}<h3>Goes quicker <small>For good, on every run</small></h3>{/if}
   {#if !g.trial}
-    <div class="list">
+    <div class="list g-quicker">
       {#each quicker as w (w)}{@render lesson(w)}{/each}
       {#each full as w (w)}
         <div class="known done"><span class="icon"><Icon name={E.isSkill(w) ? w : ICONS[w as keyof typeof ICONS]} size={22} color={E.isSkill(w) ? undefined : '#cbbcf0'} /></span>
@@ -126,6 +137,9 @@
 </div>
 
 <style>
+  /* The line stays in sight while the panel moves to what it is about. */
+  .tutor { position: sticky; top: 6px; z-index: 2; }
+  .plan, .list { scroll-margin: 100px 0 12px; }
   .heart { display: grid; gap: 7px; padding: 10px; }
   .still { display: flex; justify-content: space-between; align-items: center; gap: 9px; color: var(--gold); }
   .free { font-size: 20px; color: var(--gold); }

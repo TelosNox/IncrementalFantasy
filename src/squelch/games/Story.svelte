@@ -36,7 +36,7 @@
 
 {#snippet board()}
 <div class="told" class:alone={!habits.length}>
-<div class="story">
+<div class="story g-pieces">
   {#each p.lines as line, i (i)}
     {@const yawn = brags[i] && !now[i].got}
     {#if has('herring') && p.barks === i}<div class="noise"><img src={art('herring')} alt="" height="20" />Red Herring barks at nothing. Everybody forgets.</div>{/if}
@@ -52,7 +52,7 @@
 {/snippet}
 {#snippet goals()}<Goals {p} value={telling >= 0 ? soFar : value} unit="applause" {most} {hours} />{/snippet}
 {#snippet action()}<button class="go" disabled={telling >= 0 || !value} onclick={tell}>Tell it</button>{/snippet}
-<Frame rule={RULE.story} width={habits.length ? 730 : 520} {board} {goals} {action} />
+<Frame rule={RULE.story} width={habits.length ? 730 : 520} {board} {goals} {action} moves={brags.join()} />
 
 <style>
   .told { display: grid; grid-template-columns: 1fr 210px; align-items: center; gap: 18px; }

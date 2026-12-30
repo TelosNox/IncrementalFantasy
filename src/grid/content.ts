@@ -247,7 +247,7 @@ export interface Chapter {
 }
 const ids = (all: NodeDef[]): NodeId[] => all.map((n) => n.id)
 const CITY_SCENES: Partial<Record<SceneId, SceneDef>> = {
-  start: { title: 'Here comes the Meteor', lines: ['Claude jumps off a train. He used to be somebody, he says.', 'Barrel has a plan: blow up a reactor.', 'The Meteor has a plan, too. It falls in 100 hours.'], go: 'Jump' },
+  start: { title: 'Here comes the Meteor', lines: ['Claude jumps off a train. He used to be somebody, he says.', 'Barrel has a plan: blow up a reactor.', 'The Meteor has a plan, too. It falls in 100 hours. By then you had better be out of the city.'], go: 'Jump' },
   meteor: { title: 'White light. The train. Again.', lines: ['Nobody remembers a thing. Except Claude.', 'He remembers the way. His pockets are empty, but he feels stronger.'], go: 'Again' },
   tofa: { title: 'Tofa joins', lines: ['“We grew up together. You moved away when you were six.”', 'From now on she is at the train, too. She has no idea why.'], go: 'Behind the bar' },
   reunion: { title: 'Class reunion', lines: ['The bridge breaks. Claude falls. Nobody wanted to come, everybody is here.', 'The group is back at level 0. But now the others begin to remember.', 'From now on they walk the first three stops by themselves.'], go: 'Learn something by heart' },

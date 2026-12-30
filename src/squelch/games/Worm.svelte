@@ -95,7 +95,7 @@
 </div>
 {/snippet}
 {#snippet goals()}<Goals {p} value={s.steps} unit={s.steps === 1 ? 'step' : 'steps'} {most} {hours} />{/snippet}
-<Frame rule={RULE.worm} width={p.w * SIZE} {hint} {board} {goals} back={{ go: back, off: busy || past.length < 2, wants: stuck }} />
+<Frame rule={RULE.worm} width={p.w * SIZE} {hint} {board} {goals} back={{ go: back, off: busy || past.length < 2, wants: stuck }} moves={s.steps} />
 
 <style>
   .swamp { position: relative; display: grid; grid-template-columns: repeat(var(--w), var(--s)); grid-auto-rows: var(--s); width: calc(var(--w) * var(--s)); margin: 0 auto; border-radius: 8px; overflow: hidden; }

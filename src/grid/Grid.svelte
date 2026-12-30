@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { onMount } from 'svelte'
+  import { onMount, setContext } from 'svelte'
   import Painting from '../journey/Painting.svelte'
   import { c, meteor, mix, stars, veil } from '../journey/draw'
   import Bar from './games/Bar.svelte'
@@ -49,6 +49,11 @@
     : (scene?.lines ?? []),
   )
 
+  // Every game explains itself the first time, and once more for whoever asks.
+  setContext('tutor', { get step() { return store.step }, get count() { return store.count }, next: () => store.task && store.explain(store.task), again: () => store.task && store.repeat(store.task) })
+  /** Nothing to count yet. It would only be one more thing nobody understands. */
+  const poor = $derived(!g.runs && !g.exp)
+
   onMount(() => {
     let last = performance.now()
     const timer = setInterval(() => {
@@ -62,7 +67,7 @@
   })
 </script>
 
-<main class:learns>
+<main class:learns data-glow={scene ? undefined : store.tab === 'heart' ? store.lesson?.show : store.tip?.show}>
   <header class="panel bar">
     {#if store.open}
       <div class="chapters" title={trial ? 'Finish or leave the challenge first' : ''}>
@@ -74,10 +79,10 @@
       <span class="rock" style:left="calc({left * 100}% - {mix(20, 30, 1 - left)}px)"><Painting view={{ left: 0, top: 0, width: 60, height: 60 }} paint={(t) => { c.clearRect(0, 0, 60, 60); meteor(30, 30, mix(9, 21, 1 - left), t) }} /></span>
       <b>Meteor in {h(g.run.h)}{store.still ? ', paused' : ''}</b>
     </div>
-    <span class="money" title="In the pocket, until the Meteor falls">{#key g.run.bills}<b>{bills(g.run.bills)}</b>{/key} Bills</span>
+    <span class="money" class:poor title="In the pocket, until the Meteor falls">{#key g.run.bills}<b>{bills(g.run.bills)}</b>{/key} Bills</span>
   </header>
   <header class="panel top">
-    <span>{#if trial}<b>{trial.name}</b> <small>{trial.limit ? `Meteor ${Math.min(g.runs + 1, trial.limit)} of ${trial.limit}` : `Run ${g.runs + 1}`}</small>{:else if goal}{g.reunions ? `Way out of ${chapter.place}` : chapter.scenes.reunion!.title}: stop <b>{goal.stop}</b> <small>furthest so far: {goal.best || 'none'}</small>{:else}{g.best === null ? `Out of ${chapter.place}.` : `Quickest run ${h(g.best)}.`} <small>{E.miles(g) < E.MILES.count ? `Next milestone ${E.mileAt(E.miles(g) + 1)} h, this` : 'This'} run so far {h(g.run.used)}</small>{/if}</span>
+    <span>{#if trial}<b>{trial.name}</b> <small>{trial.limit ? `Meteor ${Math.min(g.runs + 1, trial.limit)} of ${trial.limit}` : `Run ${g.runs + 1}`}</small>{:else if goal}Goal: {g.reunions ? `out of ${chapter.place}, ` : ''}stop <b>{goal.stop}</b>{g.reunions ? '' : ' before the Meteor falls'} {#if goal.best}<small>best so far: {goal.best}</small>{/if}{:else}{g.best === null ? `Out of ${chapter.place}.` : `Quickest run ${h(g.best)}.`} <small>{E.miles(g) < E.MILES.count ? `Next milestone ${E.mileAt(E.miles(g) + 1)} h, this` : 'This'} run so far {h(g.run.used)}</small>{/if}</span>
     {#if trial}<button class:bad={sure} onclick={leave}>{sure ? 'Give it up?' : 'Leave'}</button>{:else}<span class="dim">Run {g.runs + 1}</span>{/if}
   </header>
   {#if learns}
@@ -147,6 +152,7 @@
   .chapters button { min-height: 30px; padding: 3px 11px; font-weight: bold; white-space: nowrap; }
   .chapters small { color: inherit; }
   .money { min-width: 96px; text-align: right; }
+  .poor { visibility: hidden; }
   .money b { display: inline-block; animation: coin 0.5s; }
   @keyframes coin { 30% { transform: scale(1.35); } }
   .money b { font-size: 21px; color: var(--gold); font-variant-numeric: tabular-nums; }

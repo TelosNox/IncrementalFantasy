@@ -13,7 +13,7 @@
   <span class="value">{value} <small>{unit}</small></span>
   {#each p.goals as goal, i (i)}
     {@const q = hours?.[i]}
-    <span class="goal" class:met={now > i && i < most} class:out={i >= most} class:late={q?.late && i < most} title={[q?.late ? 'Too late: the Meteor is here before that.' : '', i < most ? '' : q?.never ? 'Not in this challenge.' : 'Somebody is still missing. Come back when there are more of you.', q?.marble ? 'Brings a new marble for the forges.' : ''].filter(Boolean).join(' ')}><span><Stars n={i + 1} of={0} size={14} />{#if q?.marble}<b>+</b><Ball id={q.marble as MarbleId} size={15} />{/if}{#if i >= most}<small>{lessIsMore(p) ? `≤ ${goal}` : goal}</small>{/if}</span><small>{#if i >= most}{q?.never ? 'not this time' : 'needs a friend'}{:else}{lessIsMore(p) ? `≤ ${goal}` : goal}{#if q}{' '}<i>· {q.text}</i>{/if}{/if}</small></span>
+    <span class="goal g-stars" class:met={now > i && i < most} class:out={i >= most} class:late={q?.late && i < most} title={[q?.late ? 'Too late: the Meteor is here before that.' : '', i < most ? '' : q?.never ? 'Not in this challenge.' : 'Somebody is still missing. Come back when there are more of you.', q?.marble ? 'Brings a new marble for the forges.' : ''].filter(Boolean).join(' ')}><span><Stars n={i + 1} of={0} size={14} />{#if q?.marble}<b>+</b><Ball id={q.marble as MarbleId} size={15} />{/if}<small>{lessIsMore(p) ? `≤ ${goal}` : goal}</small></span>{#if i >= most}<small>{q?.never ? 'not this time' : 'needs a friend'}</small>{:else if q}<small><i>takes {q.text}</i></small>{/if}</span>
   {/each}
 </div>
 

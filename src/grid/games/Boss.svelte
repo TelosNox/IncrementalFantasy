@@ -78,7 +78,7 @@
       {#if !over && now === 'front'}
         <svg class="over" viewBox="0 0 100 60"><path d="M8 4h84v44l-42 10L8 48z" fill="#8fa6c4" stroke="#dfe8f5" stroke-width="3" /><path d="M50 6v50" stroke="#5f7592" stroke-width="3" />{#each [16, 84] as x (x)}<circle cx={x} cy="13" r="3" fill="#43566f" /><circle cx={x} cy="42" r="3" fill="#43566f" />{/each}</svg>
       {:else if !over && now === 'slam'}
-        <svg class="over arm" viewBox="0 0 100 60"><path d="M38 0h24v26h16L50 58L22 26h16z" fill="#ff6f55" stroke="#ffd3c8" stroke-width="3" /></svg>
+        <svg class="over arm" viewBox="0 0 100 100"><g stroke="#2a1712" stroke-width="3" stroke-linejoin="round"><path d="M34 0h32v34H34z" fill="#6b7688" /><path d="M28 26h44v14H28z" fill="#8fa6c4" /><path d="M18 40h64v30q0 6-6 6H24q-6 0-6-6z" fill="#ff6f55" /><path d="M20 62h15v24q0 6-7.500 6T20 86zM35 62h15v28q0 6-7.500 6T35 90zM50 62h15v28q0 6-7.500 6T50 90zM65 62h15v24q0 6-7.500 6T65 86z" fill="#ff9b86" /><path d="M10 46q0-6 6-6h6v26h-6q-6 0-6-6z" fill="#ff9b86" /></g></svg>
       {:else if !over && (now === 'yawn' || now === 'asleep' || now === 'nod' || (f.stunned && now === 'open'))}<b class="sign" style:color={MOVES[now][2]}>{now === 'nod' ? 'z…' : now === 'open' ? '✦ ✧ ✦' : 'Zzz'}</b>{/if}
     </div>
     {#if p.quirk === 'fuse' && !over}<div class="fuse" class:soon={f.fuse < 3} title="Rounds until he goes off">{#each Array(FUSE) as _, i (i)}<i class:lit={i < f.fuse}></i>{/each}<b>{f.fuse === 1 ? 'goes off now' : `goes off in ${f.fuse}`}</b></div>{/if}
@@ -88,13 +88,13 @@
     <p class:bad={blow?.hit}>{over ? (f.hp <= 0 ? 'Down it goes!' : 'It got bored and left.') : blow?.text}</p>
   </div>
 {/key}
-<div class="moves">
+<div class="moves g-next">
   {#each ahead as m, i (i)}
     <span style:--c={MOVES[m][2]} class:now={!i} title={i === 1 && nexts[1] ? undefined : `${MOVES[m][0]}: ${MOVES[m][1]}`}><small>{i ? `in ${i}` : 'now'}</small>{#if i === 1 && nexts[1]}{#each nexts as [when, then] (when)}<em style:--c={MOVES[then][2]} title="{MOVES[then][0]}: {MOVES[then][1]}">{when}: <b>{MOVES[then][0]}</b></em>{/each}{:else}<b>{!i && f.stunned && m === 'open' ? 'Wide open' : MOVES[m][0]}</b>{/if}{#if !i}<small>{MOVES[m][1]}</small>{/if}</span>
   {/each}
 </div>
 </div>
-<div class="acts">
+<div class="acts g-pieces">
   {#each crew as id (id)}
     {@const up = canAct(f, id)}
     {@const next = act(p, f, id, opener)}
@@ -113,7 +113,7 @@
 </div>
 {/snippet}
 {#snippet goals()}<Goals {p} value={fightTime(f)} unit="rounds" />{/snippet}
-<Frame rule="One move per round. Getting hit costs {HIT} more rounds." width={760} {hint} {board} {goals} />
+<Frame rule="One move per round. Getting hit costs {HIT} more rounds." width={760} {hint} {board} {goals} moves={done.length} />
 
 <style>
   .fight { display: grid; grid-template-columns: 1fr 272px; gap: 9px; }
@@ -126,8 +126,9 @@
   .boss svg { position: absolute; }
   .behind { inset: 0; }
   .over { width: 168px; bottom: 0; }
-  .arm { width: 118px; bottom: auto; top: -8px; animation: arm 0.5s infinite alternate; }
-  @keyframes arm { to { transform: translateY(8px); } }
+  /* The fist is up. It comes down on whoever moves. */
+  .arm { width: 96px; bottom: auto; top: -10px; right: 4px; animation: arm 0.9s infinite; }
+  @keyframes arm { 0%, 55% { transform: translateY(0); } 70% { transform: translateY(26px); } 100% { transform: translateY(0); } }
   .back img { transform: scaleX(-1); filter: brightness(0.6); }
   .sign { position: absolute; top: -4px; right: 4px; font-size: 26px; }
   .heap img { transform: scaleY(0.42); transform-origin: bottom; filter: saturate(0.5); }
@@ -157,7 +158,7 @@
   .now b { font-size: 18px; }
   .moves small { font-size: 12px; color: var(--dim); }
   /* Close together: nobody wants to cross the whole screen every round. */
-  .acts { display: grid; align-content: start; grid-auto-rows: 47px; gap: 4px; }
+  .acts { display: grid; align-self: start; grid-auto-rows: 47px; gap: 4px; }
   .acts button { display: grid; grid-template-columns: 38px 1fr auto; align-items: center; gap: 7px; padding: 0 8px 0 5px; line-height: 1.1; text-align: left; }
   .acts img { justify-self: center; max-width: 38px; object-fit: contain; }
   .acts span { display: grid; gap: 1px; }

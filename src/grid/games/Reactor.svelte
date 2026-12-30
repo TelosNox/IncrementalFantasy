@@ -25,7 +25,7 @@
 {/snippet}
 
 {#snippet board()}
-<div class="hall" data-drop="-1">
+<div class="hall g-pieces" data-drop="-1">
   <small>Waiting outside</small>
   {#each crew as id, i (id)}{#if at[i] < 0}{@render person(i)}{/if}{/each}
 </div>
@@ -36,7 +36,7 @@
     <div class="door" class:open={loot[d] > 0} data-drop={d}>
       <em>Door {d + 1}</em>
       <b>+{loot[d] || door.loot + (helped ? LEFT : 0)}</b>
-      <span class="asks">{#each door.asks as k, j (j)}<i class:met={met[j]}><Icon name={k} size={17} color={met[j] ? '#10251a' : undefined} /></i>{/each}</span>
+      <span class="asks g-asks">{#each door.asks as k, j (j)}<i class:met={met[j]}><Icon name={k} size={17} color={met[j] ? '#10251a' : undefined} /></i>{/each}</span>
       {#if door.rule === 'alone'}<small>one person only</small>{/if}
       {#if door.rule === 'left'}<small class:helped>{helped ? `✓ with +${LEFT} from` : `+${LEFT} more if`} <em>Door {d}</em>{helped ? '' : ' opens too'}</small>{/if}
       <div>{#each crew as id, i (id)}{#if at[i] === d}{@render person(i)}{/if}{/each}</div>
@@ -45,8 +45,8 @@
 </div>
 {/snippet}
 {#snippet goals()}<Goals {p} value={sum} unit="cups of tea" />{/snippet}
-{#snippet action()}<button class="go" onclick={() => store.solve([...at])}>Open the doors</button>{/snippet}
-<Frame rule="Click people or drag them to a door. It opens when they bring all its symbols." width={620} {board} {goals} {action} />
+{#snippet action()}<button class="go" disabled={at.every((d) => d < 0)} onclick={() => store.solve([...at])}>Open the doors</button>{/snippet}
+<Frame rule="Click people or drag them to a door. It opens when they bring all its symbols." width={620} {board} {goals} {action} moves={at.join()} reached={sum > 0} />
 
 <style>
   .hall { margin-bottom: 8px; display: flex; align-items: center; gap: 6px; min-height: 66px; padding: 4px 8px; background: #120d22; border-radius: 7px; }

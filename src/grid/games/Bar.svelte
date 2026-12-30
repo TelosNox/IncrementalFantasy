@@ -21,7 +21,7 @@
   <p class="help">{#each crew.filter((id) => BAR_HELP[id]) as id (id)}<span title={HEROES[id].name}><img src={art(id)} alt={HEROES[id].name} height="20" />{BAR_HELP[id]}</span>{/each}</p>
 {/snippet}
 {#snippet board()}
-<div class="guests">
+<div class="guests g-pieces">
   {#each p.guests as g, i (i)}
     {@const turn = order.indexOf(i)}
     {@const need = takes(p, crew, i, turn < 0 ? order.length : turn)}
@@ -33,7 +33,7 @@
     </button>
   {/each}
 </div>
-<div class="line" style:--h={hours}>
+<div class="line g-time" style:--h={hours}>
   {#each Array(hours) as _, t (t)}<small style:left="{(t / hours) * 100}%">{t}</small>{/each}
   {#each served as s (s.guest)}
     <span class:lost={!s.tip} class:free={s.to === s.from && !!s.tip} style:left="{(s.from / hours) * 100}%" style:width="{(Math.max(0.35, s.to - s.from) / hours) * 100}%"><img src={art(p.guests[s.guest].art)} alt="" height="20" />{s.tip ? `+${s.tip}` : 'gone'}</span>
@@ -42,7 +42,7 @@
 {/snippet}
 {#snippet goals()}<Goals {p} value={sum} unit="tips" />{/snippet}
 {#snippet action()}<button class="go" disabled={!order.length} onclick={() => store.solve([...order])}>Open the bar</button>{/snippet}
-<Frame rule="Click the guests in the order you serve them. A drink takes its time, and whoever waits too long leaves." width={520} {hint} {board} {goals} {action} />
+<Frame rule="Click the guests in the order you serve them. A drink takes its time, and whoever waits too long leaves." width={520} {hint} {board} {goals} {action} moves={order.join()} />
 
 <style>
   .help { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 20px; color: var(--life); }

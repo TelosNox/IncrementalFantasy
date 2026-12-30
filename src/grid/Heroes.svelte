@@ -14,7 +14,7 @@
 </script>
 
 <div class="group">
-  {#key level.n}<div class="level" title="Every Bill the group earns counts, spent or not. The level stays when the Meteor falls.">
+  {#key level.n}<div class="level g-level" class:poor={!g.runs && !g.exp} title="Every Bill the group earns counts, spent or not. The level stays when the Meteor falls.">
     <b>Group level <em>{level.n}</em></b>
     <span class="bar"><i style:width="{(level.have / level.need) * 100}%"></i></span>
     <small>{bills(level.have)} of {bills(level.need)} Bills earned. {less ? `Ways take ${less} % less time` : 'Every level makes all ways quicker'}</small>
@@ -34,6 +34,7 @@
 <style>
   .group { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 6px 8px; padding: 6px 9px; }
   .level { grid-column: 1 / -1; display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 0 12px; line-height: 1.2; animation: up 1.2s; }
+  .poor { visibility: hidden; }
   .level small { grid-column: 1 / -1; }
   @keyframes up { 0% { filter: brightness(2.4); } }
   .level b { font-size: 16px; }

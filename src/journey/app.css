@@ -36,3 +36,7 @@ img { image-rendering: pixelated; }
 /* What the explanation is about. */
 [data-show='asks'] .asks, [data-show='pieces'] .pieces, [data-show='best'] .best, [data-show='stars'] .stars { animation: wants 1.3s infinite; border-radius: 7px; }
 @media (prefers-reduced-motion: reduce) { .wants { animation: none; box-shadow: 0 0 0 3px #86f0ac66; } }
+/* The same on the map and in its games. */
+[data-glow='asks'] .g-asks, [data-glow='pieces'] .g-pieces, [data-glow='next'] .g-next, [data-glow='time'] .g-time, [data-glow='stars'] .g-stars, [data-glow='ways'] .g-ways, [data-glow='level'] .g-level, [data-glow='wait'] .g-wait, [data-glow='plan'] .g-plan, [data-glow='tasks'] .g-tasks, [data-glow='quicker'] .g-quicker { animation: glows 1.3s infinite !important; border-radius: 7px; }
+@keyframes glows { 0%, 100% { box-shadow: 0 0 0 2px #86f0ac55; } 50% { box-shadow: 0 0 0 4px #86f0ac; } }
+@media (prefers-reduced-motion: reduce) { @keyframes glows { from, to { box-shadow: 0 0 0 3px #86f0ac; } } }

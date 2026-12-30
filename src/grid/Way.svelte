@@ -2,6 +2,7 @@
   // What is going on, and where the group could go from here.
   import Painting from '../journey/Painting.svelte'
   import Ball from './Ball.svelte'
+  import Guide from './Guide.svelte'
   import Pic from './Pic.svelte'
   import Stars from './Stars.svelte'
   import TypeIcon from './TypeIcon.svelte'
@@ -56,7 +57,8 @@
   <div class="marble"><Ball id={r.marble} size={42} /><span><b>New marble: {MARBLES[r.marble].name}</b><small>{MARBLES[r.marble].about}. It is yours for good, for every forge.</small></span></div>
 {/if}
 {#if g.run.phase === 'choose'}
-  {#if g.train && g.plan.length && E.atStart(g) && !g.run.auto}
+  {#if store.tip}<div class="tip"><Guide text={store.tip.text} /></div>
+  {:else if g.train && g.plan.length && E.atStart(g) && !g.run.auto}
     <p class="fresh"><b>This run waits for your click.</b> After the next Meteor the group sets off by itself.</p>
   {:else if store.surprise}
     <p class="fresh"><b>Something new is within reach.</b> The group waits for you.</p>
@@ -77,7 +79,7 @@
       {@const extra = E.strange(g, o.id)}
       {@const have = E.asks(g, o.id)?.find((q) => E.has(g, q))}
       {@const way = E.detour(g, o.id)}
-      <button class:hover={store.hover === o.id} class:next={store.coming?.id === o.id} disabled={!o.ok} onclick={() => store.go(o.id)} onpointerenter={() => (store.hover = o.id)} onpointerleave={() => (store.hover = null)}>
+      <button class="g-ways" class:hover={store.hover === o.id} class:next={store.coming?.id === o.id} disabled={!o.ok} onclick={() => store.go(o.id)} onpointerenter={() => (store.hover = o.id)} onpointerleave={() => (store.hover = null)}>
         {#if old}<Pic name={n.art} size={38} />{:else}<span class="new">?</span>{/if}
         <span class="what">
           <b>{E.isBack(g, o.id) ? `Back to ${n.name}` : old ? n.name : typeOf(o.id) === 'quest' ? 'A side quest' : 'Nobody has been here'}</b>
@@ -91,7 +93,7 @@
           {#if n.broke}<small class="first">Costs you everything in your purse</small>{/if}
           {#if o.id === 'cart' && h(helps.now) !== h(helps.then)}<small class="gives">On your last way: {h(helps.now)} → {h(helps.then)}</small>{/if}
           {#if n.times && old}<small class="gives">{E.BED} more hours for every run, for good. {g.done[o.id]}/{n.times.length} so far</small>{/if}
-          {#if extra}<small class="first">The first time: +{h(extra)}</small>{/if}
+          {#if extra && (g.runs || g.chapter > 1)}<small class="first">The first time: +{h(extra)}</small>{/if}
         </span>
         <span class="price">
           {#if o.closed}<small class="no">not in this challenge</small>
@@ -104,13 +106,15 @@
       </button>
     {/each}
   </div>
-  {#if !E.atStart(g) && !store.coming}<button class="wait" class:ends={stuck} onclick={() => store.giveUp()}>Wait for the Meteor{#if g.reunions && !g.trial}<b class="kept">leaves {E.leaves(g)} {E.leaves(g) === 1 ? 'memory' : 'memories'}, one more in {more} {more === 1 ? 'stop' : 'stops'}</b>{/if}{#if scouts.length}<b>and scout the new way: {scouts.length > 1 ? 'up to ' : ''}{h(Math.max(...scouts.map((s) => s.less)))} less next time</b>{/if}</button>{/if}
+  <!-- On the very first run nobody should end it by accident. -->
+  {#if !E.atStart(g) && !store.coming && (g.runs || g.chapter > 1 || stuck)}<button class="wait g-wait" class:ends={stuck} onclick={() => store.giveUp()}>Wait for the Meteor{#if g.reunions && !g.trial}<b class="kept">leaves {E.leaves(g)} {E.leaves(g) === 1 ? 'memory' : 'memories'}, one more in {more} {more === 1 ? 'stop' : 'stops'}</b>{/if}{#if scouts.length}<b>and scout the new way: {scouts.length > 1 ? 'up to ' : ''}{h(Math.max(...scouts.map((s) => s.less)))} less next time</b>{/if}</button>{/if}
 {/if}
 
 <style>
   /* Only as much sky as there is room for. */
   .strip { flex: 0 1 35.7cqw; min-height: 76px; }
   .strip :global(canvas) { height: 100%; object-fit: cover; object-position: 50% 90%; }
+  .tip { margin: 0 10px; }
   .where { padding: 0 10px; min-height: 74px; }
   h2 { font-size: 20px; line-height: 1.25; }
   .result { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; font-size: 17px; }
